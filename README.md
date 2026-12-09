@@ -18,7 +18,7 @@ Open public reading without an account; curated and source-led; tool- and model-
 
 The product strategy, information architecture, user journeys, content model, and editorial/contribution policies are documented. The first static website foundation is implemented in [`/website`](website/): an Editorial Workbench experience with Discover, Learn, Contribute, About, and taxonomy-level search.
 
-The site intentionally contains no fabricated resource listings or editorial authorship. Shared content ingestion, full-text search, secure website submission, and the first reviewed content set remain future work. Technical architecture and hosting/deployment decisions remain open; no backend or deployment environment has been configured.
+The site intentionally contains no fabricated resource listings or editorial authorship. It is currently published as a static site through GitHub Pages. Shared content ingestion, full-text search, secure website submission, and the first reviewed content set remain future work; backend and dynamic submission architecture are still open.
 
 ## Project documents
 
