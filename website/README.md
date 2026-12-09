@@ -1,8 +1,16 @@
 # Commonplace Website
 
-**Status:** Initial static website foundation implemented; content integration and deployment remain pending.
+**Status:** Static website foundation committed; GitHub Pages deployment workflow added. Initial Pages activation is still required in repository settings.
 
 The site provides the approved reader-facing areas: Home, Discover (five MVP categories), Learn (approved learning subjects), Contribute (GitHub route and planned website intake), and About. A taxonomy-level search helps visitors find category and subject starting points; it does not claim to search a published resource library that does not exist yet.
+
+## Preview
+
+After GitHub Pages is enabled with **Settings → Pages → Build and deployment → Source → GitHub Actions**, the site will publish at:
+
+https://vruntime-labs.github.io/commonplace/
+
+The workflow in `.github/workflows/deploy-pages.yml` deploys the contents of this `website/` directory when relevant changes reach `main`, and supports manual runs from the Actions tab.
 
 ## Source-of-truth boundary
 
@@ -15,11 +23,10 @@ GitHub remains the source of truth for published content and review history. Thi
 - Core content and navigation remain readable without JavaScript; theme and taxonomy search are enhancements.
 - Responsive layouts support phones, tablets, laptops, desktops, and foldable viewport widths without requiring device-posture APIs.
 - Light, dark, and system themes; reduced-motion preference; semantic landmarks, skip navigation, and visible focus.
-
-This dependency-light first pass deliberately avoids selecting Astro, Pagefind, a hosting provider, or a deployment workflow before technical architecture review.
+- GitHub Actions publishes the static `website/` directory to GitHub Pages.
 
 ## Not implemented
 
-Published resource records, shared content ingestion, full-text search, website-based contribution intake, hosting, domain, CI, preview deployments, and production deployment. Website submissions require a separately designed secure server-side or GitHub-backed mechanism; no write token may be exposed in browser code.
+Published resource records, shared content ingestion, full-text search, website-based contribution intake, custom domain, backend, and database. Website submissions require a separately designed secure server-side or GitHub-backed mechanism; no write token may be exposed in browser code.
 
 See [Design Foundation](../docs/design/design-foundation.md) and [Website Architecture](../docs/architecture/website-architecture.md).
