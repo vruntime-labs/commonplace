@@ -27,7 +27,7 @@ The following are the proposed direction for review:
 - Keep contribution intake secure: never expose GitHub write credentials in browser-side code.
 - Do not execute contributed prompts, skills, MCP servers, scripts, or other third-party code on the hosting infrastructure.
 
-These proposals do not approve a framework, content directory implementation, hosting provider, or deployment configuration.
+The framework and shared content-directory implementation remain undecided. GitHub Pages is the current host for the initial static website; its workflow and limits are recorded in section 6.
 
 ## 3. Proposed repository boundary
 
@@ -107,8 +107,10 @@ The host must support deployment from this repository, static output, preview bu
 
 | Provider | Role in evaluation | Notes to verify before selection |
 |---|---|---|
-| Cloudflare Pages | Leading candidate | Git integration, preview deployments, build limits, asset limits, and whether Pages or Workers Static Assets is the better current fit. |
-| GitHub Pages | Fallback candidate | Simplicity and repository integration; confirm build workflow and any required dynamic contribution endpoint separately. |
+| GitHub Pages | Current host | Publishes the static `website/` directory from `main`; see section 6. |
+| Cloudflare Pages | Alternative for future evaluation | Consider if preview deployments, build integration, or other demonstrated requirements exceed the current setup. |
+| Netlify | Alternative | Current free-plan credit, bandwidth, build, and preview limits. |
+| Vercel | Alternative | Current Hobby-plan eligibility and usage terms, as well as build and bandwidth limits. |
 | Netlify | Alternative | Current free-plan credit, bandwidth, build, and preview limits. |
 | Vercel | Alternative | Current Hobby-plan eligibility and usage terms, as well as build and bandwidth limits. |
 
@@ -120,7 +122,7 @@ A static host can serve the public reading experience. It does not, by itself, s
 
 - **Astro:** leading framework candidate based on the content-led, static-first requirements; not selected.
 - **Pagefind:** leading static-search candidate for generated pages; not selected.
-- **Cloudflare Pages:** leading hosting candidate; not selected.
+- **GitHub Pages:** current host for the initial static website. Hosting for any future dynamic submission endpoint remains undecided.
 
 These candidates must be checked together against the final page architecture, content loading strategy, accessibility, search behaviour, preview deployments, and free-tier constraints. Do not introduce a database, custom worker, or server runtime solely because it may be useful later.
 
