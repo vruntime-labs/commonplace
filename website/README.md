@@ -28,7 +28,9 @@ GitHub remains the source of truth for published content and review history. The
 - Core content and navigation remain readable without JavaScript; theme and taxonomy search are enhancements.
 - Shared navigation and footer link the five pages; page content is available as ordinary crawlable HTML.
 - Responsive layouts support phones, tablets, laptops, desktops, and foldable viewport widths without requiring device-posture APIs.
-- Light, dark, and system themes; reduced-motion preference; semantic landmarks, skip navigation, and visible focus.
+- Light/dark themes with an organic ink-bleed transition, system-preference initial theme, persistent choice, and reduced-motion fallback.
+- Vruntime Ink Theme is vendored locally (no CDN or runtime dependency); its required licence and notice are retained in `assets/`.
+- Visible attribution: Theme transition by Vruntime Labs, linking to its GitHub organisation and email contact.
 - GitHub Actions publishes the static `website/` directory to GitHub Pages.
 
 ## Not implemented
