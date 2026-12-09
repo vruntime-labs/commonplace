@@ -20,22 +20,22 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 });
 
 const data = [
-  ["Prompts","Discover","Instructions for coding, debugging, research, and design work.","prompt instructions coding debugging research design","discover.html#prompts"],
-  ["Skills","Discover","Task-specific capabilities for compatible AI tools.","skills agent capabilities workflows","discover.html#skills"],
-  ["MCP servers","Discover","Connections between AI clients, tools, and data.","mcp servers model context protocol integrations","discover.html#mcp"],
-  ["Developer tools","Discover","Software, IDEs, extensions, APIs, and utilities.","developer tools software ide extensions apis","discover.html#tools"],
-  ["Rules & configurations","Discover","Project instructions, editor rules, and coding conventions.","rules configurations agents claude gemini cursor","discover.html#rules"],
-  ["Start Here","Learn","Orientation for people new to software development.","start beginner getting started","learn.html#start-here"],
-  ["Developer Fundamentals","Learn","Programming, web basics, Git, command line, files, and debugging.","fundamentals programming html css javascript git github","learn.html#developer-fundamentals"],
-  ["AI Engineering","Learn","Models, APIs, context, agents, retrieval, evaluation, and reliability.","ai engineering models apis agents retrieval","learn.html#ai-engineering"],
-  ["Secure Development","Learn","Secure coding, secrets, validation, dependencies, and AI code risks.","security secure coding secrets validation","learn.html#secure-development"],
-  ["Software Architecture","Learn","Application structure, APIs, databases, trade-offs, and technical debt.","architecture software design systems database","learn.html#software-architecture"],
-  ["SEO & Website Growth","Learn","Indexing, structured data, performance, Search Console, and content.","seo website search indexing performance","learn.html#seo-website-growth"],
-  ["GEO & AI Search Visibility","Learn","Crawlability, attribution, useful content, retrieval, and measurement.","geo ai search visibility llm citation","learn.html#geo-ai-search-visibility"],
-  ["UI/UX & Accessibility","Learn","Responsive design, semantics, keyboard access, and inclusive testing.","ui ux accessibility responsive wcag keyboard","learn.html#ui-ux-accessibility"],
-  ["Testing & QA","Learn","Unit, integration, browser, API, regression testing, and debugging.","testing qa unit integration browser api","learn.html#testing-qa"],
-  ["Deployment & Infrastructure","Learn","Hosting, domains, DNS, CI/CD, configuration, and operations.","deployment hosting domains dns ci cd","learn.html#deployment-infrastructure"],
-  ["Legal Awareness","Learn","Copyright, licences, attribution, privacy, terms, and responsible use.","legal copyright licence attribution privacy","learn.html#legal-awareness"],
+  ["Prompts","Discover","Instructions for coding, debugging, research, and design work.","prompt instructions coding debugging research design","/commonplace/discover/#prompts"],
+  ["Skills","Discover","Task-specific capabilities for compatible AI tools.","skills agent capabilities workflows","/commonplace/discover/#skills"],
+  ["MCP servers","Discover","Connections between AI clients, tools, and data.","mcp servers model context protocol integrations","/commonplace/discover/#mcp"],
+  ["Developer tools","Discover","Software, IDEs, extensions, APIs, and utilities.","developer tools software ide extensions apis","/commonplace/discover/#tools"],
+  ["Rules & configurations","Discover","Project instructions, editor rules, and coding conventions.","rules configurations agents claude gemini cursor","/commonplace/discover/#rules"],
+  ["Start Here","Learn","Orientation for people new to software development.","start beginner getting started","/commonplace/learn/#start-here"],
+  ["Developer Fundamentals","Learn","Programming, web basics, Git, command line, files, and debugging.","fundamentals programming html css javascript git github","/commonplace/learn/#developer-fundamentals"],
+  ["AI Engineering","Learn","Models, APIs, context, agents, retrieval, evaluation, and reliability.","ai engineering models apis agents retrieval","/commonplace/learn/#ai-engineering"],
+  ["Secure Development","Learn","Secure coding, secrets, validation, dependencies, and AI code risks.","security secure coding secrets validation","/commonplace/learn/#secure-development"],
+  ["Software Architecture","Learn","Application structure, APIs, databases, trade-offs, and technical debt.","architecture software design systems database","/commonplace/learn/#software-architecture"],
+  ["SEO & Website Growth","Learn","Indexing, structured data, performance, Search Console, and content.","seo website search indexing performance","/commonplace/learn/#seo-website-growth"],
+  ["GEO & AI Search Visibility","Learn","Crawlability, attribution, useful content, retrieval, and measurement.","geo ai search visibility llm citation","/commonplace/learn/#geo-ai-search-visibility"],
+  ["UI/UX & Accessibility","Learn","Responsive design, semantics, keyboard access, and inclusive testing.","ui ux accessibility responsive wcag keyboard","/commonplace/learn/#ui-ux-accessibility"],
+  ["Testing & QA","Learn","Unit, integration, browser, API, regression testing, and debugging.","testing qa unit integration browser api","/commonplace/learn/#testing-qa"],
+  ["Deployment & Infrastructure","Learn","Hosting, domains, DNS, CI/CD, configuration, and operations.","deployment hosting domains dns ci cd","/commonplace/learn/#deployment-infrastructure"],
+  ["Legal Awareness","Learn","Copyright, licences, attribution, privacy, terms, and responsible use.","legal copyright licence attribution privacy","/commonplace/learn/#legal-awareness"],
 ];
 
 const form = document.querySelector("#search-form");
