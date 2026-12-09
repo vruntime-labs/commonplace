@@ -5,10 +5,10 @@
 ## Pages
 
 - `index.html` — Home and taxonomy-level search.
-- `discover.html` — the five approved resource categories.
-- `learn.html` — the approved learning subjects.
-- `contribute.html` — contribution routes and review expectations.
-- `about.html` — mission and project principles.
+- `discover/index.html` (public route `/commonplace/discover/`) — the five approved resource categories.
+- `learn/index.html` (public route `/commonplace/learn/`) — the approved learning subjects.
+- `contribute/index.html` (public route `/commonplace/contribute/`) — contribution routes and review expectations.
+- `about/index.html` (public route `/commonplace/about/`) — mission and project principles.
 - `assets/site.css` and `assets/site.js` — shared presentation and progressive enhancements.
 
 The public website is published at:
@@ -26,7 +26,7 @@ GitHub remains the source of truth for published content and review history. The
 - Framework-free, multi-page static HTML with shared CSS and progressive-enhancement JavaScript.
 - No application dependencies, database, accounts, API, or backend.
 - Core content and navigation remain readable without JavaScript; theme and taxonomy search are enhancements.
-- Shared navigation and footer link the five pages; page content is available as ordinary crawlable HTML.
+- Shared navigation and footer link the five pages through clean directory URLs (`/`, `/discover/`, `/learn/`, `/contribute/`, `/about/`); each route serves its own `index.html` and page content is ordinary crawlable HTML.
 - Responsive layouts support phones, tablets, laptops, desktops, and foldable viewport widths without requiring device-posture APIs.
 - Light/dark themes with an organic ink-bleed transition, system-preference initial theme, persistent choice, and reduced-motion fallback.
 - Vruntime Ink Theme is vendored locally (no CDN or runtime dependency); its required licence and notice are retained in `assets/`.
