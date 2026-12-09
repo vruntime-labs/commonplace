@@ -27,7 +27,7 @@ The following are the proposed direction for review:
 - Keep contribution intake secure: never expose GitHub write credentials in browser-side code.
 - Do not execute contributed prompts, skills, MCP servers, scripts, or other third-party code on the hosting infrastructure.
 
-The framework and shared content-directory implementation remain undecided. GitHub Pages is the current host for the initial static website; its workflow and limits are recorded in section 6.
+The framework and shared content-directory implementation remain undecided; the current presentation layer does not require a framework. GitHub Pages is the current host for the initial static website; its workflow and limits are recorded in section 6.
 
 ## 3. Proposed repository boundary
 
@@ -50,7 +50,7 @@ commonplace/
 
 The `/content` location is a proposal, not an existing directory or final filesystem decision. Its relationship to the approved content model, schemas, editorial sources, and future generated indexes must be specified before content implementation.
 
-The `/website` directory is created as a documented boundary in this change. The application scaffold is intentionally deferred until the design and technical blueprints are approved.
+The `/website` directory contains the deployed multi-page static site. Its five pages share navigation, styles, and progressive-enhancement JavaScript; they remain independent crawlable HTML documents.
 
 ## 4. Source of truth and content flow
 
@@ -84,7 +84,7 @@ The root repository README remains useful as a GitHub landing page. Once a produ
 
 ## 6. Current build and deployment
 
-The initial website is a framework-free static page. GitHub Pages publishes the `website/` directory through `.github/workflows/deploy-pages.yml`.
+The current website is a framework-free, multi-page static site. `index.html`, `discover.html`, `learn.html`, `contribute.html`, and `about.html` are separate documents with shared assets under `website/assets/`. GitHub Pages publishes the `website/` directory through `.github/workflows/deploy-pages.yml`.
 
 - Pushes to `main` that change `website/**` or the deployment workflow trigger publication.
 - `workflow_dispatch` supports a manual deployment.
