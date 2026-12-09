@@ -1,16 +1,16 @@
 # Commonplace Website
 
-**Status:** Static website foundation committed; GitHub Pages deployment workflow added. Initial Pages activation is still required in repository settings.
+**Status:** Static website foundation deployed through GitHub Pages from `main`.
 
 The site provides the approved reader-facing areas: Home, Discover (five MVP categories), Learn (approved learning subjects), Contribute (GitHub route and planned website intake), and About. A taxonomy-level search helps visitors find category and subject starting points; it does not claim to search a published resource library that does not exist yet.
 
 ## Preview
 
-After GitHub Pages is enabled with **Settings → Pages → Build and deployment → Source → GitHub Actions**, the site will publish at:
+The public website is published at:
 
 https://vruntime-labs.github.io/commonplace/
 
-The workflow in `.github/workflows/deploy-pages.yml` deploys the contents of this `website/` directory when relevant changes reach `main`, and supports manual runs from the Actions tab.
+The workflow in `.github/workflows/deploy-pages.yml` deploys the contents of this `website/` directory when relevant changes reach `main`, and supports manual runs from the Actions tab. It configures GitHub Pages through `actions/configure-pages`; a separate initial Pages setup is not required.
 
 ## Source-of-truth boundary
 
