@@ -187,3 +187,7 @@ The following decisions require separate review:
 8. Define the custom-domain and DNS plan.
 
 This document does not itself configure infrastructure. The repository currently contains a GitHub Pages deployment workflow; no custom domain, backend, database, or submission endpoint is configured.
+
+### Theme transition
+
+The static site vendors Vruntime Labs' Vruntime Ink Theme in `website/assets/inkbleed.js` and imports it locally from the shared page module. The theme controller stores the selected light/dark mode in local storage, initializes from the stored choice or the operating-system preference, and uses the View Transitions API for an organic ink-mask reveal. Unsupported browsers and reduced-motion preferences use an immediate theme change. The source, attribution notice, and Vruntime Labs Attribution License v1.0 are retained in `website/assets/`; every page footer visibly credits Vruntime Labs and links to the GitHub organisation and email contact. This is a local vendored module, not a CDN or package dependency.
