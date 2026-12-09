@@ -1,6 +1,6 @@
 # Website Architecture
 
-**Status:** Draft for review  
+**Status:** Draft for remaining architecture decisions; initial static deployment is implemented  
 **Last updated:** 2026-12-09  
 **Scope:** Repository layout, website/content boundaries, publishing workflow, and hosting options.
 
@@ -36,7 +36,8 @@ The intended high-level shape is:
 ```text
 commonplace/
 ├── website/                    # Website application and its build configuration
-│   └── README.md               # Current placeholder; app scaffold not yet created
+│   ├── index.html              # Static website implementation
+│   └── README.md               # Website implementation and deployment notes
 ├── content/                    # Proposed shared published-content directory
 │                               # Not created by this change
 ├── docs/                       # Product, design, content, governance and architecture docs
@@ -81,19 +82,24 @@ The website is not a templates gallery, marketplace, social feed, or replacement
 
 The root repository README remains useful as a GitHub landing page. Once a production URL exists, it should link prominently to the live website. The website should, in turn, provide clear links to the repository, contribution guidelines, source files, and issue tracker.
 
-## 6. Build and deployment model
+## 6. Current build and deployment
 
-Proposed deployment behaviour:
+The initial website is a framework-free static page. GitHub Pages publishes the `website/` directory through `.github/workflows/deploy-pages.yml`.
 
-- Production deploys from the repository's `main` branch after required checks pass.
-- Pull requests receive preview deployments where supported by the selected host.
-- Content and application checks run before publication.
-- Build output is generated from the repository; it is not edited manually.
-- The build should fail on invalid required metadata or broken internal references.
-- External-link checks should report status and last-check time without treating a reachable URL as proof that a resource is safe, accurate, maintained, or compatible.
-- No third-party contributed code is run as part of content validation.
+- Pushes to `main` that change `website/**` or the deployment workflow trigger publication.
+- `workflow_dispatch` supports a manual deployment.
+- The workflow uses `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages`.
+- Workflow permissions are limited to `contents: read`, `pages: write`, and `id-token: write`.
+- The Pages deployment uses the `github-pages` environment.
 
-The final build command, build output directory, dependency installation strategy, cache policy, preview policy, and deployment permissions must be documented after the framework and host are selected.
+Current limitations:
+
+- No pull-request preview deployment is configured.
+- No HTML, accessibility, link, or application test suite currently gates deployment.
+- No shared content build or content validation pipeline exists yet.
+- The deployment uploads the static website directory directly; there is no framework build step.
+
+These are current implementation facts, not claims that the future content publishing pipeline is complete.
 
 ## 7. Hosting options
 
@@ -106,7 +112,7 @@ The host must support deployment from this repository, static output, preview bu
 | Netlify | Alternative | Current free-plan credit, bandwidth, build, and preview limits. |
 | Vercel | Alternative | Current Hobby-plan eligibility and usage terms, as well as build and bandwidth limits. |
 
-**Preliminary preference:** evaluate Cloudflare Pages first and keep GitHub Pages as the fallback. This is not a final hosting decision. Free-plan limits and terms change and must be checked against the actual launch requirements before setup.
+**Current choice:** GitHub Pages is hosting the initial static website. This is a deliberately simple first deployment, not a decision to host future dynamic submission infrastructure there. Reassess Cloudflare Pages or another host only if concrete requirements—such as preview deployments, build integration, or secure server-side intake—justify a change.
 
 A static host can serve the public reading experience. It does not, by itself, solve secure website-based submissions. That route will require a separately designed server-side or GitHub-backed intake mechanism with validation, rate limiting, abuse protection, and no browser-exposed write token.
 
@@ -174,10 +180,10 @@ The following decisions require separate review:
 1. Confirm the proposed `/website` boundary and the final shared content directory layout.
 2. Select the website framework and package/dependency strategy.
 3. Select the static search implementation.
-4. Choose Cloudflare Pages, GitHub Pages, Netlify, or Vercel after checking current terms and limits.
-5. Define production and preview deployment permissions and required checks.
+4. Reassess the hosting provider only if the static GitHub Pages deployment no longer meets demonstrated requirements.
+5. Add appropriate deployment checks and decide whether pull-request previews are needed.
 6. Design the secure website submission endpoint and its hosting requirements.
 7. Decide how content schemas, generated indexes, feeds, and validation are shared between the content repository and website build.
 8. Define the custom-domain and DNS plan.
 
-No application code, hosting account, deployment project, domain, repository setting, or workflow is configured by this document.
+This document does not itself configure infrastructure. The repository currently contains a GitHub Pages deployment workflow; no custom domain, backend, database, or submission endpoint is configured.
