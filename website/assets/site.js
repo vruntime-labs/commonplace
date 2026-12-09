@@ -13,7 +13,6 @@ const theme = createInkTheme({
     toggle.setAttribute("aria-pressed", String(value === "dark"));
   },
 });
-
 if (toggle) bindToggle(toggle, theme);
 
 document.querySelectorAll("[data-year]").forEach((node) => {
@@ -42,7 +41,6 @@ const data = [
 const form = document.querySelector("#search-form");
 const input = document.querySelector("#q");
 const output = document.querySelector("#search-results");
-
 form?.addEventListener("submit", (event) => {
   event.preventDefault();
   const query = input.value.trim().toLowerCase();
@@ -52,14 +50,9 @@ form?.addEventListener("submit", (event) => {
     return;
   }
   const terms = query.split(/\s+/);
-  const matches = data.filter((entry) =>
-    terms.every((term) => entry.join(" ").toLowerCase().includes(term))
-  );
+  const matches = data.filter((entry) => terms.every((term) => entry.join(" ").toLowerCase().includes(term)));
   output.innerHTML = matches.length
     ? matches.map((entry) => `<a class="result" href="${entry[4]}"><small>${entry[1]}</small><strong>${entry[0]}</strong><p>${entry[2]}</p><span class="arrow">↗</span></a>`).join("")
     : '<p class="hint">No matching category or subject. Browse Discover and Learn directly. Resource-level search will expand as reviewed entries are published.</p>';
-  output.scrollIntoView({
-    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    block: "nearest",
-  });
+  output.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
 });
