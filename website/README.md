@@ -1,26 +1,32 @@
 # Commonplace Website
 
-**Status:** Static website foundation deployed through GitHub Pages from `main`.
+**Status:** Multi-page static website deployed through GitHub Pages from `main`.
 
-The site provides the approved reader-facing areas: Home, Discover (five MVP categories), Learn (approved learning subjects), Contribute (GitHub route and planned website intake), and About. A taxonomy-level search helps visitors find category and subject starting points; it does not claim to search a published resource library that does not exist yet.
+## Pages
 
-## Preview
+- `index.html` — Home and taxonomy-level search.
+- `discover.html` — the five approved resource categories.
+- `learn.html` — the approved learning subjects.
+- `contribute.html` — contribution routes and review expectations.
+- `about.html` — mission and project principles.
+- `assets/site.css` and `assets/site.js` — shared presentation and progressive enhancements.
 
 The public website is published at:
 
 https://vruntime-labs.github.io/commonplace/
 
-The workflow in `.github/workflows/deploy-pages.yml` deploys the contents of this `website/` directory when relevant changes reach `main`, and supports manual runs from the Actions tab. It configures GitHub Pages through `actions/configure-pages`; a separate initial Pages setup is not required.
+The workflow in `.github/workflows/deploy-pages.yml` deploys the contents of this `website/` directory when relevant changes reach `main`, and supports manual runs from the Actions tab. It configures GitHub Pages through `actions/configure-pages`.
 
 ## Source-of-truth boundary
 
-GitHub remains the source of truth for published content and review history. This first interface contains product orientation and approved taxonomy only. It does not seed resource records, invent authorship, or create a duplicate content library under `website/src/content`. Future editorial and community content must be integrated from a shared GitHub-controlled content source outside this application directory, following the approved content model and a reviewed technical architecture.
+GitHub remains the source of truth for published content and review history. These pages provide product orientation and approved taxonomy only. They do not seed resource records, invent authorship, or create a duplicate content library under `website/src/content`. Future editorial and community content must be integrated from a shared GitHub-controlled content source outside this application directory, following the approved content model and a reviewed technical architecture.
 
 ## Implementation
 
-- Framework-free static HTML, CSS, and progressive-enhancement JavaScript in one page.
+- Framework-free, multi-page static HTML with shared CSS and progressive-enhancement JavaScript.
 - No application dependencies, database, accounts, API, or backend.
 - Core content and navigation remain readable without JavaScript; theme and taxonomy search are enhancements.
+- Shared navigation and footer link the five pages; page content is available as ordinary crawlable HTML.
 - Responsive layouts support phones, tablets, laptops, desktops, and foldable viewport widths without requiring device-posture APIs.
 - Light, dark, and system themes; reduced-motion preference; semantic landmarks, skip navigation, and visible focus.
 - GitHub Actions publishes the static `website/` directory to GitHub Pages.
