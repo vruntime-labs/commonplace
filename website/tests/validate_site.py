@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Dependency-free checks for the Commonplace static website."""
+
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE_PATH = "/commonplace/"
+REQUIRED_ROUTES = (
+    "index.html",
+    "discover/index.html",
+    "learn/index.html",
+    "contribute/index.html",
+    "about/index.html",
+)
+LEGACY_PAGES = (
+    "discover.html",
+    "learn.html",
+    "contribute.html",
+    "about.html",
+)
+
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.duplicates = set()
+        self.references = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        element_id = attributes.get("id")
+        if element_id:
+            if element_id in self.ids:
+                self.duplicates.add(element_id)
+            self.ids.add(element_id)
+
+        for attribute in ("href", "src"):
+            value = attributes.get(attribute)
+            if value:
+                self.references.append((tag, attribute, value))
+
+
+def fail(message):
+    print(f"FAIL: {message}", file=sys.stderr)
+    return False
+
+
+def main():
+    ok = True
+    pages = sorted(ROOT.rglob("*.html"))
+    if not pages:
+        return 1 if fail("No HTML pages found under website/.") else 0
+
+    parsed = {}
+    for page in pages:
+        parser = PageParser()
+        try:
+            parser.feed(page.read_text(encoding="utf-8"))
+            parser.close()
+        except (OSError, UnicodeError, ValueError) as error:
+            ok = fail(f"Could not parse {page.relative_to(ROOT)}: {error}") and ok
+            continue
+        parsed[page] = parser
+        for duplicate in sorted(parser.duplicates):
+            ok = fail(f"{page.relative_to(ROOT)} has duplicate id={duplicate!r}.") and ok
+
+    for route in REQUIRED_ROUTES:
+        if not (ROOT / route).is_file():
+            ok = fail(f"Required route is missing: {route}") and ok
+
+    for legacy in LEGACY_PAGES:
+        if (ROOT / legacy).exists():
+            ok = fail(f"Legacy flat page still exists: {legacy}") and ok
+
+    for page, parser in parsed.items():
+        for tag, attribute, reference in parser.references:
+            parts = urlsplit(reference)
+            if parts.scheme or parts.netloc:
+                continue
+
+            raw_path = unquote(parts.path)
+            if raw_path.startswith("/"):
+                if raw_path == "/commonplace":
+                    target = ROOT / "index.html"
+                elif raw_path.startswith(BASE_PATH):
+                    relative = raw_path[len(BASE_PATH):]
+                    target = ROOT / (relative or "index.html")
+                else:
+                    ok = fail(
+                        f"{page.relative_to(ROOT)} has root URL outside "
+                        f"{BASE_PATH}: {reference}"
+                    ) and ok
+                    continue
+            elif raw_path:
+                target = page.parent / raw_path
+            else:
+                target = page
+
+            target = target.resolve()
+            if not target.is_relative_to(ROOT.resolve()):
+                ok = fail(f"{page.relative_to(ROOT)} escapes website/: {reference}") and ok
+                continue
+
+            if target.is_dir():
+                target = target / "index.html"
+            elif not target.suffix and not target.is_file():
+                target = target / "index.html"
+
+            if not target.is_file():
+                ok = fail(
+                    f"{page.relative_to(ROOT)} has missing {attribute} "
+                    f"target ({tag}): {reference}"
+                ) and ok
+                continue
+
+            fragment = unquote(parts.fragment)
+            if fragment and target.suffix.lower() == ".html":
+                target_parser = parsed.get(target)
+                if target_parser is None:
+                    target_parser = PageParser()
+                    try:
+                        target_parser.feed(target.read_text(encoding="utf-8"))
+                        target_parser.close()
+                    except (OSError, UnicodeError, ValueError) as error:
+                        ok = fail(f"Could not inspect {target}: {error}") and ok
+                        continue
+                if fragment not in target_parser.ids:
+                    ok = fail(
+                        f"{page.relative_to(ROOT)} links to missing fragment "
+                        f"#{fragment} in {target.relative_to(ROOT)}"
+                    ) and ok
+
+    if ok:
+        print(
+            f"PASS: checked {len(parsed)} HTML pages, required clean routes, "
+            "unique IDs, local href/src targets and HTML fragments."
+        )
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
