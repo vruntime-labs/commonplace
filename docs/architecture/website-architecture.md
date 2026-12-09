@@ -103,16 +103,14 @@ These are current implementation facts, not claims that the future content publi
 
 ## 7. Hosting options
 
-The host must support deployment from this repository, static output, preview builds, custom domains, HTTPS, and a sustainable free tier.
+The current host needs to serve static output from this repository over HTTPS. Custom-domain support is available if needed. Pull-request previews are not configured; preview support is a consideration for any future host change.
 
-| Provider | Role in evaluation | Notes to verify before selection |
+| Provider | Role | Notes |
 |---|---|---|
 | GitHub Pages | Current host | Publishes the static `website/` directory from `main`; see section 6. |
-| Cloudflare Pages | Alternative for future evaluation | Consider if preview deployments, build integration, or other demonstrated requirements exceed the current setup. |
-| Netlify | Alternative | Current free-plan credit, bandwidth, build, and preview limits. |
-| Vercel | Alternative | Current Hobby-plan eligibility and usage terms, as well as build and bandwidth limits. |
-| Netlify | Alternative | Current free-plan credit, bandwidth, build, and preview limits. |
-| Vercel | Alternative | Current Hobby-plan eligibility and usage terms, as well as build and bandwidth limits. |
+| Cloudflare Pages | Future alternative | Reassess if preview deployments, build integration, or other demonstrated requirements exceed the current setup. |
+| Netlify | Alternative | Recheck current free-plan credit, bandwidth, build, and preview limits before adoption. |
+| Vercel | Alternative | Recheck current Hobby-plan eligibility and usage terms, as well as build and bandwidth limits before adoption. |
 
 **Current choice:** GitHub Pages is hosting the initial static website. This is a deliberately simple first deployment, not a decision to host future dynamic submission infrastructure there. Reassess Cloudflare Pages or another host only if concrete requirements—such as preview deployments, build integration, or secure server-side intake—justify a change.
 
