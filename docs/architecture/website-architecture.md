@@ -84,7 +84,7 @@ The root repository README remains useful as a GitHub landing page. Once a produ
 
 ## 6. Current build and deployment
 
-The current website is a framework-free, multi-page static site. `index.html`, `discover.html`, `learn.html`, `contribute.html`, and `about.html` are separate documents with shared assets under `website/assets/`. GitHub Pages publishes the `website/` directory through `.github/workflows/deploy-pages.yml`.
+The current website is a framework-free, multi-page static site. `index.html`, `discover/index.html`, `learn/index.html`, `contribute/index.html`, and `about/index.html` are separate documents with shared assets under `website/assets/`. GitHub Pages publishes the `website/` directory through `.github/workflows/deploy-pages.yml`.
 
 - Pushes to `main` that change `website/**` or the deployment workflow trigger publication.
 - `workflow_dispatch` supports a manual deployment.
@@ -191,3 +191,8 @@ This document does not itself configure infrastructure. The repository currently
 ### Theme transition
 
 The static site vendors Vruntime Labs' Vruntime Ink Theme in `website/assets/inkbleed.js` and imports it locally from the shared page module. The theme controller stores the selected light/dark mode in local storage, initializes from the stored choice or the operating-system preference, and uses the View Transitions API for an organic ink-mask reveal. Unsupported browsers and reduced-motion preferences use an immediate theme change. The source, attribution notice, and Vruntime Labs Attribution License v1.0 are retained in `website/assets/`; every page footer visibly credits Vruntime Labs and links to the GitHub organisation and email contact. This is a local vendored module, not a CDN or package dependency.
+
+
+### Public page routes
+
+GitHub Pages serves the home document at `/commonplace/` and the four section documents from `website/discover/index.html`, `website/learn/index.html`, `website/contribute/index.html`, and `website/about/index.html`. The resulting public routes are `/commonplace/discover/`, `/commonplace/learn/`, `/commonplace/contribute/`, and `/commonplace/about/`. Internal navigation and taxonomy-search destinations use these routes rather than query strings or hash-only section navigation. Shared assets are referenced from the repository Pages base path.
