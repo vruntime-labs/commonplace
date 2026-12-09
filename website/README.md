@@ -1,35 +1,25 @@
 # Commonplace Website
 
-**Status:** Planned — application scaffold not yet created.
+**Status:** Initial static website foundation implemented; content integration and deployment remain pending.
 
-This directory is reserved for the public Commonplace website application.
+The site provides the approved reader-facing areas: Home, Discover (five MVP categories), Learn (approved learning subjects), Contribute (GitHub route and planned website intake), and About. A taxonomy-level search helps visitors find category and subject starting points; it does not claim to search a published resource library that does not exist yet.
 
-The website will provide the reader-facing experience for:
+## Source-of-truth boundary
 
-- Discovering developer resources.
-- Reading original editorial and community-contributed learning material.
-- Exploring learning tracks and maintainer-curated collections.
-- Searching across Discover and Learn.
-- Finding the approved contribution routes.
+GitHub remains the source of truth for published content and review history. This first interface contains product orientation and approved taxonomy only. It does not seed resource records, invent authorship, or create a duplicate content library under `website/src/content`. Future editorial and community content must be integrated from a shared GitHub-controlled content source outside this application directory, following the approved content model and a reviewed technical architecture.
 
-## Repository relationship
+## Implementation
 
-The website will be built and deployed from this same `vruntime-labs/commonplace` repository.
+- Framework-free static HTML, CSS, and progressive-enhancement JavaScript in one page.
+- No application dependencies, database, accounts, API, or backend.
+- Core content and navigation remain readable without JavaScript; theme and taxonomy search are enhancements.
+- Responsive layouts support phones, tablets, laptops, desktops, and foldable viewport widths without requiring device-posture APIs.
+- Light, dark, and system themes; reduced-motion preference; semantic landmarks, skip navigation, and visible focus.
 
-GitHub remains the source of truth for published content and its review history. The website is a presentation and discovery layer over shared content maintained outside this directory.
+This dependency-light first pass deliberately avoids selecting Astro, Pagefind, a hosting provider, or a deployment workflow before technical architecture review.
 
-**Do not create a duplicate published-content library under `website/src/content`.** The shared content directory and its build-time integration must be decided in the technical architecture before application code is added.
+## Not implemented
 
-## Implementation status
+Published resource records, shared content ingestion, full-text search, website-based contribution intake, hosting, domain, CI, preview deployments, and production deployment. Website submissions require a separately designed secure server-side or GitHub-backed mechanism; no write token may be exposed in browser code.
 
-This directory currently contains only this README. The following are not selected or configured:
-
-- Framework (Astro is a candidate).
-- Search implementation (Pagefind is a candidate).
-- Hosting provider (Cloudflare Pages is the leading candidate; GitHub Pages is the fallback candidate).
-- Build and deployment configuration.
-- Website-based contribution backend.
-
-See [Website Architecture](../docs/architecture/website-architecture.md) for the current proposal, reference research, constraints, and open decisions.
-
-Do not add application dependencies, deployment files, or generated build output until the relevant architecture decisions are reviewed and approved.
+See [Design Foundation](../docs/design/design-foundation.md) and [Website Architecture](../docs/architecture/website-architecture.md).
