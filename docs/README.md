@@ -22,6 +22,11 @@ This directory contains the planning and reference documents that guide Commonpl
 
 - [Content model](content/content-model.md): approved content types, provenance, metadata, relationships, and lifecycle states.
 
+## Architecture documents
+
+- [Platform language policy](architecture/language-policy.md): initial language baseline; framework, runtime, build tool, and hosting remain unselected.
+- [Website architecture](architecture/website-architecture.md): proposed `/website` application boundary, shared-content relationship, GitHub-first publishing model, and hosting evaluation.
+
 ## Governance documents
 
 - [Editorial policy](governance/editorial-policy.md): standards for original Commonplace publishing, community contributions, external resources, and editorial review.

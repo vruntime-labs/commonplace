@@ -47,11 +47,15 @@ Share resources, improve guides, correct information, contribute through GitHub,
 
 ## Project status
 
-Commonplace is currently in its planning and research phase.
+Commonplace is in its planning and design phase. Product strategy, information architecture, user journeys, the content model, and editorial and contribution policies have been documented. We are completing the design and technical architecture before application implementation begins.
 
-We are defining the product strategy, information architecture, content standards, contribution model, design system, and technical architecture before implementation begins.
+## GitHub and website
 
-The roadmap and feature scope will be documented as decisions are reviewed and approved.
+This repository is the project's source of truth and the contributor-facing workspace.
+
+The public website is planned as a separate application in the repository's `/website` directory and will be built and deployed from this same repository. It will present shared published content rather than maintain a duplicate content library.
+
+The website application and deployment are not implemented yet. See the [website directory](website/README.md) and [website architecture proposal](docs/architecture/website-architecture.md).
 
 ## Open source
 
