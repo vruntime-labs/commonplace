@@ -24,7 +24,7 @@ Commonplace should feel like a well-organised working reference: editorial in it
 | Blood red | `#8F1D2C` | Primary action surfaces |
 | Ruby red | `#B83B46` | Primary action hover |
 
-Contrast calculations for the default theme: primary text on the page background 13.03:1; supporting text 10.37:1; secondary labels 7.73:1; links 5.85:1; white on primary action 8.82:1; white on action hover 5.60:1. These calculations cover the listed pairs, not every rendered state or a complete WCAG 2.2 AA audit. No gradients or decorative purple surfaces.
+Contrast calculations for the default theme: primary text on the page background 13.03:1; supporting text 10.37:1; secondary labels 7.73:1; links on the page background 5.85:1 and on grouped surfaces 4.82:1; white on primary action 8.82:1; white on action hover 5.60:1. These calculations cover the listed pairs, not every rendered state or a complete WCAG 2.2 AA audit. No gradients or decorative purple surfaces.
 
 ### Typography
 
