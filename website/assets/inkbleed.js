@@ -151,7 +151,7 @@ export function createInkTheme(options = {}) {
 
   // Initial theme: stored choice, else system preference. No animation.
   const stored = readStored(o.storageKey);
-  apply(stored === 'dark' || stored === 'light' ? stored : systemPrefersDark() ? 'dark' : 'light');
+  apply(stored === 'dark' || stored === 'light' ? stored : get());
 
   return { get, set, toggle };
 }
