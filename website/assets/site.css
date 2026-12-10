@@ -12,3 +12,45 @@ section{scroll-margin-top:2rem}.section{padding-block:clamp(3.5rem,7vw,6rem)}.se
 @media(max-width:380px){.steps{grid-template-columns:1fr}.theme{padding:.45rem}.hero h1,.page-title{font-size:3rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @supports(padding:max(0px)){.sitefoot{padding-bottom:max(1.2rem,env(safe-area-inset-bottom))}}
+/* Blood Red visual system  default theme */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#241719;
+  --band:#392529;
+  --surface:#302024;
+  --ink:#F1DADB;
+  --soft:#D6C4C5;
+  --muted:#BBA9AA;
+  --line:#542E35;
+  --accent:#E07870;
+  --accent-hover:#F08D84;
+  --accent-soft:#392529;
+  --accent-text:#FFFFFF;
+  --action:#8F1D2C;
+  --action-hover:#B83B46;
+}
+@media(prefers-color-scheme:dark){
+  :root[data-theme=system]{
+    color-scheme:dark;
+    --paper:#241719;
+    --band:#392529;
+    --surface:#302024;
+    --ink:#F1DADB;
+    --soft:#D6C4C5;
+    --muted:#BBA9AA;
+    --line:#542E35;
+    --accent:#E07870;
+    --accent-hover:#F08D84;
+    --accent-soft:#392529;
+    --accent-text:#FFFFFF;
+    --action:#8F1D2C;
+    --action-hover:#B83B46;
+  }
+}
+.search button,.btn{background:var(--action);border-color:var(--action);color:#fff}
+.search button:hover,.btn:hover{background:var(--action-hover);border-color:var(--action-hover);color:#fff}
+.sitefoot{background:#180F12;color:#F1DADB}
+.foot-top .logo{color:#F1DADB}
+.foot-top p{color:#D6C4C5}
+.foot-nav a{color:#D6C4C5}
+.foot-bottom{border-top:1px solid #542E35;color:#BBA9AA}

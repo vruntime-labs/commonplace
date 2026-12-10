@@ -1,8 +1,8 @@
 # Commonplace — Design Foundation
 
 **Version:** 0.1  
-**Status:** Initial foundation implemented; review remains open  
-**Date:** 2026-12-09  
+**Status:** Blood Red visual direction approved; implementation in progress  
+**Date:** 2026-12-10  
 **Direction:** Editorial Workbench
 
 ## Design intent
@@ -11,19 +11,20 @@ Commonplace should feel like a well-organised working reference: editorial in it
 
 ## Visual system
 
-| Token | Light | Dark | Role |
-|---|---|---|---|
-| Paper | `#FAF7F1` | `#171A1C` | Page surface |
-| Band | `#F0EBE2` | `#202426` | Grouped section surface |
-| Surface | `#FFFDF9` | `#202426` | Inputs and menus |
-| Ink | `#1D2530` | `#EEE9DF` | Main text |
-| Soft ink | `#4F5861` | `#C0BBB1` | Supporting text |
-| Muted | `#626A70` | `#A09B92` | Secondary labels |
-| Line | `#DED8CE` | `#3B4142` | Dividers |
-| Accent | `#A83D20` | `#EE8354` | Links, focus, actions, wordmark stop |
-| Accent soft | `#F2E5DC` | `#382820` | Hover and selected surfaces |
+| Token | Value | Role |
+|---|---|---|
+| Oxblood charcoal | `#241719` | Main page background |
+| Dark burgundy | `#392529` | Grouped sections and hover surfaces |
+| Deep wine | `#302024` | Inputs and menus |
+| Pale rose | `#F1DADB` | Primary text |
+| Rose mist | `#D6C4C5` | Supporting text |
+| Muted rose | `#BBA9AA` | Secondary labels |
+| Wine edge | `#542E35` | Dividers and borders |
+| Crimson coral | `#E07870` | Links, focus, and wordmark stop |
+| Blood red | `#8F1D2C` | Primary action surfaces |
+| Ruby red | `#B83B46` | Primary action hover |
 
-Token contrast calculations: light accent on paper ≈5.86:1; white on the light accent ≈6.26:1; dark accent on dark paper ≈6.67:1. These do not replace a complete WCAG 2.2 AA audit of all rendered states. Accent use is restrained; no gradients or decorative purple surfaces.
+Contrast calculations for the default theme: primary text on the page background 13.03:1; supporting text 10.37:1; secondary labels 7.73:1; links 5.85:1; white on primary action 8.82:1; white on action hover 5.60:1. These calculations cover the listed pairs, not every rendered state or a complete WCAG 2.2 AA audit. No gradients or decorative purple surfaces.
 
 ### Typography
 
