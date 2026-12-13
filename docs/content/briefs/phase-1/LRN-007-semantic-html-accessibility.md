@@ -25,8 +25,8 @@ Show how choosing the right HTML element gives an interface useful structure and
 - **Secondary queries:** `button vs link accessibility`; `HTML headings and landmarks for screen readers`; `how to label HTML form inputs accessibly`
 - **Intent:** Informational / practical implementation guide. Confirm with the target SERP before drafting.
 - **Observed format sample:** MDN uses annotated markup examples; W3C WAI organizes guidance around page regions, labels, headings and structure.
-- **SEO title:** Semantic HTML and Accessibility: A Guide (42 characters)
-- **Meta description:** Learn how semantic HTML supports accessible interfaces. Build with native elements, clear headings, labels, and keyboard-first checks. (131 characters)
+- **SEO title:** Semantic HTML and Accessibility: A Guide (40 characters)
+- **Meta description:** Learn how semantic HTML supports accessible interfaces. Build with native elements, clear headings, labels, and keyboard-first checks. (134 characters)
 - **Slug:** `semantic-html-accessibility`
 - **Proposed H1:** Semantic HTML and Accessible Interfaces
 
