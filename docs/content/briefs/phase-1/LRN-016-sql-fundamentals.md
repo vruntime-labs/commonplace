@@ -25,7 +25,7 @@ Teach readers to model a small set of related data and predict what SQL queries 
 - **Secondary queries:** `primary key vs foreign key with examples`; `inner join vs left join with missing rows`; `SQL transactions commit and rollback example`
 - **Intent:** Informational / hands-on beginner tutorial. Validate the exact SERP format before writing.
 - **Observed format sample:** PostgreSQL's official tutorial provides runnable introductory SQL; its join lesson includes query examples and result tables, while constraints and transactions have separate reference sections.
-- **SEO title:** SQL Fundamentals: Tables, Keys and Joins (41 characters)
+- **SEO title:** SQL Fundamentals: Tables, Keys and Joins (40 characters)
 - **Meta description:** Learn relational database basics with tables, keys, joins, constraints, and transactions through small, runnable PostgreSQL examples. (133 characters)
 - **Slug:** `sql-fundamentals`
 - **Proposed H1:** SQL and Relational Database Fundamentals
