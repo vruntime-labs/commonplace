@@ -25,8 +25,8 @@ Teach a repeatable method for investigating software failures: define the sympto
 - **Secondary queries:** `how to create a minimal reproduction for a bug`; `how to test a debugging hypothesis`; `when to use logs vs breakpoints`
 - **Intent:** Informational / practical workflow guide. Confirm the target SERP and audience level before drafting.
 - **Observed format sample:** MIT's debugging course reading teaches a hypothesis-and-experiment loop; Chrome DevTools provides a step-by-step JavaScript debugging guide.
-- **SEO title:** Systematic Debugging: Find and Fix Software Bugs (49 characters)
-- **Meta description:** Use a repeatable debugging process to reproduce problems, test hypotheses, isolate causes, and verify fixes with practical examples. (131 characters)
+- **SEO title:** Systematic Debugging: Find and Fix Software Bugs (48 characters)
+- **Meta description:** Use a repeatable debugging process to reproduce problems, test hypotheses, isolate causes, and verify fixes with practical examples. (132 characters)
 - **Slug:** `systematic-debugging`
 - **Proposed H1:** Debugging: A Systematic Approach to Finding the Cause
 
