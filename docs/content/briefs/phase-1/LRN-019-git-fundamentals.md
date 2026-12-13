@@ -25,8 +25,8 @@ Help readers understand Git's model of snapshots and references while completing
 - **Secondary queries:** `Git staging area vs working tree`; `Git fast-forward vs merge commit`; `how to resolve a Git merge conflict locally`
 - **Intent:** Informational / hands-on beginner tutorial. Check target SERPs for the preferred walkthrough format before drafting.
 - **Observed format sample:** Pro Git uses a worked feature/hotfix scenario with command output and branch diagrams; the official `git merge` manual explains behavior and options.
-- **SEO title:** Git Fundamentals: Commits, Branches and Merges (49 characters)
-- **Meta description:** Learn how Git commits, branches, staging, and merges work through a safe local workflow and practical command examples. (118 characters)
+- **SEO title:** Git Fundamentals: Commits, Branches and Merges (46 characters)
+- **Meta description:** Learn how Git commits, branches, staging, and merges work through a safe local workflow and practical command examples. (119 characters)
 - **Slug:** `git-fundamentals`
 - **Proposed H1:** Git Fundamentals: Commits, Branches and Merging
 
