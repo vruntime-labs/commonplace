@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Commonplace — Knowledge worth keeping</title>
+<desc id="desc">An editorial desk composition with an open paper notebook, red marginal marks, source references and connected notes.</desc>
+<rect width="1200" height="630" fill="#f4efe5"/>
+<path d="M0 82H1200M0 548H1200" stroke="#d8cfc0" stroke-width="2"/>
+<text x="76" y="58" font-family="Arial,sans-serif" font-size="19" letter-spacing="5" fill="#6f6a61">THE DEVELOPER'S COMMONPLACE BOOK</text>
+<text x="76" y="210" font-family="Georgia,serif" font-size="112" fill="#20231f">Knowledge</text>
+<text x="76" y="324" font-family="Georgia,serif" font-size="112" font-style="italic" fill="#b5442b">worth keeping.</text>
+<text x="82" y="390" font-family="Arial,sans-serif" font-size="24" fill="#56584f">Tools, explanations and practical knowledge</text>
+<text x="82" y="426" font-family="Arial,sans-serif" font-size="24" fill="#56584f">for people who build with technology.</text>
+<g transform="translate(780 105) rotate(4 170 190)">
+<rect x="0" y="0" width="320" height="360" rx="3" fill="#e5ddce" stroke="#c6bba9" stroke-width="2"/>
+<rect x="18" y="18" width="284" height="324" fill="#fffdf7" stroke="#d8cfc0"/>
+<path d="M42 78H270M42 112H270M42 146H248M42 180H270M42 214H230M42 248H270M42 282H210" stroke="#d9d1c5" stroke-width="2"/>
+<path d="M42 57H155" stroke="#b5442b" stroke-width="5"/>
+<text x="42" y="45" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#777064">FIELD NOTE  /  001</text>
+<path d="M180 132l16 16 31-37" fill="none" stroke="#b5442b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 192c36-22 68-21 94 0s57 20 88-3" fill="none" stroke="#b5442b" stroke-width="3"/>
+<circle cx="242" cy="282" r="16" fill="none" stroke="#b5442b" stroke-width="3"/>
+</g>
+<text x="76" y="594" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#777064">DISCOVER  /  LEARN  /  CONTRIBUTE</text>
+<text x="1118" y="594" text-anchor="end" font-family="Arial,sans-serif" font-size="16" fill="#777064">VRUNTIME LABS</text>
+</svg>
