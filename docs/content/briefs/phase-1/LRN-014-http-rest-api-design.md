@@ -25,8 +25,8 @@ Help readers design and reason about a small HTTP API by separating protocol sem
 - **Secondary queries:** `HTTP methods safe vs idempotent`; `PUT vs PATCH in an HTTP API`; `REST API error responses RFC 9457`
 - **Intent:** Informational / practical API design guide. Confirm the result-page mix before drafting.
 - **Observed format sample:** Microsoft Learn provides a design guide with examples and method tables; RFCs and Fielding's dissertation are normative or foundational references rather than beginner tutorials.
-- **SEO title:** REST API Design: HTTP Methods and Status Codes (47 characters)
-- **Meta description:** Understand HTTP semantics, REST constraints, status codes, and API error responses through a practical resource-based API design. (128 characters)
+- **SEO title:** REST API Design: HTTP Methods and Status Codes (46 characters)
+- **Meta description:** Understand HTTP semantics, REST constraints, status codes, and API error responses through a practical resource-based API design. (129 characters)
 - **Slug:** `http-rest-api-design`
 - **Proposed H1:** HTTP, REST and API Design Fundamentals
 
