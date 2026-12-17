@@ -1,6 +1,6 @@
 ---
 id: LRN-006
-title: "How the Web Works: From URL to Browser Page"
+title: "How the Web Works: From URL to a Rendered Web Page"
 slug: how-the-web-works
 summary: "Follow a browser navigation from a URL through DNS, secure connections, HTTP, resource loading, and browser rendering. Learn how to inspect requests and troubleshoot common page-load failures."
 content_type: guide
@@ -31,7 +31,7 @@ seo:
     - DNS and HTTP explained
     - browser rendering process
     - HTTP request and response
-  title: "How the Web Works: From URL to Browser Page"
+  title: "How the Web Works: From URL to a Rendered Web Page"
   meta_description: "Learn how the web works: follow a URL through DNS, HTTPS, HTTP requests, resource loading and browser rendering, then inspect a page yourself."
   search_intent: informational
 review_status:
@@ -42,7 +42,7 @@ review_status:
 lifecycle_status: draft
 ---
 
-# How the Web Works: From URL to Browser Page
+# How the Web Works: From URL to a Rendered Web Page
 
 **Quick answer:** When you open a website, your browser interprets its URL, uses DNS information to locate the host, establishes or reuses a network connection, and exchanges HTTP messages with a server or intermediary. It then loads the document's resources and processes HTML, CSS, and JavaScript to display an interactive page. Caching, connection reuse, redirects, and parallel requests mean the exact sequence varies.
 
