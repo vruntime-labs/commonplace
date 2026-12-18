@@ -2,9 +2,9 @@
 
 ## Project status
 
-Commonplace is currently in its planning and repository-foundation phase. The website and its content-processing systems are not yet deployed.
+Commonplace currently operates a public, static website on GitHub Pages and a public GitHub repository. The website provides informational pages only; it has no account system, application API, database, or website-based submission endpoint. Contributions currently enter through GitHub issues and pull requests.
 
-This policy will evolve as the project adds software, infrastructure, and public services.
+The website deployment workflow runs through GitHub Actions. This policy will be updated as the project adds content processing, dynamic services, or other infrastructure.
 
 ## Scope
 
