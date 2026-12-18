@@ -68,12 +68,6 @@ with:
 
 The second example communicates a heading and a button using native elements. A browser exposes their semantics to accessibility APIs, and the button already supports standard keyboard interaction. The first example needs extra work to recreate those behaviours and communicate the same meaning.
 
-Semantic HTML can improve:
-- **Navigation:** headings and landmarks help people move through a page.
-- **Interaction:** native controls provide expected keyboard and browser behaviour.
-- **Comprehension:** meaningful structure makes relationships easier to understand.
-- **Maintainability:** developers can read and change code with clearer intent.
-
 ## 2. Build a meaningful document structure
 
 A typical page can use elements such as:
@@ -117,7 +111,7 @@ A simple structure might look like this:
 </body>
 ```
 
-Use elements because their meaning fits the content, not because their default appearance is convenient. A `<section>` is a thematic grouping, not simply a replacement for every `<div>`. A section generally benefits from a heading. Use a plain `<div>` when no more specific element describes the grouping.
+Use elements because their meaning fits the content, not because their default appearance is convenient. A `<section>` is a thematic grouping, not a replacement for every `<div>`; use a plain `<div>` when no more specific element fits.
 
 Landmarks such as `<main>` and `<nav>` help assistive-technology users move between major page regions. If a page contains more than one navigation landmark, give each a distinguishable accessible name, such as “Primary” and “In this guide”. Do not add redundant ARIA roles where native HTML already provides the same semantics.
 
@@ -137,7 +131,7 @@ A practical article hierarchy could be:
 
 Choose heading levels based on the relationship between sections. Avoid selecting a heading level only because it looks smaller or larger; CSS controls appearance. Descriptive headings also help readers scan and locate relevant sections.
 
-A clear primary page heading is a useful convention, but do not treat the number of `<h1>` elements as a standalone accessibility test. The important task is to create a meaningful, understandable hierarchy.
+Use a clear primary page heading as a practical convention; the important task is a meaningful, understandable hierarchy.
 
 ## 4. Links and buttons have different jobs
 
@@ -155,7 +149,7 @@ Use a button for an action:
 <button type="button" onclick="openHelp()">Open help</button>
 ```
 
-A clickable `<div>` is not automatically equivalent to a button. If custom scripting is used to imitate a control, developers must recreate its accessible name, role, state, focus behaviour, and keyboard interaction. Prefer the native element whenever it fits.
+A clickable `<div>` does not automatically behave like a button. Custom controls must recreate accessible name, role, state, focus, and keyboard behaviour; prefer native elements.
 
 Write link text that makes sense in context. “Read the HTML semantics guide” is more informative than a page full of repeated “click here” links. Keep visible focus indicators; do not remove outlines without providing a clear replacement.
 
@@ -181,7 +175,7 @@ The label's `for` value matches the input's `id`. A label can also wrap its cont
 
 For related choices, use `<fieldset>` and `<legend>` to provide a group label. Explain required formats before submission when they are not obvious. When validation fails, identify the field, explain the problem in text, and tell the user how to correct it. Do not rely on colour alone.
 
-For a custom validation message, an error can be associated with its field using `aria-describedby`; set `aria-invalid="true"` when the field is actually invalid. Keep the error text visible and ensure dynamically announced messages are implemented and tested appropriately. ARIA attributes do not replace useful visible instructions.
+Associate custom errors with fields using `aria-describedby`, and set `aria-invalid="true"` only when a field is invalid. Keep error text visible; ARIA does not replace instructions.
 
 ## 6. Write useful text alternatives for images
 
@@ -245,7 +239,7 @@ A quick keyboard review can reveal problems that are easy to miss with a mouse.
 7. Confirm that dialogs and menus can be opened, used, and closed without trapping focus unexpectedly.
 8. Submit an invalid form and check that errors are understandable and actionable.
 
-Keyboard testing is a first check, not a complete accessibility audit. Also inspect the page with browser accessibility tools, zoom and reflow the content, and test with assistive technologies where possible. Automated tools can find some issues, but they cannot determine whether every label, instruction, alternative, or interaction makes sense.
+Keyboard testing is only a first check. Also inspect with browser accessibility tools, zoom and reflow the page, and test with assistive technologies where possible. Automated tools cannot judge whether every label or interaction makes sense.
 
 ## 10. Practical exercise: refactor a generic page
 
@@ -272,7 +266,7 @@ Refactor it by:
 - Making Save a native button.
 - Checking that every control can be reached and operated using only the keyboard.
 
-Before considering the exercise complete, inspect the result in a browser. Check the focus order, labels, heading list, and accessibility tree. The goal is not to add as many semantic elements or ARIA attributes as possible; it is to make the page's structure and interactions understandable.
+Inspect the result in a browser: check focus order, labels, headings, and the accessibility tree. The goal is understandable structure, not maximum ARIA.
 
 ## Frequently asked questions
 
