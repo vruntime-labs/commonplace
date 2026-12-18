@@ -44,8 +44,6 @@ lifecycle_status: draft
 
 **Quick answer:** Semantic HTML uses elements according to their meaning and purpose. A `<nav>` identifies navigation, a `<button>` performs an action, and a `<label>` names a form control. These built-in meanings help browsers, assistive technologies, and other tools interpret an interface. Start with native HTML, add ARIA only when needed, and test that the page works with a keyboard.
 
-A page can look polished and still be difficult to understand or operate. A navigation item might be built from a clickable `<div>`; a form field might have only placeholder text; or a heading might be chosen because its font size looks right. These choices can hide useful information from people who navigate by keyboard, use screen readers, or interact with the page in a different way.
-
 Semantic HTML gives structure and purpose to content. It is not an accessibility guarantee by itself, but it provides a reliable foundation.
 
 ## 1. What semantic HTML means
