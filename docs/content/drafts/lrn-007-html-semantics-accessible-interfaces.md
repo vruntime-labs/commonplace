@@ -40,7 +40,7 @@ review_status:
 lifecycle_status: draft
 ---
 
-# HTML Semantics and Accessible Interfaces: A Practical Guide
+# Semantic HTML and Accessible Interfaces: A Practical Guide
 
 **Quick answer:** Semantic HTML uses elements according to their meaning and purpose. A `<nav>` identifies navigation, a `<button>` performs an action, and a `<label>` names a form control. These built-in meanings help browsers, assistive technologies, and other tools interpret an interface. Start with native HTML, add ARIA only when needed, and test that the page works with a keyboard.
 
@@ -173,7 +173,15 @@ The label's `for` value matches the input's `id`. A label can also wrap its cont
 
 For related choices, use `<fieldset>` and `<legend>` to provide a group label. Explain required formats before submission when they are not obvious. When validation fails, identify the field, explain the problem in text, and tell the user how to correct it. Do not rely on colour alone.
 
-Associate custom errors with fields using `aria-describedby`, and set `aria-invalid="true"` only when a field is invalid. Keep error text visible; ARIA does not replace instructions.
+For a custom error, connect the message to the field so assistive technology can discover it:
+
+```html
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" aria-invalid="true" aria-describedby="email-error">
+<p id="email-error">Enter an email address in the format name@example.com.</p>
+```
+
+Set `aria-invalid="true"` only while the field is invalid, and keep the error text visible. ARIA supplements the message; it does not replace clear instructions or useful validation.
 
 ## 6. Write useful text alternatives for images
 
@@ -234,7 +242,7 @@ A quick keyboard review can reveal problems that are easy to miss with a mouse.
 4. Check that the focus indicator is visible and follows a logical order.
 5. Press Enter on links and use Space or Enter on buttons as appropriate.
 6. Operate checkboxes, radio buttons, selects, and form fields using their expected keyboard controls.
-7. Confirm that dialogs and menus can be opened, used, and closed without trapping focus unexpectedly.
+7. Confirm that menus and dialogs can be opened, used, and closed by keyboard. A modal dialog should keep focus within the dialog while it is open and return focus appropriately when it closes; other custom widgets should follow their documented keyboard pattern.
 8. Submit an invalid form and check that errors are understandable and actionable.
 
 Keyboard testing is only a first check. Also inspect with browser accessibility tools, zoom and reflow the page, and test with assistive technologies where possible. Automated tools cannot judge whether every label or interaction makes sense.
