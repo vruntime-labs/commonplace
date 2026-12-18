@@ -245,7 +245,7 @@ Use the browser's Console and Network panels together. The Console can reveal Ja
 You can investigate a page without installing extra software. Use a site you own or a public documentation page.
 
 1. Open the page in a Chromium-based browser.
-2. Open Developer Tools with F12 or Ctrl+Shift+I.
+2. Open Developer Tools with F12 or Ctrl+Shift+I on Windows/Linux, or Cmd+Option+I on macOS.
 3. Select the **Network** panel.
 4. Reload the page while the panel is open.
 5. Select the main document request.
@@ -318,6 +318,19 @@ Remember this simplified model:
 It is a guide for investigation, not a rigid sequence. Caches, connection reuse, HTTP/3, service workers, CDNs, and parallel loading all affect what happens in practice.
 
 When something breaks, ask which layer failed and what evidence supports that conclusion. That habit is one of the most useful foundations a new web developer can build.
+
+## Glossary
+
+- **Browser:** Software that requests web resources and presents them to people.
+- **Cache:** A store of reusable responses or other data that can reduce repeated work and network transfers.
+- **CDN (content delivery network):** A distributed network of servers that can deliver content closer to users and may cache eligible responses.
+- **DNS (Domain Name System):** The distributed naming system used to look up records associated with domain names.
+- **DOM (Document Object Model):** The browser's structured, in-memory representation of an HTML document.
+- **HTTP (Hypertext Transfer Protocol):** The application-layer protocol used for web requests and responses.
+- **HTTPS:** HTTP protected by TLS.
+- **IP address:** A network-layer address used to identify an interface or destination on an IP network.
+- **TLS (Transport Layer Security):** A protocol that helps protect data exchanged over a connection and authenticate the server.
+- **URL (Uniform Resource Locator):** A reference that identifies a resource and how it can be accessed.
 
 ## Internal link plan
 
