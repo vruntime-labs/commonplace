@@ -307,7 +307,7 @@ nav a{font-weight:700}
 .standard-list p{color:#fff2e4;border-color:#ffffff50}
 .standard-list b{color:#fff}
 .band{background:var(--teal);border-block:2px solid var(--ink)}
-.band .eyebrow,.band .num,.band .textlink{color:var(--accent)}
+.band .eyebrow,.band .num,.band .textlink{color:#70401f}
 .band .lead,.band .section-head>p{color:var(--ink)}
 .row,.item,.principles article{border-color:var(--line-strong)}
 .row:hover,.result:hover{background:var(--teal);color:var(--ink)}
