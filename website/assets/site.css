@@ -471,3 +471,11 @@ nav a{font-weight:700}
   .guide-toc ol{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
   .index-toolbar label,.index-toolbar select{min-width:0;flex:1}
 }
+
+
+.index-other-shelves{margin:2rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line)}
+.other-shelf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.other-shelf-grid article{padding:1rem 0;border-bottom:1px solid var(--line)}
+.other-shelf-grid strong{font:500 1.2rem var(--serif)}
+.other-shelf-grid p{max-width:520px;color:var(--soft);font-size:.78rem;line-height:1.6;margin:.4rem 0 0}
+@media(max-width:760px){.other-shelf-grid{grid-template-columns:1fr}}
