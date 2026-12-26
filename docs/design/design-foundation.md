@@ -1,9 +1,9 @@
 # Commonplace — Design Foundation
 
 **Version:** 0.1  
-**Status:** Blood Red visual direction approved; implementation in progress  
+**Status:** Coastal Caramel visual direction approved; implemented in the static website  
 **Date:** 2026-12-10  
-**Direction:** Editorial Workbench
+**Direction:** Editorial Workbench / Coastal Caramel
 
 ## Design intent
 
@@ -11,26 +11,26 @@ Commonplace should feel like a well-organised working reference: editorial in it
 
 ## Visual system
 
-| Token | Value | Role |
-|---|---|---|
-| Oxblood charcoal | `#241719` | Main page background |
-| Dark burgundy | `#392529` | Grouped sections and hover surfaces |
-| Deep wine | `#302024` | Inputs and menus |
-| Pale rose | `#F1DADB` | Primary text |
-| Rose mist | `#D6C4C5` | Supporting text |
-| Muted rose | `#BBA9AA` | Secondary labels |
-| Wine edge | `#542E35` | Dividers and borders |
-| Crimson coral | `#E07870` | Links, focus, and wordmark stop |
-| Blood red | `#8F1D2C` | Primary action surfaces |
-| Ruby red | `#B83B46` | Primary action hover |
+| Token | Light value | Dark value | Role |
+|---|---|---|---|
+| Paper | `#F5EBDD` | `#211F1B` | Main page background |
+| Paper deep | `#EAD9C4` | `#302A23` | Grouped sections and editorial notes |
+| Surface | `#FFF8ED` | `#2A2721` | Inputs and reference surfaces |
+| Ink | `#29251F` | `#F3EADC` | Primary text |
+| Soft | `#5F554A` | `#D0C2B0` | Supporting text |
+| Muted | `#75685A` | `#AA9A86` | Secondary labels |
+| Line | `#CDB79E` | `#4B4034` | Fine rules and borders |
+| Toffee | `#9F602F` | `#D99A68` | Primary accent and wordmark stop |
+| Aqua | `#85CED1` | `#85CED1` | Accent surfaces and focus |
+| Aqua deep | `#286D6A` | `#9BDADD` | Text links and emphasis |
 
-Contrast calculations for the default theme: primary text on the page background 13.03:1; supporting text 10.37:1; secondary labels 7.73:1; links on the page background 5.85:1 and on grouped surfaces 4.82:1; white on primary action 8.82:1; white on action hover 5.60:1. These calculations cover the listed pairs, not every rendered state or a complete WCAG 2.2 AA audit. No gradients or decorative purple surfaces.
+The palette is tactile and paper-led: warm cream, aqua and toffee are the defining relationship. Use fine rules, paper texture and restrained offset edges; avoid gradients, unrelated teal substitutions, generic dashboard cards and heavy shadows. Contrast must be checked for each rendered pair and state; this token list is not a complete WCAG 2.2 AA audit.
 
 ### Typography
 
-- Display emphasis: system serif (`Georgia`, `Times New Roman`, serif).
-- UI and body: system sans-serif, preferring Inter when installed.
-- Technical metadata: system monospace.
+- Display headings: heavy condensed sans (`Impact`, `Arial Black`, or system sans fallback), uppercase and tightly tracked.
+- Editorial reading headings: system serif (`Georgia`, `Times New Roman`, serif).
+- UI and body: system sans-serif. Technical metadata and code: system monospace.
 - No remote font request. Self-hosted font files can be added after subfamily and multilingual glyph coverage are verified.
 - Fluid display sizing; body copy uses a comfortable reading line-height.
 
@@ -55,7 +55,7 @@ Semantic landmarks, labelled navigation and search, real links and buttons, skip
 
 ## Content and trust boundaries
 
-The initial website contains interface copy and product taxonomy only. It does not fabricate resource listings, authors, activity counts, testimonials, licences, verification badges, or maintenance claims. Future content must be integrated from a shared GitHub-controlled source outside the website application directory. Contributed code, prompts, skills, MCP servers, scripts, and shell instructions are untrusted and are never executed by the website. Editorial review is not a security audit.
+The website now includes a small source-led first edition: eight Index entries and three technical guides. Each entry distinguishes third-party origin from Commonplace editorial material, links to its source, and records review scope and unknowns. It avoids claims of blanket testing, security endorsement or universal compatibility. The pages are maintained as static HTML for now; future repository-driven generation should read from a shared GitHub-controlled content source outside the website application directory. Contributed code, prompts, skills, MCP servers, scripts, and shell instructions are untrusted and are never executed by the website. Editorial review is not a security audit.
 
 ## Implementation boundary
 
