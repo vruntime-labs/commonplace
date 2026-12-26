@@ -14,13 +14,15 @@ Commonplace should feel like a well-organised working reference: editorial in it
 | Token | Light value | Dark value | Role |
 |---|---|---|---|
 | Paper | `#F5EBDD` | `#211F1B` | Main page background |
-| Paper deep | `#EAD9C4` | `#302A23` | Grouped sections and editorial notes |
-| Surface | `#FFF8ED` | `#2A2721` | Inputs and reference surfaces |
+| Paper deep | `#E9DDCA` | `#302A23` | Grouped sections and editorial notes |
+| Surface | `#FFF9EF` | `#2A2721` | Inputs and reference surfaces |
 | Ink | `#29251F` | `#F3EADC` | Primary text |
 | Soft | `#5F554A` | `#D0C2B0` | Supporting text |
 | Muted | `#75685A` | `#AA9A86` | Secondary labels |
-| Line | `#CDB79E` | `#4B4034` | Fine rules and borders |
-| Toffee | `#9F602F` | `#D99A68` | Primary accent and wordmark stop |
+| Line | `#D8C8B4` | `#4B4034` | Fine rules and borders |
+| Line strong | `#B9A58D` | `#6C5947` | Strong dividers and controls |
+| Toffee | `#9F602F` | `#D99A68` | Primary accent |
+| Toffee text | `#945629` | `#D99A68` | Accent text and wordmark stop |
 | Aqua | `#85CED1` | `#85CED1` | Accent surfaces and focus |
 | Aqua deep | `#286D6A` | `#9BDADD` | Text links and emphasis |
 
@@ -28,8 +30,7 @@ The palette is tactile and paper-led: warm cream, aqua and toffee are the defini
 
 ### Typography
 
-- Display headings: heavy condensed sans (`Impact`, `Arial Black`, or system sans fallback), uppercase and tightly tracked.
-- Editorial reading headings: system serif (`Georgia`, `Times New Roman`, serif).
+- Display and editorial reading headings: system serif (`Georgia`, `Times New Roman`, serif), matching the homepage and guide pages.
 - UI and body: system sans-serif. Technical metadata and code: system monospace.
 - No remote font request. Self-hosted font files can be added after subfamily and multilingual glyph coverage are verified.
 - Fluid display sizing; body copy uses a comfortable reading line-height.
@@ -51,7 +52,7 @@ The palette is tactile and paper-led: warm cream, aqua and toffee are the defini
 
 ## Accessibility and interaction
 
-Semantic landmarks, labelled navigation and search, real links and buttons, skip link, visible keyboard focus, and reduced-motion support. The mobile menu uses native `details` disclosure. Theme cycles System → Dark → Light and persists locally where storage is available. Search indexes only approved category and subject labels; it must not imply that published resource entries already exist.
+Semantic landmarks, labelled navigation and search, real links and buttons, skip link, visible keyboard focus, and reduced-motion support. The mobile menu uses native `details` disclosure. Theme cycles System → Dark → Light and persists locally where storage is available. Homepage search routes to the published Index. The Index filters its crawlable entry list by text, category and origin; its query state is represented in the URL.
 
 ## Content and trust boundaries
 
@@ -59,7 +60,7 @@ The website now includes a small source-led first edition: eight Index entries a
 
 ## Implementation boundary
 
-The first implementation is framework-free static HTML, CSS, and a small progressive-enhancement script. This avoids prematurely locking the project into Astro, a search engine, a backend, hosting, or deployment before the technical architecture is approved. No database, account system, API, submission endpoint, hosting account, deployment configuration, or workflow is introduced in this pass.
+The current implementation is framework-free static HTML, CSS, and a small progressive-enhancement script, published through the repository's GitHub Pages workflow. It has no database, account system, API, or submission endpoint. Shared content ingestion and larger-scale search remain future work.
 
 ## Review checklist
 
