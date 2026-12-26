@@ -113,7 +113,7 @@ Counts below are claims shown by the source at the time of inspection. They can 
 
 ## Individual-entry index
 
-The website index is available at `/commonplace/skills/` and contains **1,377 attributed links** as of 2026-12-26:
+The website index is available at `/commonplace/skills/` and contains **1,389 attributed skill and community-resource entries** as of 2026-12-26:
 
 | Source | Indexed entries | Method |
 |---|---:|---|
@@ -122,11 +122,11 @@ The website index is available at `/commonplace/skills/` and contains **1,377 at
 | alirezarezvani/claude-skills | 502 | `SKILL.md` files in the repository tree; includes supported agent-specific skill directories |
 | Orchestra-Research/AI-Research-SKILLs | 98 | `SKILL.md` files in the repository tree |
 | yusufkaraaslan/Skill_Seekers | 2 | Non-test `SKILL.md` definitions; generated test fixtures excluded |
-| travisvn/awesome-claude-skills | 2 | Additional community collection links not already represented by the other source records |
+| travisvn/awesome-claude-skills | 14 | Individual skill and project links listed in the catalogue's Individual Skills section |
 
 The getdesign.md DESIGN.md Library is a separate external directory listing 733 website design references; it is not counted as agent skills. The DESIGN.md Pro product page is catalogued as a commercial tool, not as a skill.
 
-The index contains metadata and source links only. It does not copy skill instructions, scripts, reference files, design files or assets. Repository-level licences do not automatically establish the licence of every nested or third-party contribution. Individual skill licences, dependencies, compatibility and safety remain unreviewed. The VoltAgent README advertises a larger total than the number of individual links extracted, so the index must not be described as a complete mirror of that collection.
+Each entry displays its name, a purpose summary, source-specific usage guidance, and a GitHub link. For repository SKILL.md entries, the purpose summary is a concise index description based on the skill's name and collection category; the linked SKILL.md remains authoritative for exact scope, examples, prerequisites and limitations. VoltAgent's individual directory entries point to the directory detail page and the collection repository because the README links to officialskills.sh rather than a per-skill GitHub file. The index does not copy skill instructions, scripts, reference files, design files or assets. Repository-level licences do not automatically establish the licence of every nested or third-party contribution. Individual skill licences, dependencies, compatibility and safety remain unreviewed. Install commands are based on each source repository's current README and may change; verify them before use. The VoltAgent README advertises a larger total than the number of individual links extracted, so the index must not be described as a complete mirror of that collection.
 
 ## Publication checklist
 
