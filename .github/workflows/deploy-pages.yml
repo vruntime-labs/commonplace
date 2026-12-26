@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: "github-pages-${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}"
+  group: "github-pages-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
