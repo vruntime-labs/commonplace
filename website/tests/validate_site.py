@@ -71,22 +71,57 @@ def validate_homepage():
         "Strict TypeScript",
         "Structured System Prompt Skeleton",
         "Source verified",
-        "Tested (TS 5.x)",
+        "Source checked",
         "Editorial review",
         "Traceable",
         "Provenance",
         "Scoped",
         "Honest",
+        "How to read an entry",
+        'href="/commonplace/discover/mcp-specification/"',
+        'href="/commonplace/discover/typescript-config-baseline/"',
+        'href="/commonplace/discover/structured-system-prompt/"',
+        'id="ways-through"',
     )
     for content in required_content:
         if content not in homepage:
             ok = fail(f"Homepage is missing required ledger or editorial content: {content}") and ok
 
-    removed_content = ("THE EDITORIAL STANDARD", "FIG. 02", "Browse the Index ↗", "Open the Reading Room ↗")
-    for content in removed_content:
-        if content in homepage:
-            ok = fail(f"Homepage still contains duplicate content: {content}") and ok
+    if '<details class="entry-guide-details">' not in homepage:
+        ok = fail("Homepage entry guide must be collapsed by default using details.") and ok
+    if '<figure class="hero-figure entry-preview">' in homepage:
+        ok = fail("The old standalone entry anatomy figure should be replaced by the drawer.") and ok
+    return ok
 
+
+def validate_reference_pages():
+    required = (
+        "discover/mcp-specification/index.html",
+        "discover/typescript-config-baseline/index.html",
+        "discover/structured-system-prompt/index.html",
+        "learn/mcp-fundamentals/index.html",
+    )
+    ok = True
+    for route in required:
+        page = ROOT / route
+        if not page.is_file():
+            ok = fail(f"Reference page is missing: {route}") and ok
+            continue
+        source = page.read_text(encoding="utf-8")
+        for marker in ('<main id="main">', 'rel="canonical"', 'Last verified: 26 Dec 2026'):
+            if marker not in source:
+                ok = fail(f"{route} is missing required page metadata or verification marker: {marker}") and ok
+
+    index = (ROOT / "discover/index.html").read_text(encoding="utf-8")
+    for marker in ('data-resource-filters', 'data-filter="category"', 'data-filter="origin"', 'data-filter="status"', 'data-resource-card', 'data-filter-reset'):
+        if marker not in index:
+            ok = fail(f"Index is missing filter behaviour: {marker}") and ok
+    if "No resources published yet." in index:
+        ok = fail("Index still displays the stale empty state despite published entries.") and ok
+
+    learn = (ROOT / "learn/index.html").read_text(encoding="utf-8")
+    if "/commonplace/learn/mcp-fundamentals/" not in learn:
+        ok = fail("Reading Room does not link to its first guide.") and ok
     return ok
 
 
@@ -118,6 +153,7 @@ def main():
             ok = fail(f"Legacy flat page still exists: {legacy}") and ok
 
     ok = validate_homepage() and ok
+    ok = validate_reference_pages() and ok
 
     for page, parser in parsed.items():
         for tag, attribute, reference in parser.references:
