@@ -55,8 +55,8 @@
     <div class="wrap head">
       <a class="logo" href="/commonplace/" aria-label="Commonplace home">commonplace<b>.</b></a>
       <nav class="primary" aria-label="Main navigation">
-        <a href="/commonplace/discover/">Discover</a>
-        <a href="/commonplace/learn/">Learn</a>
+        <a href="/commonplace/discover/">Index</a>
+        <a href="/commonplace/learn/">Reading Room</a>
         <a href="/commonplace/contribute/">Contribute</a>
         <a href="/commonplace/about/">About</a>
       </nav>
@@ -65,8 +65,8 @@
         <details class="mobile">
           <summary aria-label="Open navigation">Menu</summary>
           <nav aria-label="Mobile navigation">
-            <a href="/commonplace/discover/">Discover</a>
-            <a href="/commonplace/learn/">Learn</a>
+            <a href="/commonplace/discover/">Index</a>
+            <a href="/commonplace/learn/">Reading Room</a>
             <a href="/commonplace/contribute/">Contribute</a>
             <a href="/commonplace/about/">About</a>
           </nav>
@@ -87,16 +87,52 @@
           <input id="q" type="search" placeholder="Search tools, concepts, guides…">
           <button type="submit">Search</button>
         </form>
-        <p class="hint">Search the current index. Public reading, no account required.</p>
+        <p class="hint">Search 16 topics across the Index and Reading Room.</p>
+        <div class="search-suggestions" aria-label="Suggested searches">
+          <span>TRY</span>
+          <button type="button" data-query="MCP servers">MCP servers</button>
+          <button type="button" data-query="Prompts">Prompts</button>
+          <button type="button" data-query="Developer tools">Developer tools</button>
+          <button type="button" data-query="Software architecture">Architecture</button>
+        </div>
+        <section class="recent-ledger" aria-labelledby="recent-title">
+          <div class="ledger-heading">
+            <div><p class="eyebrow">THE INDEX, TODAY</p><h2 id="recent-title">Recently added</h2></div>
+            <span class="ledger-count">0 published entries</span>
+          </div>
+          <div class="ledger-empty">
+            <span class="ledger-mark" aria-hidden="true">01—</span>
+            <div><strong>The first entries are being prepared.</strong><p>We’re checking original sources, attribution, licences and the limits of each review before anything enters the public ledger.</p><a class="textlink" href="/commonplace/contribute/">See how entries are reviewed ↗</a></div>
+          </div>
+          <p class="ledger-foot">16 topics mapped · Public reading · No account required</p>
+        </section>
         <div id="search-results" class="results" aria-live="polite" hidden></div>
         <div class="hero-links">
-          <a class="textlink" href="/commonplace/discover/">Browse the index <span aria-hidden="true">↗</span></a>
-          <a class="textlink secondary-link" href="/commonplace/learn/">Open the reading room <span aria-hidden="true">↗</span></a>
+          <a class="textlink" href="/commonplace/discover/">Browse the Index <span aria-hidden="true">↗</span></a>
+          <a class="textlink secondary-link" href="/commonplace/learn/">Open the Reading Room <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <img class="hero-art" src="/commonplace/assets/commonplace-social.svg" alt="Coastal Caramel palette artwork with aqua and toffee colour cards on warm cream paper." width="1200" height="630">
-        <figcaption><span>FIG. 01</span> A place to collect what is worth returning to.</figcaption>
+      <figure class="hero-figure entry-preview">
+        <div class="preview-top"><span>FIG. 01 / ENTRY ANATOMY</span><span class="preview-stamp">SAMPLE</span></div>
+        <article class="preview-card">
+          <p class="preview-kicker">ILLUSTRATIVE ENTRY · NOT PUBLISHED</p>
+          <h2>Every useful thing needs a source.</h2>
+          <p class="preview-summary">A Commonplace entry gives readers enough context to decide whether a resource deserves their attention.</p>
+          <dl class="preview-meta">
+            <div><dt>Category</dt><dd>Example</dd></div>
+            <div><dt>Origin</dt><dd>Not assigned</dd></div>
+            <div><dt>Review</dt><dd><span class="status-neutral">Not assessed</span></dd></div>
+          </dl>
+          <details class="preview-details">
+            <summary>Source record <span aria-hidden="true">＋</span></summary>
+            <p>No source is attached to this illustration. Published entries will link to the original material and state what was checked.</p>
+          </details>
+          <details class="preview-details">
+            <summary>What remains unknown <span aria-hidden="true">＋</span></summary>
+            <p>Licence, compatibility, maintenance and security are recorded only when evidence supports a claim. Unknown fields stay unknown.</p>
+          </details>
+        </article>
+        <figcaption><span>FIG. 01</span> An entry is more than a title and a link.</figcaption>
       </figure>
     </section>
 
@@ -112,47 +148,41 @@
         <div class="shelf-grid">
           <a class="shelf" href="/commonplace/discover/">
             <span class="shelf-index">01 / FIND</span>
-            <span class="shelf-title">Discover</span>
+            <span class="shelf-title">Index</span>
             <span class="shelf-copy">Prompts, skills, MCP servers, developer tools, and working configurations—with context about what they do and where they come from.</span>
-            <span class="shelf-foot">THE RESOURCE INDEX <b aria-hidden="true">↗</b></span>
+            <span class="shelf-foot">BROWSE THE INDEX <b aria-hidden="true">↗</b></span>
           </a>
           <a class="shelf" href="/commonplace/learn/">
             <span class="shelf-index">02 / UNDERSTAND</span>
-            <span class="shelf-title">Learn</span>
+            <span class="shelf-title">Reading Room</span>
             <span class="shelf-copy">Fundamentals, technical guides, explainers and practical references that make the systems behind the screen easier to reason about.</span>
-            <span class="shelf-foot">THE READING ROOM <b aria-hidden="true">↗</b></span>
+            <span class="shelf-foot">EXPLORE THE READING ROOM <b aria-hidden="true">↗</b></span>
           </a>
           <a class="shelf" href="/commonplace/contribute/">
             <span class="shelf-index">03 / ADD TO IT</span>
             <span class="shelf-title">Contribute</span>
             <span class="shelf-copy">Share a useful resource, improve an explanation, or add the detail that makes someone else’s next step clearer.</span>
-            <span class="shelf-foot">THE COMMON TABLE <b aria-hidden="true">↗</b></span>
+            <span class="shelf-foot">CONTRIBUTE KNOWLEDGE <b aria-hidden="true">↗</b></span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="wrap editorial">
-      <div class="editorial-mark" aria-hidden="true">“</div>
-      <div class="editorial-copy">
-        <p class="eyebrow">A NOTE ON THE NAME</p>
-        <h2>Keep the useful things.<br><em>Put them within reach.</em></h2>
-        <p>The original commonplace book was a personal collection of observations, passages and references arranged for future use. Commonplace takes that idea into the open: a shared, searchable record of things worth understanding and remembering.</p>
-        <a class="textlink" href="/commonplace/about/">Why Commonplace exists <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+
 
     <section class="standards">
       <div class="wrap standards-inner">
         <div>
           <p class="eyebrow">THE EDITORIAL STANDARD</p>
           <h2>Context is part<br>of the content.</h2>
+          <p class="standard-intro">A quick anatomy of the information readers should see before trusting an entry.</p>
         </div>
-        <div class="standard-list">
-          <p><b>Sources stay visible.</b> Readers should be able to trace important claims and follow the original work.</p>
-          <p><b>Origins stay clear.</b> Commonplace writing, community contributions and third-party resources are identified distinctly.</p>
-          <p><b>Unknown means unknown.</b> We do not invent licences, compatibility, maintenance status or verification.</p>
-          <p><b>Review has boundaries.</b> Editorial review is not a security audit, legal opinion or guarantee of safety.</p>
+        <div class="standard-example">
+          <div class="standard-example-head"><span>ENTRY FIELD GUIDE</span><span>FIG. 02</span></div>
+          <div class="standard-row"><span class="standard-number">01</span><div><b>Source</b><p>Original material linked directly. Important claims remain traceable.</p></div><span class="standard-example-tag">TRACEABLE</span></div>
+          <div class="standard-row"><span class="standard-number">02</span><div><b>Origin</b><p>Commonplace, community-authored or third-party—clearly distinguished.</p></div><span class="standard-example-tag">PROVENANCE</span></div>
+          <div class="standard-row"><span class="standard-number">03</span><div><b>Review status</b><p>Shows what was checked, not a blanket promise of safety or quality.</p></div><span class="standard-example-tag">SCOPED</span></div>
+          <div class="standard-row"><span class="standard-number">04</span><div><b>Unknown fields</b><p>Unconfirmed licence, compatibility or maintenance stays explicitly unknown.</p></div><span class="standard-example-tag">HONEST</span></div>
         </div>
       </div>
     </section>
@@ -161,10 +191,10 @@
   <footer class="sitefoot">
     <div class="wrap foot-top">
       <a class="logo" href="/commonplace/">commonplace<b>.</b></a>
-      <p>Kept in common.</p>
+      <p>A shared commonplace book for useful knowledge.</p>
       <nav class="foot-nav" aria-label="Footer navigation">
-        <a href="/commonplace/discover/">Discover</a>
-        <a href="/commonplace/learn/">Learn</a>
+        <a href="/commonplace/discover/">Index</a>
+        <a href="/commonplace/learn/">Reading Room</a>
         <a href="/commonplace/contribute/">Contribute</a>
         <a href="/commonplace/about/">About</a>
         <a href="https://github.com/vruntime-labs/commonplace">GitHub ↗</a>
