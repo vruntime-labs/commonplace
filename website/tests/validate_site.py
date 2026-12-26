@@ -122,6 +122,11 @@ def validate_reference_pages():
     learn = (ROOT / "learn/index.html").read_text(encoding="utf-8")
     if "/commonplace/learn/mcp-fundamentals/" not in learn:
         ok = fail("Reading Room does not link to its first guide.") and ok
+    for shelf in ("start-here", "developer-fundamentals", "seo-website-growth", "geo-ai-search-visibility", "ui-ux-accessibility", "testing-qa", "deployment-infrastructure", "legal-awareness"):
+        if '<a id="' + shelf + '" href="#' + shelf + '"' in learn:
+            ok = fail(f"Reading Room shelf {shelf!r} must not link to itself.") and ok
+    if learn.count("No guide published yet") != 8:
+        ok = fail("Unpublished Reading Room shelves must be clearly identified.") and ok
     return ok
 
 
