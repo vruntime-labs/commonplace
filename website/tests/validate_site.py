@@ -49,6 +49,47 @@ def fail(message):
     return False
 
 
+def validate_homepage():
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    ok = True
+    ledger_start = homepage.find('<ol class="ledger-list"')
+    ledger_end = homepage.find("</ol>", ledger_start)
+    if ledger_start < 0 or ledger_end < 0:
+        return fail("Homepage is missing the published ledger.")
+    ledger = homepage[ledger_start:ledger_end]
+
+    if ledger.count('class="ledger-entry"') != 3:
+        ok = fail("Homepage must contain exactly three published ledger entries.") and ok
+
+    for field in ("Category", "Origin", "Review status", "Source record", "What remains unknown"):
+        if ledger.count(f"<dt>{field}</dt>") != 3:
+            ok = fail(f"Each homepage entry must include exactly one {field!r} field.") and ok
+
+    required_content = (
+        "3 published entries · 16 topics mapped · Public reading · No account required",
+        "Model Context Protocol (MCP) Specification",
+        "Strict TypeScript",
+        "Structured System Prompt Skeleton",
+        "Source verified",
+        "Tested (TS 5.x)",
+        "Editorial review",
+        "Traceable",
+        "Provenance",
+        "Scoped",
+        "Honest",
+    )
+    for content in required_content:
+        if content not in homepage:
+            ok = fail(f"Homepage is missing required ledger or editorial content: {content}") and ok
+
+    removed_content = ("THE EDITORIAL STANDARD", "FIG. 02", "Browse the Index ↗", "Open the Reading Room ↗")
+    for content in removed_content:
+        if content in homepage:
+            ok = fail(f"Homepage still contains duplicate content: {content}") and ok
+
+    return ok
+
+
 def main():
     ok = True
     pages = sorted(ROOT.rglob("*.html"))
@@ -75,6 +116,8 @@ def main():
     for legacy in LEGACY_PAGES:
         if (ROOT / legacy).exists():
             ok = fail(f"Legacy flat page still exists: {legacy}") and ok
+
+    ok = validate_homepage() and ok
 
     for page, parser in parsed.items():
         for tag, attribute, reference in parser.references:

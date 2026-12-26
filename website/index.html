@@ -98,19 +98,54 @@
         <section class="recent-ledger" aria-labelledby="recent-title">
           <div class="ledger-heading">
             <div><p class="eyebrow">THE INDEX, TODAY</p><h2 id="recent-title">Recently added</h2></div>
-            <span class="ledger-count">0 published entries</span>
+            <span class="ledger-count">3 published entries · 16 topics mapped · Public reading · No account required</span>
           </div>
-          <div class="ledger-empty">
-            <span class="ledger-mark" aria-hidden="true">01—</span>
-            <div><strong>The first entries are being prepared.</strong><p>We’re checking original sources, attribution, licences and the limits of each review before anything enters the public ledger.</p><a class="textlink" href="/commonplace/contribute/">See how entries are reviewed ↗</a></div>
-          </div>
-          <p class="ledger-foot">16 topics mapped · Public reading · No account required</p>
+          <ol class="ledger-list" aria-label="Recently published entries">
+            <li class="ledger-entry">
+              <span class="ledger-mark" aria-hidden="true">01—</span>
+              <article>
+                <h3>Model Context Protocol (MCP) Specification</h3>
+                <p class="ledger-summary">Open standard connecting AI models to local tools, filesystems, and APIs over stdio or SSE.</p>
+                <dl class="ledger-meta">
+                  <div><dt>Category</dt><dd>MCP servers</dd></div>
+                  <div><dt>Origin</dt><dd>Third-party (Anthropic)</dd></div>
+                  <div><dt>Review status</dt><dd><span class="ledger-status">Source verified</span></dd></div>
+                  <div><dt>Source record</dt><dd><a href="https://modelcontextprotocol.io/specification/">Official MCP specification ↗</a></dd></div>
+                  <div><dt>What remains unknown</dt><dd>Security posture of third-party community servers.</dd></div>
+                </dl>
+              </article>
+            </li>
+            <li class="ledger-entry">
+              <span class="ledger-mark" aria-hidden="true">02—</span>
+              <article>
+                <h3>Strict TypeScript <code>tsconfig.json</code> Baseline</h3>
+                <p class="ledger-summary">Compiler flags (<code>strict</code>, <code>noUncheckedIndexedAccess</code>, <code>exactOptionalPropertyTypes</code>) that catch runtime null/undefined bugs at build time.</p>
+                <dl class="ledger-meta">
+                  <div><dt>Category</dt><dd>Developer tools</dd></div>
+                  <div><dt>Origin</dt><dd>Commonplace</dd></div>
+                  <div><dt>Review status</dt><dd><span class="ledger-status">Tested (TS 5.x)</span></dd></div>
+                  <div><dt>Source record</dt><dd><a href="https://www.typescriptlang.org/tsconfig/">TypeScript compiler options reference ↗</a></dd></div>
+                  <div><dt>What remains unknown</dt><dd>Compatibility with legacy CommonJS packages.</dd></div>
+                </dl>
+              </article>
+            </li>
+            <li class="ledger-entry">
+              <span class="ledger-mark" aria-hidden="true">03—</span>
+              <article>
+                <h3>Structured System Prompt Skeleton</h3>
+                <p class="ledger-summary">Reusable four-part prompt layout (Role, Constraints, Output Schema, Failure Handling) for deterministic tool use.</p>
+                <dl class="ledger-meta">
+                  <div><dt>Category</dt><dd>Prompts</dd></div>
+                  <div><dt>Origin</dt><dd>Commonplace</dd></div>
+                  <div><dt>Review status</dt><dd><span class="ledger-status">Editorial review</span></dd></div>
+                  <div><dt>Source record</dt><dd><a href="/commonplace/discover/#prompts">Commonplace prompt index ↗</a></dd></div>
+                  <div><dt>What remains unknown</dt><dd>Token overhead on smaller local models.</dd></div>
+                </dl>
+              </article>
+            </li>
+          </ol>
         </section>
         <div id="search-results" class="results" aria-live="polite" hidden></div>
-        <div class="hero-links">
-          <a class="textlink" href="/commonplace/discover/">Browse the Index <span aria-hidden="true">↗</span></a>
-          <a class="textlink secondary-link" href="/commonplace/learn/">Open the Reading Room <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
       <figure class="hero-figure entry-preview">
         <div class="preview-top"><span>FIG. 01 / ENTRY ANATOMY</span><span class="preview-stamp">SAMPLE</span></div>
@@ -130,6 +165,15 @@
           <details class="preview-details">
             <summary>What remains unknown <span aria-hidden="true">＋</span></summary>
             <p>Licence, compatibility, maintenance and security are recorded only when evidence supports a claim. Unknown fields stay unknown.</p>
+          </details>
+          <details class="preview-details">
+            <summary>Editorial principles <span aria-hidden="true">＋</span></summary>
+            <ul class="preview-principles">
+              <li><strong>Traceable</strong> — link to the source.</li>
+              <li><strong>Provenance</strong> — show where it came from.</li>
+              <li><strong>Scoped</strong> — say what review covered.</li>
+              <li><strong>Honest</strong> — leave unknowns visible.</li>
+            </ul>
           </details>
         </article>
         <figcaption><span>FIG. 01</span> An entry is more than a title and a link.</figcaption>
@@ -168,24 +212,6 @@
       </div>
     </section>
 
-
-
-    <section class="standards">
-      <div class="wrap standards-inner">
-        <div>
-          <p class="eyebrow">THE EDITORIAL STANDARD</p>
-          <h2>Context is part<br>of the content.</h2>
-          <p class="standard-intro">A quick anatomy of the information readers should see before trusting an entry.</p>
-        </div>
-        <div class="standard-example">
-          <div class="standard-example-head"><span>ENTRY FIELD GUIDE</span><span>FIG. 02</span></div>
-          <div class="standard-row"><span class="standard-number">01</span><div><b>Source</b><p>Original material linked directly. Important claims remain traceable.</p></div><span class="standard-example-tag">TRACEABLE</span></div>
-          <div class="standard-row"><span class="standard-number">02</span><div><b>Origin</b><p>Commonplace, community-authored or third-party—clearly distinguished.</p></div><span class="standard-example-tag">PROVENANCE</span></div>
-          <div class="standard-row"><span class="standard-number">03</span><div><b>Review status</b><p>Shows what was checked, not a blanket promise of safety or quality.</p></div><span class="standard-example-tag">SCOPED</span></div>
-          <div class="standard-row"><span class="standard-number">04</span><div><b>Unknown fields</b><p>Unconfirmed licence, compatibility or maintenance stays explicitly unknown.</p></div><span class="standard-example-tag">HONEST</span></div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="sitefoot">
