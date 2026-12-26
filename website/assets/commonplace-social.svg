@@ -1,23 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">Commonplace — Knowledge worth keeping</title>
-<desc id="desc">An editorial desk composition with an open paper notebook, toffee-brown and coastal-teal marginal marks, source references and connected notes.</desc>
+<title id="title">Commonplace — Coastal Caramel</title>
+<desc id="desc">A warm cream paper backdrop with bold toffee lettering and overlapping aqua and toffee colour swatch cards, inspired by the Commonplace Coastal Caramel palette.</desc>
+<defs>
+  <filter id="paper" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 .11"/></feComponentTransfer>
+    <feBlend in="SourceGraphic" mode="multiply"/>
+  </filter>
+  <filter id="shadow" x="-30%" y="-30%" width="170%" height="170%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+    <feOffset dx="8" dy="13"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
 <rect width="1200" height="630" fill="#f5ebdd"/>
-<path d="M0 82H1200M0 548H1200" stroke="#d8c8b4" stroke-width="2"/>
-<text x="76" y="58" font-family="Arial,sans-serif" font-size="19" letter-spacing="5" fill="#6f6a61">THE DEVELOPER'S COMMONPLACE BOOK</text>
-<text x="76" y="210" font-family="Georgia,serif" font-size="112" fill="#29251f">Knowledge</text>
-<text x="76" y="324" font-family="Georgia,serif" font-size="112" font-style="italic" fill="#9f602f">worth keeping.</text>
-<text x="82" y="390" font-family="Arial,sans-serif" font-size="24" fill="#5f554a">Tools, explanations and practical knowledge</text>
-<text x="82" y="426" font-family="Arial,sans-serif" font-size="24" fill="#5f554a">for people who build with technology.</text>
-<g transform="translate(780 105) rotate(4 170 190)">
-<rect x="0" y="0" width="320" height="360" rx="3" fill="#e9ddca" stroke="#b9a58d" stroke-width="2"/>
-<rect x="18" y="18" width="284" height="324" fill="#fff9ef" stroke="#d8c8b4"/>
-<path d="M42 78H270M42 112H270M42 146H248M42 180H270M42 214H230M42 248H270M42 282H210" stroke="#d8c8b4" stroke-width="2"/>
-<path d="M42 57H155" stroke="#9f602f" stroke-width="5"/>
-<text x="42" y="45" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#716252">FIELD NOTE  /  001</text>
-<path d="M180 132l16 16 31-37" fill="none" stroke="#85ced1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M52 192c36-22 68-21 94 0s57 20 88-3" fill="none" stroke="#85ced1" stroke-width="3"/>
-<circle cx="242" cy="282" r="16" fill="none" stroke="#9f602f" stroke-width="3"/>
+<rect width="1200" height="630" fill="#f5ebdd" filter="url(#paper)" opacity=".55"/>
+<text x="72" y="86" font-family="Impact,Arial Black,sans-serif" font-size="76" font-weight="900" letter-spacing="-1" fill="#9f602f">COASTAL</text>
+<text x="72" y="158" font-family="Impact,Arial Black,sans-serif" font-size="76" font-weight="900" letter-spacing="-1" fill="#9f602f">CARAMEL</text>
+<text x="78" y="205" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#6a5948">COMMONPLACE  /  KNOWLEDGE WORTH KEEPING</text>
+<g filter="url(#shadow)" transform="translate(265 222) rotate(10 230 180)">
+  <rect width="440" height="350" fill="#85ced1" stroke="#29251f" stroke-width="3"/>
+  <text x="42" y="260" font-family="Arial,sans-serif" font-size="17" font-weight="800" fill="#29251f">AQUA SPLASH</text>
+  <text x="42" y="307" font-family="Impact,Arial Black,sans-serif" font-size="43" fill="#29251f">#85CED1</text>
+  <text x="42" y="333" font-family="Arial,sans-serif" font-size="14" fill="#29251f">RGB 133 · 206 · 209</text>
+  <circle cx="365" cy="45" r="30" fill="#fff8ed" stroke="#d5c9b9" stroke-width="4"/>
 </g>
-<text x="76" y="594" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#716252">DISCOVER  /  LEARN  /  CONTRIBUTE</text>
-<text x="1118" y="594" text-anchor="end" font-family="Arial,sans-serif" font-size="16" fill="#716252">VRUNTIME LABS</text>
+<g filter="url(#shadow)" transform="translate(650 210) rotate(-8 220 180)">
+  <rect width="440" height="350" fill="#9f602f" stroke="#29251f" stroke-width="3"/>
+  <text x="42" y="260" font-family="Arial,sans-serif" font-size="17" font-weight="800" fill="#fff8ed">TOFFEE</text>
+  <text x="42" y="307" font-family="Impact,Arial Black,sans-serif" font-size="43" fill="#fff8ed">#9F602F</text>
+  <text x="42" y="333" font-family="Arial,sans-serif" font-size="14" fill="#fff8ed">RGB 159 · 96 · 47</text>
+</g>
+<text x="76" y="592" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#8b4f25">DISCOVER  /  LEARN  /  CONTRIBUTE</text>
 </svg>
