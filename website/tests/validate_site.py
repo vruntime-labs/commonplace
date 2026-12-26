@@ -149,6 +149,9 @@ def validate_reference_pages():
     for category in ("mcp-servers", "prompts", "developer-tools", "architecture"):
         if f'data-value="{category}"' not in index:
             ok = fail(f"Index is missing category filter {category!r}.") and ok
+    for anchor_id in ("mcp", "prompts", "tools", "skills", "rules"):
+        if ('id="' + anchor_id + '"') not in index:
+            ok = fail(f"Index is missing the preserved topic anchor #{anchor_id}.") and ok
     if "No resources published yet." in index:
         ok = fail("Index still displays the stale empty state despite published entries.") and ok
 
