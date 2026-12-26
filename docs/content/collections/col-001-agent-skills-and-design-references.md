@@ -22,7 +22,7 @@ Counts below are claims shown by the source at the time of inspection. They can 
 - **Canonical source:** https://github.com/VoltAgent/claude-code-skills
 - **Publisher / maintainer:** VoltAgent
 - **Summary:** Curated collection of official and community agent skills for software development and related workflows.
-- **Source-reported scale:** README reports 1,800+ skills.
+- **Source-reported scale:** The README and repository description show different totals (1,800+ versus 1,000+); no count is asserted here.
 - **Compatibility claimed by source:** Claude Code, Codex, Antigravity, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Windsurf and others.
 - **Repository licence:** MIT (repository metadata and LICENSE checked). Individual third-party materials may have separate terms.
 - **Review notes:** Source and repository licence checked; individual entries, compatibility and safety not independently reviewed.
