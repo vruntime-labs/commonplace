@@ -1,12 +1,6 @@
 name: Deploy Commonplace website
 
 on:
-  pull_request:
-    branches:
-      - main
-    paths:
-      - "website/**"
-      - ".github/workflows/deploy-pages.yml"
   push:
     branches:
       - main
@@ -20,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: "github-pages"
+  group: "github-pages-${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}"
   cancel-in-progress: true
 
 jobs:
