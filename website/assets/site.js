@@ -22,6 +22,7 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 const data = [
   ["Prompts","Discover","Instructions for coding, debugging, research, and design work.","prompt instructions coding debugging research design","/commonplace/discover/#prompts"],
   ["Skills","Discover","Task-specific capabilities for compatible AI tools.","skills agent capabilities workflows","/commonplace/discover/#skills"],
+  ["Individual Agent Skills Index","Discover","Search 1,377 attributed skill entries from linked repositories and curated directories.","agent skills SKILL.md claude codex gemini cursor design superpowers","/commonplace/skills/"],
   ["VoltAgent Agent Skills","Discover","A curated multi-vendor directory of 1,800+ agent skills.","voltagent claude code skills agents codex gemini cursor copilot","/commonplace/discover/#voltagent-skills"],
   ["DESIGN.md catalogue","Discover","A catalogue of design-system analyses for AI coding assistants.","getdesign design md design systems typography spacing components","/commonplace/discover/#design-md-catalog"],
   ["DESIGN.md Pro","Discover","A website-building product with editable designs and publishing.","getdesign design md pro website builder design reference","/commonplace/discover/#design-md-pro"],
