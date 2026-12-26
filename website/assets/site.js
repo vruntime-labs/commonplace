@@ -66,3 +66,83 @@ document.querySelectorAll("[data-query]").forEach((button) => {
     else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
   });
 });
+
+
+const copyStatus = document.createElement("span");
+copyStatus.className = "copy-status";
+copyStatus.setAttribute("role", "status");
+copyStatus.setAttribute("aria-live", "polite");
+document.body.append(copyStatus);
+
+async function copyText(value) {
+  if (navigator.clipboard?.writeText && window.isSecureContext) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const field = document.createElement("textarea");
+  field.value = value;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand("copy");
+  field.remove();
+  if (!copied) throw new Error("Clipboard copy was not available.");
+}
+
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-copy]");
+  if (!button) return;
+  const original = button.textContent;
+  button.disabled = true;
+  try {
+    await copyText(button.dataset.copy || "");
+    button.textContent = "Copied";
+    copyStatus.textContent = "Copied to clipboard.";
+  } catch {
+    button.textContent = "Copy unavailable";
+    copyStatus.textContent = "Clipboard access is unavailable in this browser.";
+  } finally {
+    window.setTimeout(() => {
+      button.textContent = original;
+      button.disabled = false;
+    }, 1800);
+  }
+});
+
+const filterRoot = document.querySelector("[data-resource-filters]");
+if (filterRoot) {
+  const cards = [...document.querySelectorAll("[data-resource-card]")];
+  const controls = [...filterRoot.querySelectorAll("[data-filter]")];
+  const count = document.querySelector("[data-filter-count]");
+  const empty = document.querySelector("[data-filter-empty]");
+  const params = new URLSearchParams(window.location.search);
+
+  controls.forEach((control) => {
+    control.value = params.get(control.dataset.filter) || "";
+  });
+
+  const applyFilters = () => {
+    const selected = Object.fromEntries(controls.map((control) => [control.dataset.filter, control.value]));
+    let visible = 0;
+    cards.forEach((card) => {
+      const match = Object.entries(selected).every(([key, value]) => !value || card.dataset[key] === value);
+      card.hidden = !match;
+      if (match) visible += 1;
+    });
+    if (count) count.textContent = `Showing ${visible} of ${cards.length} entries`;
+    if (empty) empty.hidden = visible !== 0;
+    const next = new URLSearchParams();
+    Object.entries(selected).forEach(([key, value]) => { if (value) next.set(key, value); });
+    const query = next.toString();
+    window.history.replaceState({}, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
+  };
+
+  controls.forEach((control) => control.addEventListener("change", applyFilters));
+  filterRoot.querySelector("[data-filter-reset]")?.addEventListener("click", () => {
+    controls.forEach((control) => { control.value = ""; });
+    applyFilters();
+  });
+  applyFilters();
+}
