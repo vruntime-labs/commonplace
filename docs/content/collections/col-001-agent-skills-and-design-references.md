@@ -10,7 +10,7 @@
 
 ## Scope
 
-A starter directory of external agent-skill collections, design-system references, and one tool for creating skills from source documentation. Commonplace links to original projects and provides short, independently written descriptions. It does not mirror or republish the third-party skill files.
+A directory of external agent-skill collections, design-system references, and one tool for creating skills from source documentation. Individual skill entries are indexed on the website and link to their original source files. Commonplace does not mirror or republish third-party skill contents.
 
 Counts below are claims shown by the source at the time of inspection. They can change and are not quality scores. Compatibility is source-declared and has not been independently tested.
 
@@ -22,7 +22,7 @@ Counts below are claims shown by the source at the time of inspection. They can 
 - **Canonical source:** https://github.com/VoltAgent/claude-code-skills
 - **Publisher / maintainer:** VoltAgent
 - **Summary:** Curated collection of official and community agent skills for software development and related workflows.
-- **Source-reported scale:** The README and repository description show different totals (1,800+ versus 1,000+); no count is asserted here.
+- **Source-reported scale:** The current README advertises 1,800+ skills. The scan extracted 587 unique individual skill links from the README; this is a partial directly linked index, not the full source-reported total.
 - **Compatibility claimed by source:** Claude Code, Codex, Antigravity, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Windsurf and others.
 - **Repository licence:** MIT (repository metadata and LICENSE checked). Individual third-party materials may have separate terms.
 - **Review notes:** Source and repository licence checked; individual entries, compatibility and safety not independently reviewed.
@@ -53,7 +53,7 @@ Counts below are claims shown by the source at the time of inspection. They can 
 - **Canonical source:** https://github.com/wshobson/agents
 - **Publisher / maintainer:** Seth Hobson (repository owner)
 - **Summary:** Multi-harness catalogue with source components written once and adapters that generate formats for supported coding tools.
-- **Source-reported scale:** README reports 93 plugins, 199 agents, 186 skills and 103 commands.
+- **Source-reported scale:** README reports 93 plugins, 199 agents, 186 skills and 103 commands. The repository tree contains 186 `SKILL.md` files.
 - **Compatibility claimed by source:** Claude Code, Codex, Cursor, OpenCode, Antigravity CLI, GitHub Copilot and Pi.
 - **Repository licence:** MIT (repository metadata and LICENSE checked). Confirm per-file notices before any reuse.
 - **Review notes:** Source and repository licence checked; generated artifacts and evaluation claims not independently tested.
@@ -64,7 +64,7 @@ Counts below are claims shown by the source at the time of inspection. They can 
 - **Canonical source:** https://github.com/alirezarezvani/claude-skills
 - **Publisher / maintainer:** Alireza Rezvani (repository owner)
 - **Summary:** Broad role-based collection covering engineering, product, marketing, compliance, finance, executive work and operations.
-- **Source-reported scale:** README badge reports 435 skills; repository description reports 410. The discrepancy is unresolved, so no total is asserted in the public card.
+- **Source-reported scale:** README badge and repository description report different totals (435 and 410). A repository-tree scan found 502 `SKILL.md` files across its supported skill directories; the count includes multiple agent-specific directories and is not treated as the source's canonical total.
 - **Compatibility claimed by source:** Claude Code, Codex, Gemini CLI, OpenClaw, Cursor, Aider, Windsurf, Kilo Code, OpenCode, Augment, Antigravity and others.
 - **Repository licence:** MIT (repository metadata and LICENSE checked). Confirm per-file notices before any reuse.
 - **Review notes:** Source and repository licence checked; individual skills and published verification results not independently assessed.
@@ -111,6 +111,23 @@ Counts below are claims shown by the source at the time of inspection. They can 
 - No security audit, penetration test or legal review was performed.
 - Re-check counts, licences, default branches, releases and maintenance signals before a substantive update.
 
+## Individual-entry index
+
+The website index is available at `/commonplace/skills/` and contains **1,377 attributed links** as of 2026-12-26:
+
+| Source | Indexed entries | Method |
+|---|---:|---|
+| VoltAgent Agent Skills Directory | 587 | Unique individually linked entries extracted from the README; the source advertises 1,800+ overall |
+| wshobson/agents | 186 | `SKILL.md` files in the repository tree |
+| alirezarezvani/claude-skills | 502 | `SKILL.md` files in the repository tree; includes supported agent-specific skill directories |
+| Orchestra-Research/AI-Research-SKILLs | 98 | `SKILL.md` files in the repository tree |
+| yusufkaraaslan/Skill_Seekers | 2 | Non-test `SKILL.md` definitions; generated test fixtures excluded |
+| travisvn/awesome-claude-skills | 2 | Additional community collection links not already represented by the other source records |
+
+The getdesign.md DESIGN.md Library is a separate external directory listing 733 website design references; it is not counted as agent skills. The DESIGN.md Pro product page is catalogued as a commercial tool, not as a skill.
+
+The index contains metadata and source links only. It does not copy skill instructions, scripts, reference files, design files or assets. Repository-level licences do not automatically establish the licence of every nested or third-party contribution. Individual skill licences, dependencies, compatibility and safety remain unreviewed. The VoltAgent README advertises a larger total than the number of individual links extracted, so the index must not be described as a complete mirror of that collection.
+
 ## Publication checklist
 
 - [x] Canonical source links recorded.
@@ -118,5 +135,5 @@ Counts below are claims shown by the source at the time of inspection. They can 
 - [x] Source-reported counts and compatibility labelled as such.
 - [x] Conflicting skill-count claims excluded from the public summary.
 - [ ] Editorial approval.
-- [ ] Individual resource review if Commonplace later lists skills separately.
+- [ ] Individual resource review for indexed skills before recommending installation or execution.
 - [ ] Security review before recommending execution or installation.
