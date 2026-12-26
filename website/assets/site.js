@@ -127,7 +127,7 @@ if (filterRoot) {
     const selected = Object.fromEntries(controls.map((control) => [control.dataset.filter, control.value]));
     let visible = 0;
     cards.forEach((card) => {
-      const match = Object.entries(selected).every(([key, value]) => !value || card.dataset[key] === value);
+      const match = Object.entries(selected).every(([key, value]) => !value || (key === "category" ? (card.dataset.category || "").split(/\\s+/).includes(value) : card.dataset[key] === value));
       card.hidden = !match;
       if (match) visible += 1;
     });
