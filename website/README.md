@@ -5,8 +5,8 @@
 ## Pages
 
 - `index.html` — Home and taxonomy-level search.
-- `discover/index.html` (public route `/commonplace/discover/`) — the five approved resource categories.
-- `learn/index.html` (public route `/commonplace/learn/`) — the approved learning subjects.
+- `discover/index.html` (public route `/commonplace/discover/`) — an eight-entry source-led index with live text search and category/origin filters.
+- `learn/index.html` (public route `/commonplace/learn/`) — the Reading Room directory, including three published technical guides.
 - `contribute/index.html` (public route `/commonplace/contribute/`) — contribution routes and review expectations.
 - `about/index.html` (public route `/commonplace/about/`) — mission and project principles.
 - `assets/site.css` and `assets/site.js` — shared presentation and progressive enhancements.
@@ -25,7 +25,7 @@ GitHub remains the source of truth for published content and review history. The
 
 - Framework-free, multi-page static HTML with shared CSS and progressive-enhancement JavaScript.
 - No application dependencies, database, accounts, API, or backend.
-- Core content and navigation remain readable without JavaScript; theme and taxonomy search are enhancements.
+- Core content and navigation remain readable without JavaScript; theme, live Index filtering and clipboard actions are progressive enhancements. The Index search uses the current page's published entry text and URL query parameters.
 - Shared navigation and footer link the five pages through clean directory URLs (`/`, `/discover/`, `/learn/`, `/contribute/`, `/about/`); each route serves its own `index.html` and page content is ordinary crawlable HTML.
 - Responsive layouts support phones, tablets, laptops, desktops, and foldable viewport widths without requiring device-posture APIs.
 - Light/dark themes with an organic ink-bleed transition, system-preference initial theme, persistent choice, and reduced-motion fallback.
@@ -35,6 +35,6 @@ GitHub remains the source of truth for published content and review history. The
 
 ## Not implemented
 
-Published resource records, shared content ingestion, full-text search, website-based contribution intake, custom domain, backend, and database. Website submissions require a separately designed secure server-side or GitHub-backed mechanism; no write token may be exposed in browser code.
+Shared content ingestion and repository-driven page generation, larger-scale full-text search, website-based contribution intake, custom domain, backend, and database. Website submissions require a separately designed secure server-side or GitHub-backed mechanism; no write token may be exposed in browser code.
 
 See [Design Foundation](../docs/design/design-foundation.md) and [Website Architecture](../docs/architecture/website-architecture.md).

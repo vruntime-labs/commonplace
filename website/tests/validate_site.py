@@ -95,33 +95,70 @@ def validate_homepage():
 
 
 def validate_reference_pages():
-    required = (
+    entries = (
         "discover/mcp-specification/index.html",
         "discover/typescript-config-baseline/index.html",
         "discover/structured-system-prompt/index.html",
+        "discover/mcp-typescript-sdk/index.html",
+        "discover/anthropic-prompting-guide/index.html",
+        "discover/zod-schema-validation/index.html",
+        "discover/json-schema-2020-12/index.html",
+        "discover/deterministic-tool-schemas/index.html",
+    )
+    guides = (
         "learn/mcp-fundamentals/index.html",
+        "learn/mcp-transports/index.html",
+        "learn/deterministic-tool-schemas/index.html",
     )
     ok = True
-    for route in required:
+
+    for route in entries:
         page = ROOT / route
         if not page.is_file():
-            ok = fail(f"Reference page is missing: {route}") and ok
+            ok = fail(f"Reference entry is missing: {route}") and ok
             continue
         source = page.read_text(encoding="utf-8")
-        for marker in ('<main id="main">', 'rel="canonical"', 'Last verified: 26 Dec 2026'):
+        for marker in ('<main id="main">', 'rel="canonical"', 'Last checked', 'What remains unknown', 'data-copy='):
             if marker not in source:
-                ok = fail(f"{route} is missing required page metadata or verification marker: {marker}") and ok
+                ok = fail(f"{route} is missing required entry content: {marker}") and ok
+        for marker in ("Origin", "Review status", "Source record"):
+            if marker not in source:
+                ok = fail(f"{route} is missing metadata field: {marker}") and ok
+
+    for route in guides:
+        page = ROOT / route
+        if not page.is_file():
+            ok = fail(f"Reading Room guide is missing: {route}") and ok
+            continue
+        source = page.read_text(encoding="utf-8")
+        for marker in ('<main id="main">', 'rel="canonical"', 'Last verified: 26 Dec 2026', 'class="guide-toc"', 'id="sources"'):
+            if marker not in source:
+                ok = fail(f"{route} is missing required reading layout: {marker}") and ok
+
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    for marker in ('action="/commonplace/discover/"', 'method="get"', 'name="q"', 'name="q" type="search"'):
+        if marker not in homepage:
+            ok = fail(f"Homepage search does not route to the Index: {marker}") and ok
 
     index = (ROOT / "discover/index.html").read_text(encoding="utf-8")
-    for marker in ('data-resource-filters', 'data-filter="category"', 'data-filter="origin"', 'data-filter="status"', 'data-resource-card', 'data-filter-reset'):
+    for marker in ('data-resource-filters', 'data-index-search', 'data-filter="category"', 'data-filter="origin"', 'data-resource-card', 'data-filter-reset'):
         if marker not in index:
-            ok = fail(f"Index is missing filter behaviour: {marker}") and ok
+            ok = fail(f"Index is missing interactive search/filter behaviour: {marker}") and ok
+    if index.count('data-resource-card') != 8:
+        ok = fail("Index must contain exactly eight published reference entries.") and ok
+    for category in ("mcp-servers", "prompts", "developer-tools", "architecture"):
+        if f'data-value="{category}"' not in index:
+            ok = fail(f"Index is missing category filter {category!r}.") and ok
+    for anchor_id in ("mcp", "prompts", "tools", "skills", "rules"):
+        if ('id="' + anchor_id + '"') not in index:
+            ok = fail(f"Index is missing the preserved topic anchor #{anchor_id}.") and ok
     if "No resources published yet." in index:
         ok = fail("Index still displays the stale empty state despite published entries.") and ok
 
     learn = (ROOT / "learn/index.html").read_text(encoding="utf-8")
-    if "/commonplace/learn/mcp-fundamentals/" not in learn:
-        ok = fail("Reading Room does not link to its first guide.") and ok
+    for slug in ("mcp-fundamentals", "mcp-transports", "deterministic-tool-schemas"):
+        if f"/commonplace/learn/{slug}/" not in learn:
+            ok = fail(f"Reading Room does not link to guide {slug!r}.") and ok
     for shelf in ("start-here", "developer-fundamentals", "seo-website-growth", "geo-ai-search-visibility", "ui-ux-accessibility", "testing-qa", "deployment-infrastructure", "legal-awareness"):
         if '<a id="' + shelf + '" href="#' + shelf + '"' in learn:
             ok = fail(f"Reading Room shelf {shelf!r} must not link to itself.") and ok

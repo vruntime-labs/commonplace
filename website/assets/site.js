@@ -19,59 +19,11 @@ document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = String(new Date().getFullYear());
 });
 
-const data = [
-  ["Prompts","Discover","Instructions for coding, debugging, research, and design work.","prompt instructions coding debugging research design","/commonplace/discover/#prompts"],
-  ["Skills","Discover","Task-specific capabilities for compatible AI tools.","skills agent capabilities workflows","/commonplace/discover/#skills"],
-  ["MCP servers","Discover","Connections between AI clients, tools, and data.","mcp servers model context protocol integrations","/commonplace/discover/#mcp"],
-  ["Developer tools","Discover","Software, IDEs, extensions, APIs, and utilities.","developer tools software ide extensions apis","/commonplace/discover/#tools"],
-  ["Rules & configurations","Discover","Project instructions, editor rules, and coding conventions.","rules configurations agents claude gemini cursor","/commonplace/discover/#rules"],
-  ["Start Here","Learn","Orientation for people new to software development.","start beginner getting started","/commonplace/learn/#start-here"],
-  ["Developer Fundamentals","Learn","Programming, web basics, Git, command line, files, and debugging.","fundamentals programming html css javascript git github","/commonplace/learn/#developer-fundamentals"],
-  ["AI Engineering","Learn","Models, APIs, context, agents, retrieval, evaluation, and reliability.","ai engineering models apis agents retrieval","/commonplace/learn/#ai-engineering"],
-  ["Secure Development","Learn","Secure coding, secrets, validation, dependencies, and AI code risks.","security secure coding secrets validation","/commonplace/learn/#secure-development"],
-  ["Software Architecture","Learn","Application structure, APIs, databases, trade-offs, and technical debt.","architecture software design systems database","/commonplace/learn/#software-architecture"],
-  ["SEO & Website Growth","Learn","Indexing, structured data, performance, Search Console, and content.","seo website search indexing performance","/commonplace/learn/#seo-website-growth"],
-  ["GEO & AI Search Visibility","Learn","Crawlability, attribution, useful content, retrieval, and measurement.","geo ai search visibility llm citation","/commonplace/learn/#geo-ai-search-visibility"],
-  ["UI/UX & Accessibility","Learn","Responsive design, semantics, keyboard access, and inclusive testing.","ui ux accessibility responsive wcag keyboard","/commonplace/learn/#ui-ux-accessibility"],
-  ["Testing & QA","Learn","Unit, integration, browser, API, regression testing, and debugging.","testing qa unit integration browser api","/commonplace/learn/#testing-qa"],
-  ["Deployment & Infrastructure","Learn","Hosting, domains, DNS, CI/CD, configuration, and operations.","deployment hosting domains dns ci cd","/commonplace/learn/#deployment-infrastructure"],
-  ["Legal Awareness","Learn","Copyright, licences, attribution, privacy, terms, and responsible use.","legal copyright licence attribution privacy","/commonplace/learn/#legal-awareness"],
-];
-
-const form = document.querySelector("#search-form");
-const input = document.querySelector("#q");
-const output = document.querySelector("#search-results");
-form?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const query = input.value.trim().toLowerCase();
-  output.hidden = false;
-  if (!query) {
-    output.innerHTML = '<p class="hint">Enter a search term.</p>';
-    return;
-  }
-  const terms = query.split(/\s+/);
-  const matches = data.filter((entry) => terms.every((term) => entry.join(" ").toLowerCase().includes(term)));
-  output.innerHTML = matches.length
-    ? matches.map((entry) => `<a class="result" href="${entry[4]}"><small>${entry[1]}</small><strong>${entry[0]}</strong><p>${entry[2]}</p><span class="arrow">↗</span></a>`).join("")
-    : '<p class="hint">No matching category or subject. Browse Discover and Learn directly. Resource-level search will expand as reviewed entries are published.</p>';
-  output.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
-});
-
-
-document.querySelectorAll("[data-query]").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (!input || !form) return;
-    input.value = button.dataset.query || "";
-    if (typeof form.requestSubmit === "function") form.requestSubmit();
-    else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-  });
-});
-
-
 const copyStatus = document.createElement("span");
 copyStatus.className = "copy-status";
 copyStatus.setAttribute("role", "status");
 copyStatus.setAttribute("aria-live", "polite");
+copyStatus.hidden = true;
 document.body.append(copyStatus);
 
 async function copyText(value) {
@@ -92,56 +44,86 @@ async function copyText(value) {
 }
 
 document.addEventListener("click", async (event) => {
-  const button = event.target.closest("[data-copy]");
-  if (!button) return;
+  const button = event.target.closest?.("[data-copy]");
+  if (!button || button.disabled) return;
   const original = button.textContent;
   button.disabled = true;
   try {
     await copyText(button.dataset.copy || "");
     button.textContent = "Copied";
     copyStatus.textContent = "Copied to clipboard.";
+    copyStatus.hidden = false;
   } catch {
     button.textContent = "Copy unavailable";
     copyStatus.textContent = "Clipboard access is unavailable in this browser.";
+    copyStatus.hidden = false;
   } finally {
     window.setTimeout(() => {
       button.textContent = original;
       button.disabled = false;
+      copyStatus.hidden = true;
     }, 1800);
   }
 });
 
 const filterRoot = document.querySelector("[data-resource-filters]");
 if (filterRoot) {
-  const cards = [...document.querySelectorAll("[data-resource-card]")];
-  const controls = [...filterRoot.querySelectorAll("[data-filter]")];
-  const count = document.querySelector("[data-filter-count]");
-  const empty = document.querySelector("[data-filter-empty]");
+  const cards = [...filterRoot.querySelectorAll("[data-resource-card]")];
+  const search = filterRoot.querySelector("[data-index-search]");
+  const count = filterRoot.querySelector("[data-filter-count]");
+  const empty = filterRoot.querySelector("[data-filter-empty]");
   const params = new URLSearchParams(window.location.search);
+  const slug = (value) => (value || "").toLowerCase().trim().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const selected = {
+    category: slug(params.get("category")),
+    origin: slug(params.get("origin")),
+  };
 
-  controls.forEach((control) => {
-    control.value = params.get(control.dataset.filter) || "";
-  });
+  if (search) search.value = params.get("q") || "";
+
+  const updateUrl = () => {
+    const next = new URLSearchParams();
+    const query = search?.value.trim() || "";
+    if (query) next.set("q", query);
+    if (selected.category) next.set("category", selected.category);
+    if (selected.origin) next.set("origin", selected.origin);
+    const suffix = next.toString();
+    window.history.replaceState({}, "", suffix ? `${window.location.pathname}?${suffix}` : window.location.pathname);
+  };
 
   const applyFilters = () => {
-    const selected = Object.fromEntries(controls.map((control) => [control.dataset.filter, control.value]));
     let visible = 0;
     cards.forEach((card) => {
-      const match = Object.entries(selected).every(([key, value]) => !value || (key === "category" ? (card.dataset.category || "").split(/\s+/).includes(value) : card.dataset[key] === value));
+      const categories = (card.dataset.category || "").split(/\s+/);
+      const matchesCategory = !selected.category || categories.includes(selected.category);
+      const matchesOrigin = !selected.origin || card.dataset.origin === selected.origin;
+      const query = (search?.value || "").trim().toLocaleLowerCase();
+      const matchesQuery = !query || card.textContent.toLocaleLowerCase().includes(query);
+      const match = matchesCategory && matchesOrigin && matchesQuery;
       card.hidden = !match;
       if (match) visible += 1;
     });
+
+    filterRoot.querySelectorAll("[data-filter]").forEach((button) => {
+      const active = selected[button.dataset.filter] === (button.dataset.value || "");
+      button.setAttribute("aria-pressed", String(active));
+    });
     if (count) count.textContent = `Showing ${visible} of ${cards.length} entries`;
     if (empty) empty.hidden = visible !== 0;
-    const next = new URLSearchParams();
-    Object.entries(selected).forEach(([key, value]) => { if (value) next.set(key, value); });
-    const query = next.toString();
-    window.history.replaceState({}, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
+    updateUrl();
   };
 
-  controls.forEach((control) => control.addEventListener("change", applyFilters));
+  filterRoot.addEventListener("click", (event) => {
+    const button = event.target.closest?.("[data-filter]");
+    if (!button || !filterRoot.contains(button)) return;
+    selected[button.dataset.filter] = button.dataset.value || "";
+    applyFilters();
+  });
+  search?.addEventListener("input", applyFilters);
   filterRoot.querySelector("[data-filter-reset]")?.addEventListener("click", () => {
-    controls.forEach((control) => { control.value = ""; });
+    selected.category = "";
+    selected.origin = "";
+    if (search) search.value = "";
     applyFilters();
   });
   applyFilters();

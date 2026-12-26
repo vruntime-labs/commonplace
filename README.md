@@ -16,9 +16,9 @@ Open public reading without an account; curated and source-led; tool- and model-
 
 ## Project status
 
-The product strategy, information architecture, user journeys, content model, and editorial/contribution policies are documented. The first static website foundation is implemented in [`/website`](website/): an Editorial Workbench experience with Discover, Learn, Contribute, About, and taxonomy-level search.
+The product strategy, information architecture, user journeys, content model, and editorial/contribution policies are documented. The static website in [`/website`](website/) now includes the Index, Reading Room, Contribute and About, with eight source-led reference entries, three technical guides, and URL-backed client-side search and filters.
 
-The site intentionally contains no fabricated resource listings or editorial authorship. It is currently published as a static site through GitHub Pages. Shared content ingestion, full-text search, secure website submission, and the first reviewed content set remain future work; backend and dynamic submission architecture are still open.
+The site distinguishes third-party resources from Commonplace editorial material and records review scope and unknowns rather than implying blanket verification. It is currently published as a static site through GitHub Pages. Shared content ingestion, repository-driven page generation, larger-scale full-text search, secure website submission, and backend architecture remain future work.
 
 ## Project documents
 
