@@ -56,3 +56,13 @@ form?.addEventListener("submit", (event) => {
     : '<p class="hint">No matching category or subject. Browse Discover and Learn directly. Resource-level search will expand as reviewed entries are published.</p>';
   output.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
 });
+
+
+document.querySelectorAll("[data-query]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!input || !form) return;
+    input.value = button.dataset.query || "";
+    if (typeof form.requestSubmit === "function") form.requestSubmit();
+    else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  });
+});
