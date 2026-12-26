@@ -81,13 +81,13 @@
         <p class="eyebrow">THE DEVELOPER’S COMMONPLACE BOOK <span>— EST. 2026</span></p>
         <h1>Knowledge worth <em>keeping.</em></h1>
         <p class="lead">A working collection of useful tools, clear explanations and hard-won understanding for people who build with technology.</p>
-        <form class="search" role="search" id="search-form">
+        <form class="search" role="search" id="search-form" action="/commonplace/discover/" method="get">
           <label class="sr" for="q">Search Commonplace</label>
           <span aria-hidden="true">⌕</span>
-          <input id="q" type="search" placeholder="Search tools, concepts, guides…">
+          <input id="q" name="q" type="search" placeholder="Search tools, concepts, guides…">
           <button type="submit">Search</button>
         </form>
-        <p class="hint">Search 16 topics across the Index and Reading Room.</p>
+        <p class="hint">Search the Index and Reading Room. Results include published entries and learning subjects.</p>
         <div class="search-suggestions" aria-label="Suggested searches">
           <span>TRY</span>
           <a href="/commonplace/discover/?category=mcp-servers">MCP servers</a>
@@ -178,7 +178,6 @@
             </li>
           </ol>
         </section>
-        <div id="search-results" class="results" aria-live="polite" hidden></div>
       </div>
       <section class="entry-guide" aria-label="How to read a Commonplace entry">
         <details class="entry-guide-details">
