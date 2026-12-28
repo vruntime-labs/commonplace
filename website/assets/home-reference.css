@@ -230,3 +230,48 @@
   .home-reference .hero-copy h1{font-size:clamp(2.5rem,12.5vw,3.2rem)}
   .home-reference .feature-card{padding:1rem}
 }
+
+
+/* Homepage headline and card copy must remain readable at every viewport. */
+.home-reference :where(h1,h2,h3,h4,h5,h6){
+  max-width:100%;
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+.home-reference :where(p,li,small,a,strong,em,button,span){
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.home-reference .hero-copy h1{
+  line-height:1.04;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+.home-reference .feature-card h2,
+.home-reference .recent-card h3,
+.home-reference .ways-section h2,
+.home-reference .contribute-inner h2{
+  line-height:1.2;
+  text-wrap:pretty;
+}
+.home-reference .feature-card,
+.home-reference .recent-card,
+.home-reference .way,
+.home-reference .contribute-inner,
+.home-reference .footer-inner{min-width:0}
+.home-reference .feature-card{height:auto;min-height:0}
+.home-reference .feature-card>a{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .home-reference .hero-copy h1{line-height:1.06}
+}
+@media(max-width:620px){
+  .home-reference .hero-copy h1{
+    line-height:1.08;
+    letter-spacing:-.04em;
+    overflow-wrap:break-word;
+  }
+  .home-reference .feature-card h2,
+  .home-reference .recent-card h3{line-height:1.22}
+  .home-reference .footer-inner nav{justify-content:flex-start;align-self:flex-start}
+}
