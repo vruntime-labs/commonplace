@@ -85,6 +85,10 @@ def validate_homepage():
         'href="/commonplace/discover/typescript-config-baseline/"',
         'href="/commonplace/discover/structured-system-prompt/"',
         'id="ways-through"',
+        "Notes on layout, type, and CSS for people who build sites.",
+        "Fluid type with clamp()",
+        "Intrinsic auto-fit card grid",
+        "Two-tier CSS variable tokens",
     )
     for content in required_content:
         if content not in homepage:
