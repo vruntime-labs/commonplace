@@ -613,3 +613,56 @@ body.page-reference .research-method-foot{margin-top:1.2rem;padding-top:1rem;bor
 @media(max-width:640px){
   body.page-reference .research-method-grid{grid-template-columns:1fr}
 }
+
+
+/* Final responsive readability guard for every reference-style page. */
+body.page-reference :where(h1,h2,h3,h4,h5,h6){
+  max-width:100%;
+  line-height:1.12;
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+body.page-reference :where(p,li,dt,dd,small,label,summary,a,strong,em,button){
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.page-reference :where(main,section,article,aside,header,footer,nav,
+  form,fieldset,.wrap,.section-head,.guide-layout,.guide-article,
+  .guide-toc,.resource-card,.guide-feature,.reading-subjects,
+  .entry-meta-grid,.filter-row,.filter-controls){
+  min-width:0;
+}
+body.page-reference .page-title,
+body.page-reference .section-head h1{
+  line-height:1.02;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+  word-break:normal;
+}
+body.page-reference .guide-article pre,
+body.page-reference .guide-article table{
+  max-width:100%;
+  overflow-x:auto;
+}
+body.page-reference .guide-article img,
+body.page-reference .resource-card img{
+  max-width:100%;
+  height:auto;
+}
+@media(max-width:760px){
+  body.page-reference .page-title,
+  body.page-reference .section-head h1{line-height:1.06}
+  body.page-reference .section-head{align-items:flex-start}
+}
+@media(max-width:640px){
+  body.page-reference .page-title,
+  body.page-reference .section-head h1,
+  body.page-reference .section-head h2{
+    line-height:1.08;
+    letter-spacing:-.025em;
+    text-wrap:balance;
+  }
+  body.page-reference .section-head{display:grid;gap:.75rem}
+  body.page-reference .guide-layout{grid-template-columns:minmax(0,1fr)}
+  body.page-reference .resource-list{grid-template-columns:minmax(0,1fr)}
+}
