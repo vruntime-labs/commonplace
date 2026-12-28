@@ -51,7 +51,7 @@ body.page-reference .primary a:hover,body.page-reference .primary a[aria-current
 body.page-reference .actions{display:flex;align-items:center;gap:.6rem;margin-left:.25rem}
 body.page-reference .theme{
   border:1px solid rgba(255,255,255,.72);border-radius:999px;background:transparent;
-  color:#fff;padding:.42rem .72rem;font:650 .68rem/1.2 inherit;cursor:pointer;
+  color:#fff;padding:.42rem .72rem;font-family:inherit;font-size:.68rem;font-weight:650;line-height:1.2;cursor:pointer;
 }
 body.page-reference .theme:hover{background:rgba(255,255,255,.14)}
 body.page-reference .mobile{display:none;position:relative}
