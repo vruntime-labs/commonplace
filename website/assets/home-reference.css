@@ -119,7 +119,7 @@
   .contribute-section{padding-block:1.5rem 1.8rem}\n  .contribute-inner{align-items:flex-start;flex-direction:column}
   .contribute-button{margin-top:.25rem}
   .footer-inner{align-items:flex-start;flex-direction:column;padding-block:1rem}
-  .footer-inner nav{gap:1rem}
+  .footer-inner nav{gap:1rem;align-self:flex-end;justify-content:flex-end}
 }
 @media(prefers-reduced-motion:reduce){
   .home-reference *, .home-reference *::before,.home-reference *::after{transition:none!important;scroll-behavior:auto!important}
