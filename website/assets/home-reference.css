@@ -125,3 +125,24 @@
   .home-reference *, .home-reference *::before,.home-reference *::after{transition:none!important;scroll-behavior:auto!important}
 }
 :root[data-theme=dark] .home-reference{background:var(--home-cream);color:var(--home-ink)}
+
+/* Keep the existing search and complete provenance ledger available without
+   changing the visual composition shown in the approved homepage reference. */
+.visually-hidden-search{
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+.ledger-disclosure{margin-top:1rem;border-top:1px solid #d8d2c4}
+.ledger-disclosure>summary{
+  width:max-content;max-width:100%;cursor:pointer;list-style:none;
+  padding:.65rem 0;color:#313957;font-size:.72rem;font-weight:700;
+}
+.ledger-disclosure>summary::-webkit-details-marker{display:none}
+.ledger-disclosure>summary::after{content:" +";color:#293bdc}
+.ledger-disclosure[open]>summary::after{content:" −"}
+.ledger-disclosure .recent-ledger{max-width:820px;margin:0;padding:0 0 1rem;border:0}
+.ledger-disclosure .ledger-heading h2{font:800 1.3rem/1.2 Inter,ui-sans-serif,system-ui,sans-serif}
+.ledger-disclosure .ledger-entry{border-color:#e1dcca}
+.ledger-disclosure .ledger-meta a{color:#2437ce}
+@media(prefers-reduced-motion:reduce){.home-button,.recent-card{transition:none}}
