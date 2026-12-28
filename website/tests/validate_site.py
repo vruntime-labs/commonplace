@@ -174,6 +174,102 @@ def validate_reference_pages():
     return ok
 
 
+
+def relative_luminance(hex_color):
+    values = [int(hex_color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+    linear = [
+        value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+        for value in values
+    ]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast_ratio(foreground, background):
+    lighter, darker = sorted(
+        (relative_luminance(foreground), relative_luminance(background)),
+        reverse=True,
+    )
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def validate_theme_contrast():
+    """Check the colour pairs used by the light and dark semantic theme tokens."""
+    pairs = {
+        "light body text on cream": ("#434c65", "#fbf8eb", 4.5),
+        "light muted text on cream": ("#586078", "#fbf8eb", 4.5),
+        "light blue link on cream": ("#293bdc", "#fbf8eb", 4.5),
+        "white text on cobalt": ("#ffffff", "#293bdc", 4.5),
+        "card text on yellow": ("#111936", "#ffca3f", 4.5),
+        "card text on coral": ("#111936", "#ff8975", 4.5),
+        "card text on mint": ("#111936", "#8ce0c7", 4.5),
+        "card muted text on coral": ("#29324a", "#ff8975", 4.5),
+        "dark body text on navy paper": ("#d1d7e8", "#191e3b", 4.5),
+        "dark muted text on navy paper": ("#c2c9dc", "#191e3b", 4.5),
+        "dark input text on input surface": ("#f5f3ee", "#242b4b", 4.5),
+        "dark placeholder on input surface": ("#c2c9dc", "#242b4b", 4.5),
+        "dark aqua link on navy paper": ("#a9dfe4", "#191e3b", 4.5),
+        "dark text on caramel button": ("#211f1b", "#d99a68", 4.5),
+        "light caramel button text": ("#ffffff", "#9f602f", 4.5),
+        "light input border": ("#7b849b", "#ffffff", 3.0),
+        "dark input border": ("#8794bd", "#242b4b", 3.0),
+        "light callout text": ("#29324a", "#fff0e9", 4.5),
+        "dark callout text": ("#f5f3ee", "#30395d", 4.5),
+    }
+    ok = True
+    for label, (foreground, background, minimum) in pairs.items():
+        ratio = contrast_ratio(foreground, background)
+        if ratio < minimum:
+            ok = fail(f"{label} contrast is {ratio:.2f}:1; needs {minimum:.1f}:1.") and ok
+
+    site_css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    home_css = (ROOT / "assets/home-reference.css").read_text(encoding="utf-8")
+    page_css = (ROOT / "assets/page-reference.css").read_text(encoding="utf-8")
+    required_styles = (
+        (site_css, "input::placeholder", "Global placeholder styling is missing."),
+        (site_css, "select option,optgroup", "Native select option colours are not defined."),
+        (site_css, "--control-background", "Global semantic control background token is missing."),
+        (home_css, ":root[data-theme=dark] .home-reference", "Homepage dark theme variables are missing."),
+        (home_css, "--home-muted", "Homepage muted text token is missing."),
+        (page_css, ":root[data-theme=dark] body.page-reference", "Inner-page dark theme variables are missing."),
+        (page_css, "body.page-reference select option", "Inner-page native option colours are not defined."),
+        (page_css, "body.page-reference input::placeholder", "Inner-page placeholder colours are not defined."),
+        (page_css, "--ref-input-border", "Semantic input border token is missing."),
+        (page_css, "--ref-focus", "Theme-aware focus colour is missing."),
+    )
+    for source, marker, message in required_styles:
+        if marker not in source:
+            ok = fail(message) and ok
+
+    if "color-scheme:dark" not in page_css or ":root[data-theme=dark]{color-scheme:dark}" not in site_css:
+        ok = fail("Dark colour-scheme hints are missing for native browser controls.") and ok
+    return ok
+
+
+
+def validate_responsive_text_safety():
+    """Guard against long content escaping cards and colliding at narrow widths."""
+    home_css = (ROOT / "assets/home-reference.css").read_text(encoding="utf-8")
+    page_css = (ROOT / "assets/page-reference.css").read_text(encoding="utf-8")
+    about = (ROOT / "about/index.html").read_text(encoding="utf-8")
+    checks = (
+        (home_css, "overflow-wrap:anywhere", "Homepage text wrapping safeguard is missing."),
+        (home_css, "grid-template-columns:minmax(0,1fr)", "Homepage narrow-grid safeguard is missing."),
+        (home_css, "@media(max-width:620px)", "Homepage mobile layout rules are missing."),
+        (home_css, ".contribute-inner{align-items:flex-start;flex-direction:column}", "Homepage CTA stacking rule is missing."),
+        (page_css, "body.page-reference :is(h1,h2,h3,h4,p,li,dt,dd,small,strong,a,button,label,summary)", "Inner-page text wrapping safeguard is missing."),
+        (page_css, "flex-wrap:wrap", "Inner-page flex wrapping safeguard is missing."),
+        (page_css, "overflow-x:auto", "Scrollable code/table overflow safeguard is missing."),
+        (page_css, "@media(max-width:360px)", "Narrow-phone layout rules are missing."),
+        (page_css, ".research-method-grid", "Research-method section styling is missing."),
+        (about, "Found across the web. Explained in our own words.", "About page does not explain the independent research method."),
+    )
+    ok = True
+    for source, marker, message in checks:
+        if marker not in source:
+            ok = fail(message) and ok
+    return ok
+
+
 def main():
     ok = True
     pages = sorted(ROOT.rglob("*.html"))
@@ -215,6 +311,8 @@ def main():
 
     ok = validate_homepage() and ok
     ok = validate_reference_pages() and ok
+    ok = validate_theme_contrast() and ok
+    ok = validate_responsive_text_safety() and ok
 
     for page, parser in parsed.items():
         for tag, attribute, reference in parser.references:
@@ -277,7 +375,7 @@ def main():
     if ok:
         print(
             f"PASS: checked {len(parsed)} HTML pages, required clean routes, "
-            "one h1 per page, shared reference styling, unique IDs, local href/src targets and HTML fragments."
+            "one h1 per page, shared reference styling, WCAG AA theme colour pairs, responsive text safeguards, unique IDs, local href/src targets and HTML fragments."
         )
         return 0
     return 1

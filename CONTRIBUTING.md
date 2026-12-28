@@ -107,3 +107,16 @@ Submitting a contribution does not guarantee that it will be accepted or merged.
 All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Thank you for helping keep useful knowledge available to everyone.
+
+
+## Independent research and original writing
+
+Commonplace is a research-led editorial platform, not a mirror of other websites. You may discover a useful project through search, documentation, GitHub, product directories, articles, or community discussion. Before proposing it, inspect the actual source and identify the canonical destination.
+
+Write the entry in your own structure and words for the people who code, design, build websites, and use AI-assisted or vibe-coding workflows. Explain what matters, who it helps, how it works, what to check before using it, and what remains unknown. Do not copy or lightly paraphrase another site's title, description, README, article, marketing text, screenshots, diagrams, or metadata. Keep original author and maintainer credit, canonical links, and licence information visible.
+
+For articles and guides, add your own explanation, examples, trade-offs, and practical context. For tools, plugins, skills and MCP servers, inspect the official documentation or repository and describe actual capabilities, requirements, permissions, side effects, compatibility and limitations. Never claim to have tested or security-audited something unless you actually did and can describe the scope.
+
+Include the sources you inspected and the date checked. Search snippets are not sufficient evidence. Unknown information should remain clearly unknown, not be guessed.
+
+Read the [Research, Discovery & Originality Workflow](docs/content/research-discovery-workflow.md) and [Editorial Policy](docs/governance/editorial-policy.md) before submitting source-led content.

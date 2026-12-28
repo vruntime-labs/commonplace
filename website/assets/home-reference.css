@@ -158,3 +158,75 @@
   padding:0!important;margin:1rem 0!important;overflow:visible!important;
   clip:auto!important;white-space:normal!important;
 }
+
+
+/* The homepage keeps its signature cobalt and pastel cards in dark mode;
+   the surrounding paper, footer and provenance ledger become dark surfaces. */
+.home-reference{
+  --home-line:#d8d2c4;
+  --home-muted:#50576a;
+  --home-link:#2437ce;
+}
+:root[data-theme=dark] .home-reference{
+  --home-cream:#191e3b;
+  --home-ink:#f5f3ee;
+  --home-line:#4b567d;
+  --home-muted:#d1d7e8;
+  --home-link:#a9dfe4;
+}
+.home-reference .contribute-inner p{color:var(--home-muted)}
+.home-reference .home-footer{background:var(--home-cream);color:var(--home-ink)}
+.home-reference .footer-inner{border-color:var(--home-line)}
+.home-reference .ledger-disclosure{border-color:var(--home-line)}
+.home-reference .ledger-disclosure>summary{color:var(--home-ink)}
+.home-reference .ledger-disclosure>summary::after{color:var(--home-link)}
+.home-reference .ledger-disclosure .ledger-entry{border-color:var(--home-line)}
+.home-reference .ledger-disclosure .ledger-meta a{color:var(--home-link)}
+.home-reference .ledger-disclosure .ledger-summary,
+.home-reference .ledger-disclosure .ledger-meta dt{color:var(--home-muted)}
+.home-reference .footer-inner nav a{color:var(--home-ink)}
+.home-reference .footer-inner>span{color:var(--home-muted)}
+
+
+/* Keep the reference composition intact while allowing content to grow
+   naturally instead of colliding at tablet and phone widths. */
+.home-reference :is(h1,h2,h3,h4,p,span,a,strong,button){
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.home-reference :is(.hero-copy,.hero-feature,.feature-card,.recent-card,.way,
+  .contribute-inner,.footer-inner,.footer-inner nav){min-width:0}
+.home-reference .hero-layout>*,
+.home-reference .recent-grid>*,
+.home-reference .ways-grid>*{min-width:0}
+.home-reference .feature-tags{flex-wrap:wrap}
+.home-reference .feature-card{height:auto;min-height:236px}
+.home-reference .feature-card h2,
+.home-reference .feature-card>p,
+.home-reference .feature-evidence{overflow-wrap:anywhere}
+.home-reference .recent-card h3{overflow-wrap:anywhere}
+.home-reference .footer-inner nav{flex-wrap:wrap;row-gap:.65rem}
+@media(max-width:760px) and (min-width:621px){
+  .home-reference .hero-layout{
+    grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+    gap:1.15rem;
+  }
+  .home-reference .hero-copy h1{font-size:clamp(2.7rem,6.8vw,3.8rem)}
+  .home-reference .feature-card{padding:1rem;min-height:236px}
+  .home-reference .feature-card h2{font-size:clamp(1.15rem,2.8vw,1.4rem)}
+}
+@media(max-width:620px){
+  .home-reference .home-nav{gap:.55rem}
+  .home-reference .home-nav .logo{font-size:1.12rem}
+  .home-reference .hero-layout{grid-template-columns:minmax(0,1fr)}
+  .home-reference .hero-copy h1{font-size:clamp(2.7rem,13vw,4.2rem)}
+  .home-reference .feature-card{height:auto}
+  .home-reference .contribute-inner{align-items:flex-start;flex-direction:column}
+  .home-reference .footer-inner{align-items:flex-start}
+  .home-reference .footer-inner nav{gap:.75rem}
+}
+@media(max-width:360px){
+  .home-reference .wrap{width:calc(100% - 2rem)}
+  .home-reference .hero-copy h1{font-size:clamp(2.5rem,12.5vw,3.2rem)}
+  .home-reference .feature-card{padding:1rem}
+}

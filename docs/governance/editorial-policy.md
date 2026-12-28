@@ -167,3 +167,16 @@ When an owner can no longer maintain an item, maintainers should reassign respon
 ## 17. Policy maintenance
 
 This policy is maintained as part of the Commonplace repository. Changes to editorial standards should be proposed transparently and reviewed like other governance documentation. The policy should evolve as the community and publishing process mature, without weakening the principles of attribution, accuracy, safety, and honest provenance.
+
+
+## 18. Independent research and original presentation
+
+All Commonplace articles, guides, resource entries, plugins, skills, prompts, MCP servers, tools, repositories, and links must follow the [Research, Discovery & Originality Workflow](../content/research-discovery-workflow.md).
+
+Commonplace may discover candidates through web search and inspect public websites, documentation, repositories, standards, release notes, papers, and community discussions. Search snippets are leads, not evidence. Reviewers must inspect the underlying source and prefer canonical primary sources for claims about a project.
+
+The published explanation must be independently structured and written for the reader's needs. Do not copy or lightly rewrite another site's title, summary, headings, descriptions, README, article, metadata, examples, screenshots, or marketing copy. Do not disguise copied work as original. Add useful synthesis, context, practical interpretation, limitations, and clearly labelled unknowns. Keep source links and appropriate author, maintainer, and licence attribution visible.
+
+For every item, record the canonical destination, sources inspected, date and scope checked, evidence for material claims, licence status where known, and unresolved questions. Describe what was actually checked; never invent testing, compatibility, maintenance, or security-review claims. A source check is not a security audit, and inclusion is not endorsement.
+
+This standard applies retrospectively to existing published content as it is reviewed and prospectively to every new submission. Existing entries must not be labelled independently researched or re-verified until their source trail and wording have been checked against this standard.
