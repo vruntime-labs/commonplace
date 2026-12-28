@@ -275,3 +275,15 @@
   .home-reference .recent-card h3{line-height:1.22}
   .home-reference .footer-inner nav{justify-content:flex-start;align-self:flex-start}
 }
+
+
+/* The homepage shares the same two-font system as every other page. */
+.home-reference{font-family:"Lora",serif}
+.home-reference .hero-copy h1,
+.home-reference .feature-card h2,
+.home-reference .recent-section h2,
+.home-reference .recent-card h3,
+.home-reference .ways-section h2,
+.home-reference .way h3,
+.home-reference .contribute-inner h2,
+.home-reference .ledger-disclosure .ledger-heading h2{font-family:"Fraunces",serif}
