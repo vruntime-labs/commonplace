@@ -257,7 +257,7 @@ def validate_typography_system():
     )
     css = "\\n".join(path.read_text(encoding="utf-8") for path in css_paths)
     declared = set(re.findall(
-        r"@font-face\s*\{[^}]*font-family:\s*['\"]([^'\"]+)['\"]"]([^"\\']+)["\\']',
+        r"""@font-face\s*\{[^}]*font-family:\s*['"]([^'"]+)['"]""",
         css,
         flags=re.IGNORECASE,
     ))
