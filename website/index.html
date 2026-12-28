@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="An open, carefully edited commonplace book for developers: discover useful tools, learn how systems work, and contribute knowledge with clear sources.">
+  <meta name="description" content="Useful tools and clear explanations for people who build. Every entry shows its source and what we still don't know.">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#f5ebdd">
+  <meta name="theme-color" content="#293bdc">
   <link rel="canonical" href="https://vruntime-labs.github.io/commonplace/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Commonplace">
   <meta property="og:title" content="Commonplace — Knowledge worth keeping">
-  <meta property="og:description" content="An open commonplace book for people who build with technology. Discover tools, understand systems, and share knowledge with clear sources.">
+  <meta property="og:description" content="Useful tools and clear explanations for people who build. Every entry shows its source and what we still don't know.">
   <meta property="og:url" content="https://vruntime-labs.github.io/commonplace/">
   <meta property="og:image" content="https://vruntime-labs.github.io/commonplace/assets/commonplace-social.svg">
   <meta property="og:image:type" content="image/svg+xml">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Commonplace Coastal Caramel artwork in aqua, toffee and warm cream.">
+  <meta property="og:image:alt" content="Commonplace — Knowledge worth keeping">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Commonplace — Knowledge worth keeping">
-  <meta name="twitter:description" content="An open commonplace book for people who build with technology.">
+  <meta name="twitter:description" content="Useful tools and clear explanations for people who build.">
   <meta name="twitter:image" content="https://vruntime-labs.github.io/commonplace/assets/commonplace-social.svg">
   <title>Commonplace — Knowledge worth keeping</title>
   <link rel="stylesheet" href="/commonplace/assets/site.css">
+  <link rel="stylesheet" href="/commonplace/assets/home-reference.css">
   <script type="module" src="/commonplace/assets/site.js"></script>
   <script type="application/ld+json">
   {
@@ -49,55 +50,89 @@
   }
   </script>
 </head>
-<body>
+<body class="home-reference">
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="wrap head">
-      <a class="logo" href="/commonplace/" aria-label="Commonplace home">commonplace<b>.</b></a>
+  <header class="home-header">
+    <div class="wrap home-nav">
+      <a class="logo" href="/commonplace/" aria-label="Commonplace home">commonplace<span>.</span></a>
       <nav class="primary" aria-label="Main navigation">
         <a href="/commonplace/discover/">Index</a>
         <a href="/commonplace/learn/">Reading Room</a>
         <a href="/commonplace/contribute/">Contribute</a>
-        <a href="/commonplace/about/">About</a>
       </nav>
-      <div class="actions">
-        <button class="theme" type="button" data-theme-toggle aria-label="Switch to dark theme">Dark theme</button>
-        <details class="mobile">
-          <summary aria-label="Open navigation">Menu</summary>
-          <nav aria-label="Mobile navigation">
-            <a href="/commonplace/discover/">Index</a>
-            <a href="/commonplace/learn/">Reading Room</a>
-            <a href="/commonplace/contribute/">Contribute</a>
-            <a href="/commonplace/about/">About</a>
-          </nav>
-        </details>
-      </div>
+      <details class="mobile">
+        <summary aria-label="Open navigation">Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="/commonplace/discover/">Index</a>
+          <a href="/commonplace/learn/">Reading Room</a>
+          <a href="/commonplace/contribute/">Contribute</a>
+        </nav>
+      </details>
     </div>
   </header>
 
   <main id="main">
-    <section class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">THE DEVELOPER’S COMMONPLACE BOOK <span>— EST. 2026</span></p>
-        <h1>Knowledge worth <em>keeping.</em></h1>
-        <p class="lead">A working collection of useful tools, clear explanations and hard-won understanding for people who build with technology.</p>
-        <form class="search" role="search" id="search-form" action="/commonplace/discover/" method="get">
+    <section class="home-hero">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <h1>Knowledge<br>worth<br>keeping.</h1>
+          <p class="hero-intro">Useful tools and clear explanations for people who build. Every entry shows its source and what we still don’t know.</p>
+          <div class="visually-hidden-search">        <form class="search" role="search" id="search-form" action="/commonplace/discover/" method="get">
           <label class="sr" for="q">Search Commonplace</label>
           <span aria-hidden="true">⌕</span>
           <input id="q" name="q" type="search" placeholder="Search tools, concepts, guides…">
           <button type="submit">Search</button>
-        </form>
-        <p class="hint">Search published Index entries. Browse the Reading Room for technical explainers.</p>
-        <div class="search-suggestions" aria-label="Suggested searches">
-          <span>TRY</span>
-          <a href="/commonplace/discover/?category=mcp-servers">MCP servers</a>
-          <a href="/commonplace/discover/?category=prompts">Prompts</a>
-          <a href="/commonplace/discover/?category=developer-tools">Developer tools</a>
-          <a href="/commonplace/discover/?category=architecture">Architecture</a>
+        </form></div>
+          <div class="hero-actions">
+            <a class="home-button home-button-primary" href="/commonplace/discover/">Browse the Index</a>
+            <a class="home-button home-button-outline" href="/commonplace/learn/">Read the guides</a>
+          </div>
         </div>
-        <section class="recent-ledger" aria-labelledby="recent-title">
+        <div class="hero-feature" aria-label="Featured entry">
+          <div class="feature-tags" aria-label="Featured topics">
+            <span>MCP</span><span class="selected">TypeScript</span><span>Prompts</span>
+          </div>
+          <article class="feature-card">
+            <h2>Strict TypeScript tsconfig baseline</h2>
+            <p>An open, rigorous tsconfig baseline that catches unsafe nulls, unchecked lookups, and unclear optional properties.</p>
+            <div class="feature-evidence">
+              <p><strong>Source:</strong> TypeScript Official Docs</p>
+              <p><strong>Still unknown:</strong> Legacy library declaration edge cases.</p>
+            </div>
+            <a href="/commonplace/discover/typescript-config-baseline/">Open entry <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent-section" aria-labelledby="recent-title">
+      <div class="wrap">
+        <h2 id="recent-title">Recently added</h2>
+        <div class="recent-grid">
+          <a class="recent-card recent-yellow" href="/commonplace/discover/mcp-specification/">
+            <span class="card-category">MCP</span>
+            <h3>Model Context Protocol specification</h3>
+            <p>Connect AI applications with tools, resources and prompts.</p>
+            <strong>Primary source</strong>
+          </a>
+          <a class="recent-card recent-coral" href="/commonplace/discover/typescript-config-baseline/">
+            <span class="card-category">TYPESCRIPT</span>
+            <h3>Strict TypeScript tsconfig baseline</h3>
+            <p>Catch unsafe nulls, unchecked lookups and unclear optional properties.</p>
+            <strong>Primary source</strong>
+          </a>
+          <a class="recent-card recent-mint" href="/commonplace/discover/structured-system-prompt/">
+            <span class="card-category">PROMPTS</span>
+            <h3>Structured system prompt skeleton</h3>
+            <p>Clearer instructions, bounded tool use and more predictable output.</p>
+            <strong>Editorial review</strong>
+          </a>
+        </div>
+        <details class="ledger-disclosure">
+          <summary>View full source and review records</summary>
+                  <section class="recent-ledger" aria-labelledby="ledger-title">
           <div class="ledger-heading">
-            <div><p class="eyebrow">THE INDEX, TODAY</p><h2 id="recent-title">Recently added</h2></div>
+            <div><p class="eyebrow">THE INDEX, TODAY</p><h2 id="ledger-title">Published source records</h2></div>
             <span class="ledger-count">3 published entries · 16 topics mapped · Public reading · No account required</span>
           </div>
           <ol class="ledger-list" aria-label="Recently published entries">
@@ -178,8 +213,7 @@
             </li>
           </ol>
         </section>
-      </div>
-      <section class="entry-guide" aria-label="How to read a Commonplace entry">
+                <section class="entry-guide" aria-label="How to read a Commonplace entry">
         <details class="entry-guide-details">
           <summary><span class="entry-guide-index">FIELD GUIDE / 01</span><strong>How to read an entry</strong><span class="entry-guide-plus" aria-hidden="true">＋</span></summary>
           <div class="entry-guide-body">
@@ -194,57 +228,53 @@
           </div>
         </details>
       </section>
+        </details>
+      </div>
     </section>
 
-    <section class="shelves">
+    <section class="ways-section" id="ways-through">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">THREE WAYS THROUGH</p>
-            <h2>Start with a question.<br><em>Leave with understanding.</em></h2>
-          </div>
-          <p class="section-note">Not a feed to keep up with. A reference to come back to.</p>
-        </div>
-        <div class="shelf-grid" id="ways-through">
-          <a class="shelf" href="/commonplace/discover/">
-            <span class="shelf-index">01 / FIND</span>
-            <span class="shelf-title">Index</span>
-            <span class="shelf-copy">Prompts, skills, MCP servers, developer tools, and working configurations—with context about what they do and where they come from.</span>
-            <span class="shelf-foot">BROWSE THE INDEX <b aria-hidden="true">↗</b></span>
+        <h2>Start with a question. Leave<br class="desktop-break"> with understanding.</h2>
+        <div class="ways-grid">
+          <a class="way way-find" href="/commonplace/discover/">
+            <span class="way-rule"></span>
+            <h3>Find</h3>
+            <p>Prompts, MCP servers, developer tools and working configurations.</p>
           </a>
-          <a class="shelf" href="/commonplace/learn/">
-            <span class="shelf-index">02 / UNDERSTAND</span>
-            <span class="shelf-title">Reading Room</span>
-            <span class="shelf-copy">Fundamentals, technical guides, explainers and practical references that make the systems behind the screen easier to reason about.</span>
-            <span class="shelf-foot">EXPLORE THE READING ROOM <b aria-hidden="true">↗</b></span>
+          <a class="way way-understand" href="/commonplace/learn/">
+            <span class="way-rule"></span>
+            <h3>Understand</h3>
+            <p>Guides that explain the systems behind the screen.</p>
           </a>
-          <a class="shelf" href="/commonplace/contribute/">
-            <span class="shelf-index">03 / ADD TO IT</span>
-            <span class="shelf-title">Contribute</span>
-            <span class="shelf-copy">Share a useful resource, improve an explanation, or add the detail that makes someone else’s next step clearer.</span>
-            <span class="shelf-foot">CONTRIBUTE KNOWLEDGE <b aria-hidden="true">↗</b></span>
+          <a class="way way-add" href="/commonplace/contribute/">
+            <span class="way-rule"></span>
+            <h3>Add to it</h3>
+            <p>Share a resource or improve an explanation.</p>
           </a>
         </div>
       </div>
     </section>
 
+    <section class="contribute-section">
+      <div class="wrap contribute-inner">
+        <div>
+          <h2>Know something worth keeping?</h2>
+          <p>Reading is free and needs no account. Contributions are reviewed on GitHub.</p>
+        </div>
+        <a class="home-button contribute-button" href="https://github.com/vruntime-labs/commonplace">Contribute on GitHub</a>
+      </div>
+    </section>
   </main>
 
-  <footer class="sitefoot">
-    <div class="wrap foot-top">
-      <a class="logo" href="/commonplace/">commonplace<b>.</b></a>
-      <p>A shared commonplace book for useful knowledge.</p>
-      <nav class="foot-nav" aria-label="Footer navigation">
+  <footer class="home-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> VRuntime Labs</span>
+      <nav aria-label="Footer navigation">
         <a href="/commonplace/discover/">Index</a>
         <a href="/commonplace/learn/">Reading Room</a>
         <a href="/commonplace/contribute/">Contribute</a>
-        <a href="/commonplace/about/">About</a>
-        <a href="https://github.com/vruntime-labs/commonplace">GitHub ↗</a>
+        <a href="https://github.com/vruntime-labs/commonplace">GitHub</a>
       </nav>
-    </div>
-    <div class="wrap foot-bottom">
-      <span>© <span data-year>2026</span> VRuntime Labs</span>
-      <span>Open knowledge. Clear sources. Shared progress.<br><small>Theme transition by <a href="https://github.com/vruntime-labs">VRuntime Labs</a> · <a href="mailto:vruntimelabs@gmail.com">Email</a></small></span>
     </div>
   </footer>
 </body>
