@@ -522,3 +522,57 @@ body.page-reference .filter-reset{
 :root[data-theme=dark] body.page-reference .copy-snippet{
   border-color:var(--ref-blue);background:var(--ref-blue);color:#fff;
 }
+
+
+/* Responsive text safety: long titles, URLs, labels and code must never
+   paint over neighboring columns or escape narrow cards. */
+body.page-reference :is(h1,h2,h3,h4,p,li,dt,dd,small,strong,a,button,label,summary){
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.page-reference :is(main,section,article,aside,header,footer,nav,form,fieldset){
+  min-width:0;
+}
+body.page-reference :is(.section-head,.head,.actions,.primary,.foot-bottom,.foot-nav,
+  .resource-card-top,.guide-meta,.filter-row,.filter-controls){
+  min-width:0;
+  flex-wrap:wrap;
+}
+body.page-reference :is(.principles,.columns,.resource-list,.reading-subjects,.steps,
+  .guide-layout,.entry-meta-grid)>*{min-width:0}
+body.page-reference .guide-toc,
+body.page-reference .guide-article,
+body.page-reference .resource-card,
+body.page-reference .guide-feature,
+body.page-reference .reading-subjects>*{overflow-wrap:anywhere}
+body.page-reference .guide-article pre{
+  max-width:100%;
+  overflow-x:auto;
+  white-space:pre;
+}
+body.page-reference .guide-article pre code{overflow-wrap:normal;word-break:normal}
+body.page-reference img,
+body.page-reference video,
+body.page-reference iframe,
+body.page-reference svg{max-width:100%}
+body.page-reference .guide-article table{display:block;max-width:100%;overflow-x:auto}
+body.page-reference .foot-nav{row-gap:.65rem}
+@media(max-width:640px){
+  body.page-reference .head{gap:.5rem}
+  body.page-reference .logo{font-size:1.12rem;letter-spacing:-.06em}
+  body.page-reference .actions{gap:.35rem;flex-wrap:nowrap}
+  body.page-reference .theme{font-size:.58rem;padding:.3rem .42rem;min-height:34px}
+  body.page-reference .mobile summary{min-height:34px;padding-inline:.58rem}
+  body.page-reference .section-head{gap:1rem}
+  body.page-reference .section-head h1,
+  body.page-reference .section-head h2,
+  body.page-reference .page-title{overflow-wrap:anywhere}
+  body.page-reference .foot-bottom .foot-nav{align-self:flex-start;justify-content:flex-start}
+}
+@media(max-width:360px){
+  body.page-reference .head{gap:.35rem}
+  body.page-reference .logo{font-size:1rem}
+  body.page-reference .theme{font-size:.54rem;padding-inline:.34rem}
+  body.page-reference .mobile summary{font-size:.65rem;padding-inline:.45rem}
+  body.page-reference .guide-article{padding:1rem}
+}
