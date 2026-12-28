@@ -260,7 +260,7 @@
 .home-reference .way,
 .home-reference .contribute-inner,
 .home-reference .footer-inner{min-width:0}
-.home-reference .feature-card{height:auto;min-height:0}
+.home-reference .feature-card{height:auto}
 .home-reference .feature-card>a{overflow-wrap:anywhere}
 @media(max-width:760px){
   .home-reference .hero-copy h1{line-height:1.06}
