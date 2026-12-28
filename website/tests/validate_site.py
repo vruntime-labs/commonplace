@@ -184,12 +184,12 @@ def validate_seo_pages(pages, parsed):
         relative = page.relative_to(ROOT).as_posix()
         title = re.search(r"<title>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
         description = re.search(
-            r'<meta\\s+name="description"\\s+content="([^"]*)"',
+            r'<meta\s+name="description"\s+content="([^"]*)"',
             html,
             re.IGNORECASE,
         )
         canonical = re.search(
-            r'<link\\s+rel="canonical"\\s+href="([^"]*)"',
+            r'<link\s+rel="canonical"\s+href="([^"]*)"',
             html,
             re.IGNORECASE,
         )
