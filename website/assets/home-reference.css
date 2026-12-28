@@ -146,3 +146,9 @@
 .ledger-disclosure .ledger-entry{border-color:#e1dcca}
 .ledger-disclosure .ledger-meta a{color:#2437ce}
 @media(prefers-reduced-motion:reduce){.home-button,.recent-card{transition:none}}
+
+.visually-hidden-search:focus-within{
+  position:static!important;width:auto!important;height:auto!important;
+  padding:0!important;margin:1rem 0!important;overflow:visible!important;
+  clip:auto!important;white-space:normal!important;
+}
