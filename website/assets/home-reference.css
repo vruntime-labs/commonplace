@@ -158,3 +158,31 @@
   padding:0!important;margin:1rem 0!important;overflow:visible!important;
   clip:auto!important;white-space:normal!important;
 }
+
+
+/* The homepage keeps its signature cobalt and pastel cards in dark mode;
+   the surrounding paper, footer and provenance ledger become dark surfaces. */
+.home-reference{
+  --home-line:#d8d2c4;
+  --home-muted:#50576a;
+  --home-link:#2437ce;
+}
+:root[data-theme=dark] .home-reference{
+  --home-cream:#191e3b;
+  --home-ink:#f5f3ee;
+  --home-line:#4b567d;
+  --home-muted:#d1d7e8;
+  --home-link:#a9dfe4;
+}
+.home-reference .contribute-inner p{color:var(--home-muted)}
+.home-reference .home-footer{background:var(--home-cream);color:var(--home-ink)}
+.home-reference .footer-inner{border-color:var(--home-line)}
+.home-reference .ledger-disclosure{border-color:var(--home-line)}
+.home-reference .ledger-disclosure>summary{color:var(--home-ink)}
+.home-reference .ledger-disclosure>summary::after{color:var(--home-link)}
+.home-reference .ledger-disclosure .ledger-entry{border-color:var(--home-line)}
+.home-reference .ledger-disclosure .ledger-meta a{color:var(--home-link)}
+.home-reference .ledger-disclosure .ledger-summary,
+.home-reference .ledger-disclosure .ledger-meta dt{color:var(--home-muted)}
+.home-reference .footer-inner nav a{color:var(--home-ink)}
+.home-reference .footer-inner>span{color:var(--home-muted)}
