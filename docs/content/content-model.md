@@ -193,3 +193,28 @@ The platform source-code licence, Commonplace editorial-content licence, contrib
 ## 13. Decisions reserved for implementation
 
 The following remain open for later technical architecture and implementation planning: file formats and schema language; directory layout; identifiers and URL rules; search indexing; tag and category vocabularies beyond the approved categories; automated freshness checks; review tooling; and any future migration or API strategy. This document defines the content requirements without prematurely selecting those mechanisms.
+
+
+## 14. Research provenance and original synthesis
+
+Every externally referenced item and every source-led editorial article must have a research trail. The research trail is distinct from the public content's provenance value: provenance says who authored or maintains the item; the research trail says what evidence was inspected to prepare or review it.
+
+Where applicable, record:
+
+| Field | Purpose |
+|---|---|
+| `canonical_url` | Official or canonical destination for the resource |
+| `sources_checked` | Primary and supporting sources actually inspected |
+| `claims_supported` | Important factual claims and the sources that support them |
+| `research_checked_at` | Date the source material was last inspected |
+| `research_scope` | What was and was not checked |
+| `licence_status` | Licence or reuse status, including unknown |
+| `version_checked` | Version, release, or specification revision inspected |
+| `known_unknowns` | Important questions or facts not established by the available evidence |
+| `originality_review` | Confirmation that the published explanation is independently structured and written |
+
+Do not publish fabricated research records. Omit unavailable fields or state that they are unknown. A source may support a fact without proving every interpretation drawn from it.
+
+Commonplace writing must add independent explanation and practical value. It must not copy, lightly paraphrase, translate, or repackage third-party pages, descriptions, metadata, README files, articles, or assets. Keep canonical links and attribution visible. See the [Research, Discovery & Originality Workflow](research-discovery-workflow.md) for the operating process and publication checklist.
+
+The standard applies to articles, guides, plugins, skills, prompts, MCP servers, developer tools, repositories, and curated links. Existing entries are subject to the same standard when next reviewed; no historical entry should be retroactively described as tested or re-verified without evidence.
