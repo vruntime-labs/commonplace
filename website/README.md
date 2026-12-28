@@ -15,6 +15,12 @@ The public website is published at:
 
 https://vruntime-labs.github.io/commonplace/
 
+A canonical XML sitemap is published at:
+
+https://vruntime-labs.github.io/commonplace/sitemap.xml
+
+The sitemap lists every public HTML route and is checked against each page's canonical URL by `website/tests/validate_site.py`. Submit this sitemap URL in Google Search Console and Bing Webmaster Tools. A project site under `/commonplace/` cannot serve the host-wide `/robots.txt` path, so do not publish a misleading project-scoped robots file as if it controlled crawler access for `vruntime-labs.github.io`.
+
 The workflow in `.github/workflows/deploy-pages.yml` deploys the contents of this `website/` directory when relevant changes reach `main`, and supports manual runs from the Actions tab. It configures GitHub Pages through `actions/configure-pages`.
 
 ## Source-of-truth boundary
