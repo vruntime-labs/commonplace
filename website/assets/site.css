@@ -583,3 +583,41 @@ select option,optgroup{
 .shelf:nth-child(2) .shelf-copy{color:var(--accent-button-foreground)}
 .hero-figure figcaption{color:var(--accent-button-foreground)}
 .hero-figure figcaption span{color:var(--accent-button-foreground)}
+
+
+/* Site-wide text collision prevention. Keep expressive typography, but never
+   let tight display settings or long content make words touch or disappear. */
+:where(h1,h2,h3,h4,h5,h6){
+  max-width:100%;
+  overflow-wrap:break-word;
+  text-wrap:pretty;
+}
+:where(p,li,dt,dd,small,label,summary,a,strong,em,button){
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+:where(main,section,article,aside,header,footer,nav,form,fieldset,
+  .wrap,.hero-copy,.hero-figure,.section-head,.band-inner,.columns,
+  .grid,.shelf-grid,.shelf,.row,.item,.result,.steps,.principles){
+  min-width:0;
+}
+.hero-copy h1,.page-title{
+  line-height:1.02;
+  overflow-wrap:normal;
+  word-break:normal;
+  text-wrap:balance;
+}
+@media(max-width:850px){
+  .hero-grid,.editorial,.band-inner,.columns,.row,.result{
+    min-width:0;
+  }
+  .hero-copy h1,.page-title{line-height:1.04}
+}
+@media(max-width:650px){
+  .hero-copy h1,.page-title{
+    line-height:1.04;
+    letter-spacing:-.035em;
+    text-wrap:balance;
+  }
+  .section-head{align-items:flex-start;flex-wrap:wrap}
+}
