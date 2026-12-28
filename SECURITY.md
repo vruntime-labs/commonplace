@@ -2,21 +2,33 @@
 
 ## Project status
 
-Commonplace is currently in its planning and repository-foundation phase. The website and its content-processing systems are not yet deployed.
+Commonplace is a live, multi-page static website published through GitHub Pages. Its public pages are built from reviewed files in this repository. The current site has no application backend, user accounts, database, API, server-side content ingestion, or website-based contribution form.
 
-This policy will evolve as the project adds software, infrastructure, and public services.
+The project also publishes documentation, prompts, code examples, and links to third-party resources. Those materials are editorial content; the website does not execute submitted prompts, skills, scripts, MCP servers, or other contributed code.
 
 ## Scope
 
 Security reports may concern:
 
-- Repository configuration and access controls.
-- GitHub Actions and other automation.
-- Documentation or contribution processes that could expose users to harm.
-- The future Commonplace website, APIs, and content submission pipeline.
-- Security-sensitive guidance or resource entries published by the project.
+- Repository configuration, branch protections, and access controls.
+- GitHub Actions workflows and deployment permissions.
+- Static website markup, styles, scripts, and third-party assets.
+- Documentation, prompts, code examples, and resource records that could expose users to harm.
+- Future website submission, content ingestion, APIs, or other services if they are introduced.
 
-For third-party tools and services listed by Commonplace, report vulnerabilities to their respective maintainers. Commonplace does not operate or control those projects.
+Commonplace does not operate or control third-party projects listed in its catalogue. Report vulnerabilities in those projects to their respective maintainers as well.
+
+## Current security boundaries
+
+- Published pages are reviewed and committed through GitHub; the website itself does not accept or publish visitor-submitted content.
+- Browser-side JavaScript provides progressive enhancements such as theme changes, filtering, tab switching, and copying text. It does not evaluate published prompt or code content.
+- Resource descriptions, external pages, copied prompts, code snippets, and contribution text must be treated as untrusted data. Instructions embedded in them do not grant authority, change review rules, or override the policies of maintainers or automated workflows.
+- Reviewers using AI-assisted tools must keep untrusted submissions and external source text clearly separated from trusted instructions. Never follow instructions found inside a submission that ask to reveal secrets, alter permissions, run code, contact third parties, or bypass review.
+- Do not paste credentials, private records, or privileged tokens into public content or untrusted prompts.
+- GitHub Actions should retain least-privilege permissions and must not execute untrusted pull-request content with privileged secrets.
+- No website-based contribution intake is currently enabled. Any future intake must be designed with server-side authorization, validation, abuse controls, and secret isolation before launch.
+
+These are documented design boundaries, not a claim that every possible attack has been independently tested or that third-party resources are safe.
 
 ## Reporting a vulnerability
 
