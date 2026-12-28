@@ -526,3 +526,43 @@ nav a{font-weight:700}
 
 /* Keep directory surfaces tactile but visually quiet. */
 .guide-feature{box-shadow:4px 4px 0 var(--paper-deep)}
+
+
+/* Accessible native controls and form text in both colour schemes. */
+:root{
+  --control-placeholder:var(--muted);
+  --control-background:var(--surface);
+  --control-foreground:var(--ink);
+  --control-border:var(--line-strong);
+  --accent-button-foreground:#fff;
+}
+:root[data-theme=dark]{
+  --control-placeholder:#d0c2b0;
+  --control-background:#2a2721;
+  --control-foreground:#f3eadc;
+  --control-border:#9f8065;
+  --accent-button-foreground:#211f1b;
+}
+:root{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+input,textarea,select{
+  color:var(--control-foreground);
+  accent-color:var(--teal-deep);
+}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),
+textarea,select{
+  background-color:var(--control-background);
+  border-color:var(--control-border);
+}
+input::placeholder,textarea::placeholder{
+  color:var(--control-placeholder);
+  opacity:1;
+}
+select option,optgroup{
+  color:var(--control-foreground);
+  background-color:var(--control-background);
+}
+.search input{background:transparent}
+.search button,.btn{color:var(--accent-button-foreground)}
+.search button:hover,.btn:hover{color:var(--accent-button-foreground)}
+:focus-visible{outline-color:var(--teal-deep)}
