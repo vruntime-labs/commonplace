@@ -621,3 +621,13 @@ select option,optgroup{
   }
   .section-head{align-items:flex-start;flex-wrap:wrap}
 }
+
+
+/* Commonplace typography: two self-hosted families, used consistently site-wide. */
+@font-face{font-family:"Fraunces";src:url("./fonts/Fraunces-Variable.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("./fonts/Fraunces-Italic-Variable.ttf") format("truetype");font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lora";src:url("./fonts/Lora-Variable.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lora";src:url("./fonts/Lora-Italic-Variable.ttf") format("truetype");font-style:italic;font-weight:100 900;font-display:swap}
+:root{--serif:"Fraunces",serif;--sans:"Lora",serif;--mono:"Lora",serif;font-family:"Lora",serif}
+html,body,button,input,select,textarea{font-family:"Lora",serif}
+:where(h1,h2,h3,h4,h5,h6,.logo,.page-title,.statement,.shelf-title,.editorial-mark,.empty h3,.columns h3){font-family:"Fraunces",serif}
