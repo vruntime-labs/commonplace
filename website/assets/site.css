@@ -1,3 +1,9 @@
+/* Self-hosted variable fonts. Commonplace intentionally uses only these two families. */
+@font-face{font-family:"Fraunces";src:url("./fonts/Fraunces-Variable.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("./fonts/Fraunces-Italic-Variable.ttf") format("truetype");font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lora";src:url("./fonts/Lora-Variable.ttf") format("truetype");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"Lora";src:url("./fonts/Lora-Italic-Variable.ttf") format("truetype");font-style:italic;font-weight:400 700;font-display:swap}
+
 :root{
   color-scheme:light;
   --paper:#f5ebdd;
@@ -16,9 +22,9 @@
   --teal-soft:#e0f1ed;
   --content:1160px;
   --gutter:clamp(1.15rem,4vw,3.5rem);
-  --serif:Georgia,"Times New Roman",serif;
-  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --serif:"Fraunces",serif;
+  --sans:"Lora",serif;
+  --mono:"Lora",serif;
   font-family:var(--sans);
   background:var(--paper);
   color:var(--ink);
@@ -245,7 +251,7 @@ nav a{font-weight:700}
   box-shadow:12px 12px 0 var(--accent);
 }
 .hero-copy h1,.page-title{
-  font-family:Impact,"Arial Black",Haettenschweiler,var(--sans);
+  font-family:"Fraunces",serif;
   font-weight:900;letter-spacing:-.045em;line-height:.88;
   text-transform:uppercase;color:var(--accent);
   text-wrap:balance;
@@ -623,11 +629,8 @@ select option,optgroup{
 }
 
 
-/* Commonplace typography: two self-hosted families, used consistently site-wide. */
-@font-face{font-family:"Fraunces";src:url("./fonts/Fraunces-Variable.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
-@font-face{font-family:"Fraunces";src:url("./fonts/Fraunces-Italic-Variable.ttf") format("truetype");font-style:italic;font-weight:100 900;font-display:swap}
-@font-face{font-family:"Lora";src:url("./fonts/Lora-Variable.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
-@font-face{font-family:"Lora";src:url("./fonts/Lora-Italic-Variable.ttf") format("truetype");font-style:italic;font-weight:100 900;font-display:swap}
-:root{--serif:"Fraunces",serif;--sans:"Lora",serif;--mono:"Lora",serif;font-family:"Lora",serif}
-html,body,button,input,select,textarea{font-family:"Lora",serif}
+
+/* Keep every text surface within the two-family typography system. */
+:root{font-family:"Lora",serif}
+html,body,button,input,select,textarea,code,pre,kbd,samp{font-family:"Lora",serif}
 :where(h1,h2,h3,h4,h5,h6,.logo,.page-title,.statement,.shelf-title,.editorial-mark,.empty h3,.columns h3){font-family:"Fraunces",serif}
