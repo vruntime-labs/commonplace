@@ -245,6 +245,31 @@ def validate_theme_contrast():
     return ok
 
 
+
+def validate_responsive_text_safety():
+    """Guard against long content escaping cards and colliding at narrow widths."""
+    home_css = (ROOT / "assets/home-reference.css").read_text(encoding="utf-8")
+    page_css = (ROOT / "assets/page-reference.css").read_text(encoding="utf-8")
+    about = (ROOT / "about/index.html").read_text(encoding="utf-8")
+    checks = (
+        (home_css, "overflow-wrap:anywhere", "Homepage text wrapping safeguard is missing."),
+        (home_css, "grid-template-columns:minmax(0,1fr)", "Homepage narrow-grid safeguard is missing."),
+        (home_css, "@media(max-width:620px)", "Homepage mobile layout rules are missing."),
+        (home_css, ".contribute-inner{align-items:flex-start;flex-direction:column}", "Homepage CTA stacking rule is missing."),
+        (page_css, "body.page-reference :is(h1,h2,h3,h4,p,li,dt,dd,small,strong,a,button,label,summary)", "Inner-page text wrapping safeguard is missing."),
+        (page_css, "flex-wrap:wrap", "Inner-page flex wrapping safeguard is missing."),
+        (page_css, "overflow-x:auto", "Scrollable code/table overflow safeguard is missing."),
+        (page_css, "@media(max-width:360px)", "Narrow-phone layout rules are missing."),
+        (page_css, ".research-method-grid", "Research-method section styling is missing."),
+        (about, "Found across the web. Explained in our own words.", "About page does not explain the independent research method."),
+    )
+    ok = True
+    for source, marker, message in checks:
+        if marker not in source:
+            ok = fail(message) and ok
+    return ok
+
+
 def main():
     ok = True
     pages = sorted(ROOT.rglob("*.html"))
@@ -287,6 +312,7 @@ def main():
     ok = validate_homepage() and ok
     ok = validate_reference_pages() and ok
     ok = validate_theme_contrast() and ok
+    ok = validate_responsive_text_safety() and ok
 
     for page, parser in parsed.items():
         for tag, attribute, reference in parser.references:
@@ -349,7 +375,7 @@ def main():
     if ok:
         print(
             f"PASS: checked {len(parsed)} HTML pages, required clean routes, "
-            "one h1 per page, shared reference styling, WCAG AA theme colour pairs, unique IDs, local href/src targets and HTML fragments."
+            "one h1 per page, shared reference styling, WCAG AA theme colour pairs, responsive text safeguards, unique IDs, local href/src targets and HTML fragments."
         )
         return 0
     return 1
