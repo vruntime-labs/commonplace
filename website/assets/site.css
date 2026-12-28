@@ -275,7 +275,7 @@ nav a{font-weight:700}
 .shelves{background:var(--teal);border-block:2px solid var(--ink)}
 .shelves>.wrap{padding-block:clamp(3.5rem,7vw,6rem)}
 .section-head h2,.editorial h2{
-  font-family:Impact,"Arial Black",Haettenschweiler,var(--sans);
+  font-family:"Fraunces",serif;
   font-weight:900;letter-spacing:-.035em;text-transform:uppercase;
 }
 .section-head h2{font-size:clamp(2.5rem,5vw,4.6rem);line-height:.98}
@@ -290,7 +290,7 @@ nav a{font-weight:700}
 .shelf:nth-child(3){background:var(--paper-deep);box-shadow:6px 6px 0 var(--teal-deep)}
 .shelf-index,.shelf-foot{font-weight:900;color:var(--accent)}
 .shelf:nth-child(2) .shelf-index,.shelf:nth-child(2) .shelf-foot{color:#fff8ed}
-.shelf-title{font-family:Impact,"Arial Black",Haettenschweiler,var(--sans);font-weight:900;text-transform:uppercase;font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.025em}
+.shelf-title{font-family:"Fraunces",serif;font-weight:900;text-transform:uppercase;font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.025em}
 .shelf-copy{color:var(--ink);font-weight:550}
 .shelf:nth-child(2) .shelf-copy{color:#fff8ed}
 .shelf-foot{border-color:currentColor}
