@@ -282,6 +282,8 @@ body.page-reference .foot-bottom{
   color:#596177;font-size:.68rem;
 }
 body.page-reference .foot-bottom>span:last-child{text-align:right}
+body.page-reference .foot-bottom .foot-nav{margin-left:auto}
+body.page-reference .foot-bottom .foot-nav a{color:var(--ref-ink)}
 body.page-reference .foot-bottom small{font-size:.65rem}
 
 /* Dark theme keeps the same visual hierarchy without changing layout. */
@@ -336,6 +338,7 @@ body.page-reference .foot-bottom small{font-size:.65rem}
   body.page-reference .foot-nav{margin-left:0;gap:.8rem}
   body.page-reference .foot-bottom{flex-direction:column}
   body.page-reference .foot-bottom>span:last-child{text-align:left}
+  body.page-reference .foot-bottom .foot-nav{align-self:flex-end;margin-left:0;justify-content:flex-end}
 }
 @media(prefers-reduced-motion:reduce){
   body.page-reference *,body.page-reference *::before,body.page-reference *::after{transition:none!important;scroll-behavior:auto!important}
