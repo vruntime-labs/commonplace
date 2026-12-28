@@ -479,3 +479,46 @@ body.page-reference .mobile nav a{color:var(--ref-ink)}
 :root[data-theme=dark] body.page-reference .guide-toc{background:#101638;color:#fff}
 :root[data-theme=dark] body.page-reference .guide-toc li{color:#d5dced}
 :root[data-theme=dark] body.page-reference .guide-toc a{color:#fff}
+ 
+/* Dark-mode corrections for controls and legacy content blocks. */
+body.page-reference .index-search input:focus,
+body.page-reference input:focus,
+body.page-reference textarea:focus,
+body.page-reference select:focus{outline-color:var(--ref-focus)}
+body.page-reference .filter-pill,
+body.page-reference .filter-reset{
+  border-color:var(--ref-blue);color:var(--ref-blue);
+}
+:root[data-theme=dark] body.page-reference .filter-pill,
+:root[data-theme=dark] body.page-reference .filter-reset{
+  border-color:#9aa8d1;color:#e2e7f5;
+}
+:root[data-theme=dark] body.page-reference .filter-pill[aria-pressed=true],
+:root[data-theme=dark] body.page-reference .filter-pill:hover{
+  background:var(--ref-blue);border-color:var(--ref-blue);color:#fff;
+}
+:root[data-theme=dark] body.page-reference .filter-reset:hover{
+  background:var(--ref-yellow);border-color:var(--ref-yellow);color:#111936;
+}
+:root[data-theme=dark] body.page-reference .textlink,
+:root[data-theme=dark] body.page-reference .resource-link,
+:root[data-theme=dark] body.page-reference .guide-list-item a:hover{
+  color:#a9dfe4;
+}
+:root[data-theme=dark] body.page-reference .band .eyebrow,
+:root[data-theme=dark] body.page-reference .band .num,
+:root[data-theme=dark] body.page-reference .band .textlink{
+  color:#a9dfe4;
+}
+:root[data-theme=dark] body.page-reference .note{
+  background:var(--ref-surface-raised);color:var(--ref-ink);border-left-color:var(--ref-yellow);
+}
+:root[data-theme=dark] body.page-reference .note .eyebrow{color:var(--ref-aqua)}
+:root[data-theme=dark] body.page-reference .note p:last-child{color:var(--ref-ink)}
+:root[data-theme=dark] body.page-reference .guide-article a,
+:root[data-theme=dark] body.page-reference .entry-meta-grid a{
+  color:#a9dfe4;
+}
+:root[data-theme=dark] body.page-reference .copy-snippet{
+  border-color:var(--ref-blue);background:var(--ref-blue);color:#fff;
+}
