@@ -666,3 +666,8 @@ body.page-reference .resource-card img{
   body.page-reference .guide-layout{grid-template-columns:minmax(0,1fr)}
   body.page-reference .resource-list{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* The Index, Reading Room and entry pages share the site typography. */
+body.page-reference{font-family:"Lora",serif}
+body.page-reference :is(h1,h2,h3,h4,h5,h6){font-family:"Fraunces",serif}
