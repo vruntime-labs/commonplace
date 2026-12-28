@@ -128,3 +128,46 @@ if (filterRoot) {
   });
   applyFilters();
 }
+
+const featureTabs = [...document.querySelectorAll("[data-feature-tab]")];
+if (featureTabs.length) {
+  const panel = document.querySelector("#featured-entry");
+  const title = panel?.querySelector("[data-feature-title]");
+  const description = panel?.querySelector("[data-feature-description]");
+  const source = panel?.querySelector("[data-feature-source]");
+  const unknown = panel?.querySelector("[data-feature-unknown]");
+  const link = panel?.querySelector("[data-feature-link]");
+
+  const activateFeature = (tab, moveFocus = false) => {
+    if (!panel || !title || !description || !source || !unknown || !link) return;
+    featureTabs.forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle("selected", active);
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    title.textContent = tab.dataset.title || "";
+    description.textContent = tab.dataset.description || "";
+    source.textContent = tab.dataset.source || "";
+    unknown.textContent = tab.dataset.unknown || "";
+    link.href = tab.dataset.href || "#index";
+    panel.setAttribute("aria-labelledby", tab.id);
+    if (moveFocus) tab.focus();
+  };
+
+  featureTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateFeature(tab));
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = index;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % featureTabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + featureTabs.length) % featureTabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = featureTabs.length - 1;
+      else return;
+      event.preventDefault();
+      activateFeature(featureTabs[nextIndex], true);
+    });
+  });
+  const initial = featureTabs.find((tab) => tab.getAttribute("aria-selected") === "true") || featureTabs[0];
+  activateFeature(initial);
+}
