@@ -3,6 +3,7 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 from urllib.parse import unquote, urlsplit
 import sys
 
@@ -246,6 +247,49 @@ def validate_theme_contrast():
 
 
 
+
+def validate_typography_system():
+    """Keep the site on exactly two self-hosted font families."""
+    css_paths = (
+        ROOT / "assets/site.css",
+        ROOT / "assets/home-reference.css",
+        ROOT / "assets/page-reference.css",
+    )
+    css = "\\n".join(path.read_text(encoding="utf-8") for path in css_paths)
+    declared = set(re.findall(
+        r'@font-face\\s*\\{[^}]*font-family:\\s*["\\']([^"\\']+)["\\']',
+        css,
+        flags=re.IGNORECASE,
+    ))
+    if declared != {"Fraunces", "Lora"}:
+        return fail(
+            "The site must declare exactly Fraunces and Lora; "
+            f"found {sorted(declared)!r}."
+        )
+
+    forbidden = (
+        "Inter", "Georgia", "Times New Roman", "Impact", "Arial Black",
+        "Haettenschweiler", "ui-sans-serif", "system-ui", "Segoe UI",
+        "ui-monospace", "SFMono-Regular", "Consolas", "monospace",
+    )
+    for family in forbidden:
+        if family.lower() in css.lower():
+            return fail(f"Unexpected third-party or system font remains in CSS: {family}.")
+
+    required_assets = (
+        "fonts/Fraunces-Variable.ttf",
+        "fonts/Fraunces-Italic-Variable.ttf",
+        "fonts/Lora-Variable.ttf",
+        "fonts/Lora-Italic-Variable.ttf",
+        "fonts/Fraunces-OFL.txt",
+        "fonts/Lora-OFL.txt",
+    )
+    for asset in required_assets:
+        if not (ROOT / "assets" / asset).is_file():
+            return fail(f"Self-hosted font asset or license is missing: {asset}.")
+    return True
+
+
 def validate_responsive_text_safety():
     """Guard against long content escaping cards and colliding at narrow widths."""
     home_css = (ROOT / "assets/home-reference.css").read_text(encoding="utf-8")
@@ -312,6 +356,7 @@ def main():
     ok = validate_homepage() and ok
     ok = validate_reference_pages() and ok
     ok = validate_theme_contrast() and ok
+    ok = validate_typography_system() and ok
     ok = validate_responsive_text_safety() and ok
 
     for page, parser in parsed.items():
