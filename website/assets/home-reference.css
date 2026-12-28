@@ -13,7 +13,7 @@
   --home-content:1120px;
   background:var(--home-cream);
   color:var(--home-ink);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:"Lora",serif;
   font-size:16px;
   line-height:1.5;
 }
@@ -34,7 +34,7 @@
 .home-hero{background:var(--home-blue);color:#fff}
 .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.92fr);gap:clamp(2rem,6vw,5.5rem);align-items:center;min-height:390px;padding-block:2.2rem 2.5rem}
 .home-reference .hero-copy{min-width:0}
-.home-reference .hero-copy h1{margin:0;color:#fff;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:clamp(3.7rem,7.5vw,5.9rem);font-weight:850;letter-spacing:-.075em;line-height:.94;text-transform:none;max-width:560px}
+.home-reference .hero-copy h1{margin:0;color:#fff;font-family:"Fraunces",serif;font-size:clamp(3.7rem,7.5vw,5.9rem);font-weight:850;letter-spacing:-.075em;line-height:.94;text-transform:none;max-width:560px}
 .hero-intro{max-width:440px;margin:1.5rem 0 1.25rem;color:rgba(255,255,255,.88);font-size:1rem;line-height:1.55}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
 .home-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1.2rem;border-radius:999px;font-size:.78rem;font-weight:750;transition:transform .16s ease,background .16s ease}
@@ -148,7 +148,7 @@
 .ledger-disclosure>summary::after{content:" +";color:#293bdc}
 .ledger-disclosure[open]>summary::after{content:" −"}
 .ledger-disclosure .recent-ledger{max-width:820px;margin:0;padding:0 0 1rem;border:0}
-.ledger-disclosure .ledger-heading h2{font:800 1.3rem/1.2 Inter,ui-sans-serif,system-ui,sans-serif}
+.ledger-disclosure .ledger-heading h2{font:800 1.3rem/1.2 "Fraunces",serif}
 .ledger-disclosure .ledger-entry{border-color:#e1dcca}
 .ledger-disclosure .ledger-meta a{color:#2437ce}
 @media(prefers-reduced-motion:reduce){.home-button,.recent-card{transition:none}}
@@ -277,13 +277,3 @@
 }
 
 
-/* The homepage shares the same two-font system as every other page. */
-.home-reference{font-family:"Lora",serif}
-.home-reference .hero-copy h1,
-.home-reference .feature-card h2,
-.home-reference .recent-section h2,
-.home-reference .recent-card h3,
-.home-reference .ways-section h2,
-.home-reference .way h3,
-.home-reference .contribute-inner h2,
-.home-reference .ledger-disclosure .ledger-heading h2{font-family:"Fraunces",serif}
