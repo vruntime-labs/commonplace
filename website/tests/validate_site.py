@@ -247,7 +247,7 @@ def validate_seo_pages(pages, parsed):
     for marker in ("untrusted data", "instructions embedded", "does not execute submitted prompts"):
         if marker not in security:
             ok = fail(f"SECURITY.md is missing the current security boundary: {marker!r}.") and ok
-    for marker in ("treat every submission and external source as untrusted data", "must not override maintainer instructions"):
+    for marker in ("treat every submission and external source as untrusted data", "must never override maintainer instructions"):
         if marker not in contributing:
             ok = fail(f"CONTRIBUTING.md is missing the untrusted-content rule: {marker!r}.") and ok
     return ok
