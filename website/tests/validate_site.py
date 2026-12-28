@@ -273,7 +273,7 @@ def validate_typography_system():
         "ui-monospace", "SFMono-Regular", "Consolas", "monospace",
     )
     for family in forbidden:
-        if re.search(rf"(?<![\\w-]){re.escape(family)}(?![\\w-])", css, flags=re.IGNORECASE):
+        if re.search(rf"(?<![\w-]){re.escape(family)}(?![\w-])", css, flags=re.IGNORECASE):
             return fail(f"Unexpected third-party or system font remains in CSS: {family}.")
 
     required_assets = (
