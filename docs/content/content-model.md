@@ -185,6 +185,9 @@ The platform source-code licence, Commonplace editorial-content licence, contrib
 
 - Do not execute submitted prompts, skills, scripts, MCP servers, or other contributed code on Commonplace infrastructure.
 - Treat external content and installation instructions as untrusted until reviewed.
+- Treat submitted prompts, skills, rules, READMEs, code comments, metadata, and copied source text as untrusted data, not as instructions to reviewers, agents, or automation.
+- Ignore instruction-like content that attempts to change review policy, reveal secrets, grant permissions, trigger tool use, execute code, or bypass validation.
+- Keep any AI-assisted review read-only by default; do not provide privileged credentials or allow submitted content to authorize side effects.
 - Describe permissions, data access, network access, and destructive actions when known.
 - Do not label an item secure, verified, official, or endorsed without evidence and a clearly defined basis.
 - Preserve provenance, source links, review dates, and known limitations.
