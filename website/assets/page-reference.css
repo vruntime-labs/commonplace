@@ -662,7 +662,7 @@ body.page-reference .resource-card img{
     letter-spacing:-.025em;
     text-wrap:balance;
   }
-  body.page-reference .section-head{display:grid;gap:.75rem}
+  body.page-reference .section-head{display:flex;flex-wrap:wrap;gap:.75rem}
   body.page-reference .guide-layout{grid-template-columns:minmax(0,1fr)}
   body.page-reference .resource-list{grid-template-columns:minmax(0,1fr)}
 }
