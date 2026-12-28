@@ -29,9 +29,12 @@ class PageParser(HTMLParser):
         self.ids = set()
         self.duplicates = set()
         self.references = []
+        self.h1_count = 0
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "h1":
+            self.h1_count += 1
         element_id = attributes.get("id")
         if element_id:
             if element_id in self.ids:
@@ -82,6 +85,10 @@ def validate_homepage():
         'href="/commonplace/discover/typescript-config-baseline/"',
         'href="/commonplace/discover/structured-system-prompt/"',
         'id="ways-through"',
+        "Notes on layout, type, and CSS for people who build sites.",
+        "Fluid type with clamp()",
+        "Intrinsic auto-fit card grid",
+        "Two-tier CSS variable tokens",
     )
     for content in required_content:
         if content not in homepage:
@@ -183,6 +190,18 @@ def main():
             ok = fail(f"Could not parse {page.relative_to(ROOT)}: {error}") and ok
             continue
         parsed[page] = parser
+        relative = page.relative_to(ROOT).as_posix()
+        if parser.h1_count != 1:
+            ok = fail(f"{relative} must contain exactly one h1; found {parser.h1_count}.") and ok
+        source = page.read_text(encoding="utf-8")
+        if relative == "index.html":
+            for marker in ('class="home-reference"', 'home-reference.css', 'data-feature-tab', 'aria-selected="true"'):
+                if marker not in source:
+                    ok = fail(f"Homepage is missing reference design or interactive hero marker: {marker}") and ok
+        else:
+            for marker in ('class="page-reference"', 'page-reference.css', 'aria-label="Footer navigation"'):
+                if marker not in source:
+                    ok = fail(f"{relative} is missing shared page design marker: {marker}") and ok
         for duplicate in sorted(parser.duplicates):
             ok = fail(f"{page.relative_to(ROOT)} has duplicate id={duplicate!r}.") and ok
 
@@ -258,7 +277,7 @@ def main():
     if ok:
         print(
             f"PASS: checked {len(parsed)} HTML pages, required clean routes, "
-            "unique IDs, local href/src targets and HTML fragments."
+            "one h1 per page, shared reference styling, unique IDs, local href/src targets and HTML fragments."
         )
         return 0
     return 1
