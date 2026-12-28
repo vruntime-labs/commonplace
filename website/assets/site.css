@@ -566,3 +566,20 @@ select option,optgroup{
 .search button,.btn{color:var(--accent-button-foreground)}
 .search button:hover,.btn:hover{color:var(--accent-button-foreground)}
 :focus-visible{outline-color:var(--teal-deep)}
+
+/* Teal and caramel surfaces always use a foreground with sufficient contrast. */
+:root{--teal-foreground:#172c2d}
+:root[data-theme=dark]{--teal-foreground:#172c2d}
+.theme:hover,
+.search-suggestions button:hover,
+.search-suggestions button:focus-visible,
+.search-suggestions a:hover,
+.search-suggestions a:focus-visible,
+.filter-pill[aria-pressed=true],
+.shelf:hover{color:var(--teal-foreground)}
+.shelf:nth-child(2){color:var(--accent-button-foreground)}
+.shelf:nth-child(2) .shelf-index,
+.shelf:nth-child(2) .shelf-foot,
+.shelf:nth-child(2) .shelf-copy{color:var(--accent-button-foreground)}
+.hero-figure figcaption{color:var(--accent-button-foreground)}
+.hero-figure figcaption span{color:var(--accent-button-foreground)}
