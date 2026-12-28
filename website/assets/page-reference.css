@@ -576,3 +576,40 @@ body.page-reference .foot-nav{row-gap:.65rem}
   body.page-reference .mobile summary{font-size:.65rem;padding-inline:.45rem}
   body.page-reference .guide-article{padding:1rem}
 }
+
+
+/* Public explanation of the Commonplace research method. */
+body.page-reference .research-method{
+  margin:2.2rem 0;
+  padding:clamp(1.25rem,3vw,2rem);
+  background:var(--ref-surface);
+  color:var(--ref-ink);
+  border:1px solid var(--ref-border);
+  border-radius:14px;
+  box-shadow:7px 8px 0 var(--ref-yellow);
+}
+body.page-reference .research-method h2{
+  max-width:760px;margin:0 0 1.2rem;
+  font-size:clamp(1.55rem,3.4vw,2.35rem);
+  line-height:1.12;letter-spacing:-.045em;
+}
+body.page-reference .research-method-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;
+}
+body.page-reference .research-method-grid article{
+  min-width:0;padding-top:.9rem;border-top:3px solid var(--ref-aqua);
+}
+body.page-reference .research-method-grid article:nth-child(2){border-color:var(--ref-coral)}
+body.page-reference .research-method-grid article:nth-child(3){border-color:var(--ref-yellow)}
+body.page-reference .research-method-grid h3{margin:0 0 .45rem;font-size:1rem;line-height:1.25}
+body.page-reference .research-method-grid p,
+body.page-reference .research-method-foot{margin:0;color:var(--ref-soft);font-size:.86rem;line-height:1.65}
+body.page-reference .research-method-foot{margin-top:1.2rem;padding-top:1rem;border-top:1px dashed var(--ref-border)}
+:root[data-theme=dark] body.page-reference .research-method{
+  background:var(--ref-surface);color:var(--ref-ink);border-color:var(--ref-border);
+}
+:root[data-theme=dark] body.page-reference .research-method-grid p,
+:root[data-theme=dark] body.page-reference .research-method-foot{color:var(--ref-soft)}
+@media(max-width:640px){
+  body.page-reference .research-method-grid{grid-template-columns:1fr}
+}
