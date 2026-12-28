@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="Useful tools and clear explanations for people who build. Every entry shows its source and what we still don't know.">
+  <meta name="description" content="Web design patterns, frontend coding notes and tools for developers, designers and vibe coders. Learn what works, follow the source and build better.">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#293bdc">
   <link rel="canonical" href="https://vruntime-labs.github.io/commonplace/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Commonplace">
-  <meta property="og:title" content="Commonplace — Knowledge worth keeping">
-  <meta property="og:description" content="Useful tools and clear explanations for people who build. Every entry shows its source and what we still don't know.">
+  <meta property="og:title" content="Commonplace — Web patterns for makers">
+  <meta property="og:description" content="Web design patterns, frontend coding notes and tools for developers, designers and vibe coders. Learn what works, follow the source and build better.">
   <meta property="og:url" content="https://vruntime-labs.github.io/commonplace/">
   <meta property="og:image" content="https://vruntime-labs.github.io/commonplace/assets/commonplace-social.svg">
   <meta property="og:image:type" content="image/svg+xml">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Commonplace — Knowledge worth keeping">
+  <meta property="og:image:alt" content="Commonplace — Web patterns for makers">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Commonplace — Knowledge worth keeping">
-  <meta name="twitter:description" content="Useful tools and clear explanations for people who build.">
+  <meta name="twitter:title" content="Commonplace — Web patterns for makers">
+  <meta name="twitter:description" content="Web design patterns, frontend coding notes and tools for developers, designers and vibe coders. Learn what works, follow the source and build better.">
   <meta name="twitter:image" content="https://vruntime-labs.github.io/commonplace/assets/commonplace-social.svg">
-  <title>Commonplace — Knowledge worth keeping</title>
+  <title>Commonplace — Web patterns for makers</title>
   <link rel="stylesheet" href="/commonplace/assets/site.css">
   <link rel="stylesheet" href="/commonplace/assets/home-reference.css">
   <script type="module" src="/commonplace/assets/site.js"></script>
@@ -34,7 +34,7 @@
         "@id": "https://vruntime-labs.github.io/commonplace/#organization",
         "name": "Commonplace",
         "url": "https://vruntime-labs.github.io/commonplace/",
-        "description": "An open knowledge platform for people who build with technology.",
+        "description": "A useful collection of web patterns, coding notes and tools for developers, designers and vibe coders.",
         "sameAs": ["https://github.com/vruntime-labs/commonplace"]
       },
       {
@@ -42,7 +42,7 @@
         "@id": "https://vruntime-labs.github.io/commonplace/#website",
         "url": "https://vruntime-labs.github.io/commonplace/",
         "name": "Commonplace",
-        "description": "An open commonplace book for people who build with technology.",
+        "description": "A useful collection of web patterns, coding notes and tools for developers, designers and vibe coders.",
         "publisher": {"@id": "https://vruntime-labs.github.io/commonplace/#organization"},
         "inLanguage": "en"
       }
@@ -75,8 +75,8 @@
     <section class="home-hero">
       <div class="wrap hero-layout">
         <div class="hero-copy">
-          <h1>Knowledge<br>worth<br>keeping.</h1>
-          <p class="hero-intro">Useful tools and clear explanations for people who build. Every entry shows its source and what we still don’t know.</p>
+          <h1>Good web<br>patterns, kept<br>in one place.</h1>
+          <p class="hero-intro">Whether you code by hand, design the experience or vibe code with AI, find useful patterns and tools to help you build with confidence. Every entry links to its source and is honest about what still needs a closer look.</p>
           <div class="visually-hidden-search">        <form class="search" role="search" id="search-form" action="/commonplace/discover/" method="get">
           <label class="sr" for="q">Search Commonplace</label>
           <span aria-hidden="true">⌕</span>
@@ -89,42 +89,59 @@
           </div>
         </div>
         <div class="hero-feature" aria-label="Featured entry">
-          <div class="feature-tags" aria-label="Featured topics">
-            <span>MCP</span><span class="selected">TypeScript</span><span>Prompts</span>
+          <div class="feature-tags" role="tablist" aria-label="Featured web patterns">
+            <button type="button" role="tab" id="feature-tab-grid" aria-selected="false" aria-controls="featured-entry" tabindex="-1"
+              data-feature-tab data-title="Intrinsic auto-fit card grid"
+              data-description="Responsive multi-column layouts using minmax() without hardcoded device breakpoints."
+              data-source="CSS Grid Layout Module Level 2"
+              data-unknown="Single-item orphan stretching on ultra-wide monitors."
+              data-href="#index">Grid</button>
+            <button type="button" role="tab" id="feature-tab-type" class="selected" aria-selected="true" aria-controls="featured-entry" tabindex="0"
+              data-feature-tab data-title="Fluid type with clamp()"
+              data-description="Scales text smoothly from phone to desktop without juggling five media queries."
+              data-source="W3C CSS Values &amp; Units"
+              data-unknown="Sub-pixel rounding jumps when zooming in Safari."
+              data-href="#index">Type</button>
+            <button type="button" role="tab" id="feature-tab-tokens" aria-selected="false" aria-controls="featured-entry" tabindex="-1"
+              data-feature-tab data-title="Two-tier CSS variable tokens"
+              data-description="Separates raw palette scales from semantic UI roles for clean theme switching."
+              data-source="W3C Design Tokens Format"
+              data-unknown="Fallback cascade behavior in older embedded webviews."
+              data-href="#index">Tokens</button>
           </div>
-          <article class="feature-card">
-            <h2>Strict TypeScript tsconfig baseline</h2>
-            <p>An open, rigorous tsconfig baseline that catches unsafe nulls, unchecked lookups, and unclear optional properties.</p>
+          <article class="feature-card" id="featured-entry" role="tabpanel" aria-labelledby="feature-tab-type" aria-live="polite">
+            <h2 data-feature-title>Fluid type with clamp()</h2>
+            <p data-feature-description>Scales text smoothly from phone to desktop without juggling five media queries.</p>
             <div class="feature-evidence">
-              <p><strong>Source:</strong> TypeScript Official Docs</p>
-              <p><strong>Still unknown:</strong> Legacy library declaration edge cases.</p>
+              <p><strong>Source:</strong> <span data-feature-source>W3C CSS Values &amp; Units</span></p>
+              <p><strong>Still unknown:</strong> <span data-feature-unknown>Sub-pixel rounding jumps when zooming in Safari.</span></p>
             </div>
-            <a href="/commonplace/discover/typescript-config-baseline/">Open entry <span aria-hidden="true">→</span></a>
+            <a data-feature-link href="#index">Open entry <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="recent-section" aria-labelledby="recent-title">
+    <section class="recent-section" id="index" aria-labelledby="recent-title">
       <div class="wrap">
         <h2 id="recent-title">Recently added</h2>
         <div class="recent-grid">
-          <a class="recent-card recent-yellow" href="/commonplace/discover/mcp-specification/">
-            <span class="card-category">MCP</span>
-            <h3>Model Context Protocol specification</h3>
-            <p>Connect AI applications with tools, resources and prompts.</p>
+          <a class="recent-card recent-yellow" href="/commonplace/discover/?q=Subgrid%20card%20rows">
+            <span class="card-category">GRID</span>
+            <h3>Subgrid card rows</h3>
+            <p>Line up uneven titles, text, and buttons across columns without fixed heights.</p>
             <strong>Primary source</strong>
           </a>
-          <a class="recent-card recent-coral" href="/commonplace/discover/typescript-config-baseline/">
-            <span class="card-category">TYPESCRIPT</span>
-            <h3>Strict TypeScript tsconfig baseline</h3>
-            <p>Catch unsafe nulls, unchecked lookups and unclear optional properties.</p>
+          <a class="recent-card recent-coral" href="/commonplace/discover/?q=Semantic%20color%20tokens">
+            <span class="card-category">TOKENS</span>
+            <h3>Semantic color tokens</h3>
+            <p>Name colors by job—surface, ink, border—so dark mode works without hunting hex codes.</p>
             <strong>Primary source</strong>
           </a>
-          <a class="recent-card recent-mint" href="/commonplace/discover/structured-system-prompt/">
-            <span class="card-category">PROMPTS</span>
-            <h3>Structured system prompt skeleton</h3>
-            <p>Clearer instructions, bounded tool use and more predictable output.</p>
+          <a class="recent-card recent-mint" href="/commonplace/discover/?q=Zero-JS%20disclosure%20drawer">
+            <span class="card-category">HTML / CSS</span>
+            <h3>Zero-JS disclosure drawer</h3>
+            <p>Use &lt;details&gt; and CSS transitions for smooth accordions without shipping extra script.</p>
             <strong>Editorial review</strong>
           </a>
         </div>
@@ -234,22 +251,22 @@
 
     <section class="ways-section" id="ways-through">
       <div class="wrap">
-        <h2>Start with a question. Leave<br class="desktop-break"> with understanding.</h2>
+        <h2>Start with a layout snag. Leave<br class="desktop-break"> with a working fix.</h2>
         <div class="ways-grid">
           <a class="way way-find" href="/commonplace/discover/">
             <span class="way-rule"></span>
             <h3>Find</h3>
-            <p>Prompts, MCP servers, developer tools and working configurations.</p>
+            <p>CSS snippets, token setups, and HTML patterns you can copy right in.</p>
           </a>
           <a class="way way-understand" href="/commonplace/learn/">
             <span class="way-rule"></span>
             <h3>Understand</h3>
-            <p>Guides that explain the systems behind the screen.</p>
+            <p>Plain-English notes on how browsers actually paint, space, and size boxes.</p>
           </a>
           <a class="way way-add" href="/commonplace/contribute/">
             <span class="way-rule"></span>
             <h3>Add to it</h3>
-            <p>Share a resource or improve an explanation.</p>
+            <p>Drop in a pattern you trust or warn others about a browser bug.</p>
           </a>
         </div>
       </div>
@@ -258,8 +275,8 @@
     <section class="contribute-section">
       <div class="wrap contribute-inner">
         <div>
-          <h2>Know something worth keeping?</h2>
-          <p>Reading is free and needs no account. Contributions are reviewed on GitHub.</p>
+          <h2>Have a pattern worth keeping?</h2>
+          <p>Reading is free and needs no login. We review new entries on GitHub.</p>
         </div>
         <a class="home-button contribute-button" href="https://github.com/vruntime-labs/commonplace">Contribute on GitHub</a>
       </div>
