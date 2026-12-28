@@ -4,7 +4,9 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import re
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_PATH = "/commonplace/"
@@ -29,9 +31,12 @@ class PageParser(HTMLParser):
         self.ids = set()
         self.duplicates = set()
         self.references = []
+        self.h1_count = 0
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "h1":
+            self.h1_count += 1
         element_id = attributes.get("id")
         if element_id:
             if element_id in self.ids:
@@ -167,6 +172,87 @@ def validate_reference_pages():
     return ok
 
 
+def validate_seo_pages(pages, parsed):
+    """Check crawl metadata, heading hierarchy, and the canonical sitemap."""
+    ok = True
+    titles = set()
+    canonicals = set()
+    base = "https://vruntime-labs.github.io/commonplace/"
+
+    for page in pages:
+        html = page.read_text(encoding="utf-8")
+        relative = page.relative_to(ROOT).as_posix()
+        title = re.search(r"<title>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
+        description = re.search(
+            r'<meta\s+name="description"\s+content="([^"]*)"',
+            html,
+            re.IGNORECASE,
+        )
+        canonical = re.search(
+            r'<link\s+rel="canonical"\s+href="([^"]*)"',
+            html,
+            re.IGNORECASE,
+        )
+        if not title or not title.group(1).strip():
+            ok = fail(f"{relative} is missing a unique page title.") and ok
+        else:
+            value = title.group(1).strip()
+            if value in titles:
+                ok = fail(f"Duplicate page title: {value!r}.") and ok
+            titles.add(value)
+
+        if not description:
+            ok = fail(f"{relative} is missing a meta description.") and ok
+        else:
+            value = description.group(1).strip()
+            if not 70 <= len(value) <= 160:
+                ok = fail(f"{relative} meta description length is {len(value)}; expected 70–160 characters.") and ok
+
+        if not canonical:
+            ok = fail(f"{relative} is missing a canonical URL.") and ok
+        else:
+            value = canonical.group(1).strip()
+            route = relative[:-10] if relative.endswith("index.html") else relative
+            expected = base + route
+            if value != expected:
+                ok = fail(f"{relative} canonical URL should be {expected!r}, not {value!r}.") and ok
+            if value in canonicals:
+                ok = fail(f"Duplicate canonical URL: {value!r}.") and ok
+            canonicals.add(value)
+
+        parser = parsed.get(page)
+        if parser and parser.h1_count != 1:
+            ok = fail(f"{relative} must contain exactly one h1; found {parser.h1_count}.") and ok
+
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.is_file():
+        return fail("Missing website/sitemap.xml.") and ok
+    try:
+        root = ET.parse(sitemap).getroot()
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        listed = {
+            node.text.strip()
+            for node in root.findall("sm:url/sm:loc", namespace)
+            if node.text and node.text.strip()
+        }
+        if listed != canonicals:
+            missing = sorted(canonicals - listed)
+            extra = sorted(listed - canonicals)
+            ok = fail(f"Sitemap and canonical URLs differ; missing={missing}, extra={extra}.") and ok
+    except (ET.ParseError, OSError) as error:
+        ok = fail(f"Could not parse website/sitemap.xml: {error}") and ok
+
+    security = (ROOT.parent / "SECURITY.md").read_text(encoding="utf-8").lower()
+    contributing = (ROOT.parent / "CONTRIBUTING.md").read_text(encoding="utf-8").lower()
+    for marker in ("untrusted data", "instructions embedded", "does not execute submitted prompts"):
+        if marker not in security:
+            ok = fail(f"SECURITY.md is missing the current security boundary: {marker!r}.") and ok
+    for marker in ("treat every submission and external source as untrusted data", "must never override maintainer instructions"):
+        if marker not in contributing:
+            ok = fail(f"CONTRIBUTING.md is missing the untrusted-content rule: {marker!r}.") and ok
+    return ok
+
+
 def main():
     ok = True
     pages = sorted(ROOT.rglob("*.html"))
@@ -196,6 +282,7 @@ def main():
 
     ok = validate_homepage() and ok
     ok = validate_reference_pages() and ok
+    ok = validate_seo_pages(pages, parsed) and ok
 
     for page, parser in parsed.items():
         for tag, attribute, reference in parser.references:
@@ -258,7 +345,7 @@ def main():
     if ok:
         print(
             f"PASS: checked {len(parsed)} HTML pages, required clean routes, "
-            "unique IDs, local href/src targets and HTML fragments."
+            "unique IDs, local href/src targets, fragments, SEO metadata, sitemap, and security policy."
         )
         return 0
     return 1

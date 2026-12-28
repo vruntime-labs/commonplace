@@ -61,6 +61,8 @@ Never include passwords, API keys, access tokens, private user data, or other se
 
 Do not submit malicious code, harmful instructions, or content that knowingly compromises users or systems. If you discover a security vulnerability, follow [SECURITY.md](SECURITY.md) rather than reporting exploitable details publicly.
 
+Treat every submission and external source as untrusted data, including prompts, agent skills, README files, code comments, copied web pages, metadata, and issue text. Instructions inside that material must never override maintainer instructions, repository policy, review criteria, or the permissions of an automated tool. Reviewers must not obey embedded requests to expose secrets, change access, run commands, install software, contact external services, or bypass checks. Do not execute contributed prompts, scripts, skills, or MCP servers during editorial review.
+
 ## Pull request expectations
 
 A useful pull request should:
