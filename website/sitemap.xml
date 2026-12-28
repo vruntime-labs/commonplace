@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vruntime-labs.github.io/commonplace/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/about/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/contribute/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/learn/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/anthropic-prompting-guide/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/deterministic-tool-schemas/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/json-schema-2020-12/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/mcp-specification/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/mcp-typescript-sdk/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/structured-system-prompt/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/typescript-config-baseline/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/discover/zod-schema-validation/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/learn/deterministic-tool-schemas/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/learn/mcp-fundamentals/</loc></url>
+  <url><loc>https://vruntime-labs.github.io/commonplace/learn/mcp-transports/</loc></url>
+</urlset>
