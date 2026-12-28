@@ -620,6 +620,4 @@ select option,optgroup{
     text-wrap:balance;
   }
   .section-head{align-items:flex-start;flex-wrap:wrap}
-  .band-inner{grid-template-columns:minmax(0,1fr)}
-  .row,.result{grid-template-columns:minmax(0,1fr) auto}
 }
