@@ -937,3 +937,7 @@ body.page-reference .foot-top p,body.page-reference .foot-bottom{color:var(--ref
 :root[data-theme=dark] body.page-reference .index-search input{background:#203B50;color:#F7F0DF;border-color:#71879A}
 :root[data-theme=dark] body.page-reference input::placeholder,
 :root[data-theme=dark] body.page-reference textarea::placeholder{color:#D6E0F2}
+
+/* Focus indicator uses cobalt on paper and aqua on dark surfaces. */
+body.page-reference :focus-visible{outline-color:#1749B8}
+:root[data-theme=dark] body.page-reference :focus-visible{outline-color:#85CED1}
