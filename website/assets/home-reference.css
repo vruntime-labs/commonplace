@@ -277,3 +277,14 @@
 }
 
 
+/* The keyboard-revealed homepage search remains legible in dark mode. */
+:root[data-theme=dark] .home-reference .search button{
+  background:var(--home-yellow);
+  border-color:var(--home-yellow);
+  color:var(--home-ink);
+}
+:root[data-theme=dark] .home-reference .search button:hover{
+  background:#ffe08a;
+  border-color:#ffe08a;
+  color:var(--home-ink);
+}
