@@ -246,6 +246,16 @@ def validate_theme_contrast():
     if "body.page-reference .section-note," in page_css:
         ok = fail("White section-note styling must not apply globally to cream-paper sections.") and ok
 
+    dark_action_markers = (
+        ":root[data-theme=dark] body.page-reference .resource-card .resource-link",
+        ":root[data-theme=dark] body.page-reference .guide-article a",
+        ":root[data-theme=dark] body.page-reference .btn:hover",
+        ":root[data-theme=dark] body.page-reference .search button:hover",
+    )
+    for marker in dark_action_markers:
+        if marker not in page_css:
+            ok = fail(f"Dark-theme action contrast rule is missing: {marker}") and ok
+
     if "color-scheme:dark" not in page_css or ":root[data-theme=dark]{color-scheme:dark}" not in site_css:
         ok = fail("Dark colour-scheme hints are missing for native browser controls.") and ok
     return ok
