@@ -243,7 +243,7 @@ def validate_theme_contrast():
         if marker not in source:
             ok = fail(message) and ok
 
-    if "body.page-reference .section-note,\\nbody.page-reference .section-head>p" in page_css:
+    if "body.page-reference .section-note," in page_css:
         ok = fail("White section-note styling must not apply globally to cream-paper sections.") and ok
 
     if "color-scheme:dark" not in page_css or ":root[data-theme=dark]{color-scheme:dark}" not in site_css:
