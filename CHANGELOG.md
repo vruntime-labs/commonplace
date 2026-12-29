@@ -4,14 +4,10 @@ All notable changes to Commonplace are documented here. This project follows the
 
 ## [Unreleased]
 
-### Added
-- 
-
-### Changed
-- 
+## [0.1.1] - 2026-12-29
 
 ### Fixed
-- 
+- Improve dark-theme contrast for action buttons, search controls and resource links across the site.
 
 ## [0.1.0] - 2026-12-29
 
