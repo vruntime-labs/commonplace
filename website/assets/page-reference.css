@@ -792,9 +792,7 @@ body.page-reference .reading-subjects>a:nth-child(3n+2),
 body.page-reference .reading-subjects>a:nth-child(3n){
   background:var(--ref-surface);color:var(--ref-card-ink);
 }
-body.page-reference .resource-card{border-top:3px solid var(--ref-aqua)}
-body.page-reference .resource-card:nth-child(3n+2){border-top-color:var(--ref-yellow)}
-body.page-reference .resource-card:nth-child(3n){border-top-color:var(--ref-blue)}
+body.page-reference .resource-card{border-top:3px solid var(--ref-blue)}
 body.page-reference .resource-card p{color:var(--ref-card-muted)}
 body.page-reference .resource-card a{color:var(--ref-blue)}
 body.page-reference .resource-card .resource-kind,
@@ -941,3 +939,5 @@ body.page-reference .foot-top p,body.page-reference .foot-bottom{color:var(--ref
 /* Focus indicator uses cobalt on paper and aqua on dark surfaces. */
 body.page-reference :focus-visible{outline-color:#1749B8}
 :root[data-theme=dark] body.page-reference :focus-visible{outline-color:#85CED1}
+
+:root[data-theme=dark] body.page-reference .eyebrow{color:#85CED1}
