@@ -211,6 +211,8 @@ def validate_theme_contrast():
         "light input border": ("#7C8794", "#FFFDF7", 3.0),
         "dark input border": ("#71879A", "#203B50", 3.0),
         "light callout text": ("#183044", "#E7F3F0", 4.5),
+        "light focus indicator on paper": ("#1749B8", "#F7F0DF", 3.0),
+        "dark focus indicator on navy paper": ("#85CED1", "#101E2B", 3.0),
         "dark callout text": ("#F7F0DF", "#203B50", 4.5),
     }
     ok = True
