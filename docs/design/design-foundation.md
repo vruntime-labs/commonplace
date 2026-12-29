@@ -1,7 +1,7 @@
 # Commonplace — Design Foundation
 
 **Version:** 0.1  
-**Status:** Coastal Caramel visual direction approved; implemented in the static website  
+**Status:** Cobalt, warm-paper and deep-navy palette approved; site-wide colour correction in progress  
 **Date:** 2026-12-10  
 **Direction:** Editorial Workbench / Coastal Caramel
 
@@ -13,20 +13,20 @@ Commonplace should feel like a well-organised working reference: editorial in it
 
 | Token | Light value | Dark value | Role |
 |---|---|---|---|
-| Paper | `#F5EBDD` | `#211F1B` | Main page background |
-| Paper deep | `#E9DDCA` | `#302A23` | Grouped sections and editorial notes |
-| Surface | `#FFF9EF` | `#2A2721` | Inputs and reference surfaces |
-| Ink | `#29251F` | `#F3EADC` | Primary text |
-| Soft | `#5F554A` | `#D0C2B0` | Supporting text |
-| Muted | `#75685A` | `#AA9A86` | Secondary labels |
-| Line | `#D8C8B4` | `#4B4034` | Fine rules and borders |
-| Line strong | `#B9A58D` | `#6C5947` | Strong dividers and controls |
-| Toffee | `#9F602F` | `#D99A68` | Primary accent |
-| Toffee text | `#945629` | `#D99A68` | Accent text and wordmark stop |
-| Aqua | `#85CED1` | `#85CED1` | Accent surfaces and focus |
-| Aqua deep | `#286D6A` | `#9BDADD` | Text links and emphasis |
+| Warm paper | `#F7F0DF` | `#101E2B` | Main page background |
+| Raised surface | `#FFFDF7` | `#183044` | Cards, reading surfaces and panels |
+| Deep navy | `#183044` | `#0C1823` | Structural bands and dark surfaces |
+| Ink | `#252B35` | `#F7F0DF` | Primary text |
+| Supporting text | `#5D6673` | `#D6E0F2` | Secondary copy |
+| Border | `#D8D2C4` | `#40596C` | Dividers and card edges |
+| Strong border | `#7C8794` | `#71879A` | Inputs and controls |
+| Cobalt | `#1749B8` | `#1749B8` | Brand, navigation, primary actions and links |
+| Aqua | `#85CED1` | `#85CED1` | Restrained focus and secondary accent |
+| Sunshine | `#F2C94C` | `#F2C94C` | Restrained highlight and selected accent |
+| Coral | `#F08070` | `#F08070` | Rare semantic/editorial use |
+| Mint | `#A8D8B9` | `#A8D8B9` | Rare semantic/editorial use |
 
-The palette is tactile and paper-led: warm cream, aqua and toffee are the defining relationship. Use fine rules, paper texture and restrained offset edges; avoid gradients, unrelated teal substitutions, generic dashboard cards and heavy shadows. Contrast must be checked for each rendered pair and state; this token list is not a complete WCAG 2.2 AA audit.
+The visual hierarchy is cobalt navigation and key actions, warm-paper reading surfaces, and deep-navy structural sections. Keep cards neutral and use one accent at a time; do not create rainbow card grids or introduce unrelated colours. Dark mode keeps the same hierarchy with navy surfaces and light text. Check every foreground/background pair and interactive state against WCAG 2.2 AA rather than assuming a token is accessible in every context.
 
 ### Typography
 
