@@ -1,7 +1,7 @@
 # Commonplace — Design Foundation
 
 **Version:** 0.1  
-**Status:** Cobalt, warm-paper and deep-navy palette approved; site-wide colour correction in progress  
+**Status:** Cobalt, warm-paper and deep-navy palette approved; implementation and regression checks included in the site-wide colour correction branch  
 **Date:** 2026-12-10  
 **Direction:** Editorial Workbench / Coastal Caramel
 
