@@ -236,10 +236,15 @@ def validate_theme_contrast():
         (page_css, "body.page-reference input::placeholder", "Inner-page placeholder colours are not defined."),
         (page_css, "--ref-input-border", "Semantic input border token is missing."),
         (page_css, "--ref-focus", "Theme-aware focus colour is missing."),
+        (page_css, "body.page-reference .section-head .section-note", "White supporting copy must be scoped to the cobalt section heading."),
+        (page_css, "body.page-reference .reading-index .section-note", "Reading Room notes on cream paper need a dark readable foreground."),
     )
     for source, marker, message in required_styles:
         if marker not in source:
             ok = fail(message) and ok
+
+    if "body.page-reference .section-note,\\nbody.page-reference .section-head>p" in page_css:
+        ok = fail("White section-note styling must not apply globally to cream-paper sections.") and ok
 
     if "color-scheme:dark" not in page_css or ":root[data-theme=dark]{color-scheme:dark}" not in site_css:
         ok = fail("Dark colour-scheme hints are missing for native browser controls.") and ok
