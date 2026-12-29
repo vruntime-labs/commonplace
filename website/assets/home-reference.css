@@ -388,3 +388,14 @@
 .home-reference .home-nav .mobile nav a{color:var(--home-ink)}
 :root[data-theme=dark] .home-reference .home-nav .mobile nav{background:#183044;border-color:#40596C}
 :root[data-theme=dark] .home-reference .home-nav .mobile nav a{color:#F7F0DF}
+
+/* Focus remains visible on both light paper and cobalt/navy surfaces. */
+.home-reference :focus-visible{outline-color:#1749B8}
+.home-reference .home-header :focus-visible,
+.home-reference .home-hero :focus-visible,
+.home-reference .ways-section :focus-visible{outline-color:#F2C94C}
+:root[data-theme=dark] .home-reference :focus-visible{outline-color:#85CED1}
+.home-reference .feature-tags button[aria-selected=true],
+.home-reference .feature-tags button.selected{
+  background:#F7F0DF;color:#183044;border-color:#F7F0DF;
+}
