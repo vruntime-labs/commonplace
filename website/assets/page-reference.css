@@ -941,3 +941,16 @@ body.page-reference :focus-visible{outline-color:#1749B8}
 :root[data-theme=dark] body.page-reference :focus-visible{outline-color:#85CED1}
 
 :root[data-theme=dark] body.page-reference .eyebrow{color:#85CED1}
+
+
+/* Knowledge expansion directory shelf */
+.directory-shelf{margin:clamp(2.5rem,6vw,5rem) 0;padding:clamp(1.25rem,3vw,2rem);border:1px solid var(--line);border-radius:1.25rem;background:var(--surface)}
+.directory-shelf>h2{margin:.25rem 0 .5rem;font-family:"Fraunces",serif;font-size:clamp(1.7rem,3vw,2.4rem);color:var(--ink)}
+.directory-shelf>p:not(.eyebrow){max-width:62ch;color:var(--soft)}
+.directory-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:1.25rem}
+.directory-links>a{display:flex;flex-direction:column;gap:.45rem;min-height:9rem;padding:1.15rem;border:1px solid var(--line);border-radius:.9rem;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .18s ease,transform .18s ease}
+.directory-links>a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.directory-links strong{font-family:"Fraunces",serif;font-size:1.25rem}
+.directory-links span{color:var(--soft);line-height:1.55}
+.directory-links b{margin-top:auto;color:var(--accent-text);font-size:.9rem}
+@media(max-width:640px){.directory-links{grid-template-columns:1fr}.directory-links>a{min-height:0}}
