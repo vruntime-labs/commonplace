@@ -2,12 +2,15 @@
 
 All notable changes to Commonplace are documented here. This project follows the versioning policy in [docs/release/versioning.md](docs/release/versioning.md).
 
-## [Unreleased]
+## [0.1.2] - 2026-12-29
 
 ### Fixed
-- Harmonise the site-wide colour system across the homepage, inner pages, cards, controls and light/dark themes.
-- Replace rainbow card treatments with consistent neutral surfaces and restrained accents.
-- Align semantic colour tokens and WCAG AA contrast checks with the approved cobalt, warm-paper and navy palette.
+- Standardise the site-wide cobalt, warm-paper and navy colour system across pages and components.
+- Harmonise light and dark themes, cards, navigation, forms and interactive states.
+- Improve contrast and focus indicators; strengthen WCAG AA regression checks.
+
+### Documentation
+- Update the design foundation to reflect the approved colour system.
 
 ## [0.1.1] - 2026-12-29
 
