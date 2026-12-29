@@ -90,9 +90,14 @@ body.page-reference .page-title{
 body.page-reference .section-head h1 em,
 body.page-reference .section-head h2 em,
 body.page-reference .page-title em{color:var(--ref-yellow);font-style:normal}
-body.page-reference .section-note,
+/* White supporting copy belongs only inside the cobalt page-intro band.
+   Other section notes sit on cream paper and must use the dark reading colour. */
+body.page-reference .section-head .section-note,
 body.page-reference .section-head>p{
-  max-width:390px;margin:0;color:rgba(255,255,255,.88);font-size:.98rem;line-height:1.6;
+  max-width:390px;margin:0;color:rgba(255,255,255,.92);font-size:.98rem;line-height:1.6;
+}
+body.page-reference .reading-index .section-note{
+  max-width:620px;color:var(--ref-muted);font-size:.98rem;line-height:1.7;
 }
 body.page-reference .eyebrow{
   margin:0 0 .75rem;color:#68718b;font-size:.66rem;line-height:1.35;
