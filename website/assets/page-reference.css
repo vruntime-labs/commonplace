@@ -679,7 +679,7 @@ body.page-reference .resource-card img{
 :root[data-theme=dark] body.page-reference .guide-article a,
 :root[data-theme=dark] body.page-reference .entry-meta-grid a,
 :root[data-theme=dark] body.page-reference .resource-meta a{
-  color:#155e63;
+  color:#0b454a;
   text-decoration-color:currentColor;
 }
 :root[data-theme=dark] body.page-reference .resource-card .resource-link:hover,
@@ -688,7 +688,7 @@ body.page-reference .resource-card img{
 :root[data-theme=dark] body.page-reference .guide-article a:hover,
 :root[data-theme=dark] body.page-reference .entry-meta-grid a:hover,
 :root[data-theme=dark] body.page-reference .resource-meta a:hover{
-  color:#0b454a;
+  color:#07383c;
 }
 :root[data-theme=dark] body.page-reference .btn,
 :root[data-theme=dark] body.page-reference .search button{

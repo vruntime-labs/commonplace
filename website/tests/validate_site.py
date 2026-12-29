@@ -209,6 +209,11 @@ def validate_theme_contrast():
         "dark input text on input surface": ("#f5f3ee", "#242b4b", 4.5),
         "dark placeholder on input surface": ("#c2c9dc", "#242b4b", 4.5),
         "dark aqua link on navy paper": ("#a9dfe4", "#191e3b", 4.5),
+        "dark resource link on coral card": ("#0b454a", "#ff8975", 4.5),
+        "dark resource link on yellow card": ("#0b454a", "#ffca3f", 4.5),
+        "dark resource link on mint card": ("#0b454a", "#8ce0c7", 4.5),
+        "dark resource link hover on coral card": ("#07383c", "#ff8975", 4.5),
+        "dark action button text": ("#17213f", "#f2c45b", 4.5),
         "dark text on caramel button": ("#211f1b", "#d99a68", 4.5),
         "light caramel button text": ("#ffffff", "#9f602f", 4.5),
         "light input border": ("#7b849b", "#ffffff", 3.0),
@@ -231,6 +236,7 @@ def validate_theme_contrast():
         (site_css, "--control-background", "Global semantic control background token is missing."),
         (home_css, ":root[data-theme=dark] .home-reference", "Homepage dark theme variables are missing."),
         (home_css, "--home-muted", "Homepage muted text token is missing."),
+        (home_css, ":root[data-theme=dark] .home-reference .search button", "Keyboard-revealed homepage search button needs a dark-theme contrast override."),
         (page_css, ":root[data-theme=dark] body.page-reference", "Inner-page dark theme variables are missing."),
         (page_css, "body.page-reference select option", "Inner-page native option colours are not defined."),
         (page_css, "body.page-reference input::placeholder", "Inner-page placeholder colours are not defined."),
@@ -251,6 +257,8 @@ def validate_theme_contrast():
         ":root[data-theme=dark] body.page-reference .guide-article a",
         ":root[data-theme=dark] body.page-reference .btn:hover",
         ":root[data-theme=dark] body.page-reference .search button:hover",
+        "color:#0b454a;",
+        "color:#07383c;",
     )
     for marker in dark_action_markers:
         if marker not in page_css:
