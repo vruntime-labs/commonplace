@@ -15,6 +15,10 @@ REQUIRED_ROUTES = (
     "learn/index.html",
     "contribute/index.html",
     "about/index.html",
+    "glossary/index.html",
+    "open-source/index.html",
+    "workflows/index.html",
+    "apis/index.html",
 )
 LEGACY_PAGES = (
     "discover.html",
@@ -174,6 +178,41 @@ def validate_reference_pages():
         ok = fail("Unpublished Reading Room shelves must be clearly identified.") and ok
     return ok
 
+
+
+
+def validate_knowledge_directories():
+    """Ensure the four new directories are real, sourced and discoverable."""
+    expected = {
+        "glossary/index.html": ("Technical Glossary", "JSON Schema", "Webhook", "Reference ↗"),
+        "open-source/index.html": ("Open-source Projects", "Astro", "TypeScript", "Not independently checked in this release"),
+        "workflows/index.html": ("Workflows &amp; Automations", "Pull request validation", "Webhook-driven automation", "approval"),
+        "apis/index.html": ("APIs &amp; Integrations", "REST", "GraphQL", "OAuth 2.0"),
+    }
+    ok = True
+    for route, markers in expected.items():
+        path = ROOT / route
+        if not path.is_file():
+            ok = fail(f"Knowledge directory is missing: {route}") and ok
+            continue
+        source = path.read_text(encoding="utf-8")
+        for marker in ('<main id="main">', 'rel="canonical"', 'Last reviewed: 29 Dec 2026', 'How this directory is maintained'):
+            if marker not in source:
+                ok = fail(f"{route} is missing directory metadata or editorial method: {marker}") and ok
+        for marker in markers:
+            if marker not in source:
+                ok = fail(f"{route} is missing expected directory content: {marker}") and ok
+
+    index = (ROOT / "discover/index.html").read_text(encoding="utf-8")
+    for href in (
+        '/commonplace/glossary/',
+        '/commonplace/open-source/',
+        '/commonplace/workflows/',
+        '/commonplace/apis/',
+    ):
+        if href not in index:
+            ok = fail(f"Index does not link to knowledge directory: {href}") and ok
+    return ok
 
 
 def relative_luminance(hex_color):
@@ -358,6 +397,7 @@ def main():
 
     ok = validate_homepage() and ok
     ok = validate_reference_pages() and ok
+    ok = validate_knowledge_directories() and ok
     ok = validate_theme_contrast() and ok
     ok = validate_typography_system() and ok
     ok = validate_responsive_text_safety() and ok
