@@ -197,12 +197,16 @@ def validate_theme_contrast():
     """Check the approved semantic palette in light and dark themes."""
     pairs = {
         "light body text on warm paper": ("#252B35", "#F7F0DF", 4.5),
+        "light card text on raised surface": ("#252B35", "#FFFDF7", 4.5),
+        "light muted card text on raised surface": ("#46515F", "#FFFDF7", 4.5),
         "light muted text on warm paper": ("#5D6673", "#F7F0DF", 4.5),
         "light cobalt link on warm paper": ("#1749B8", "#F7F0DF", 4.5),
         "white text on cobalt": ("#FFFFFF", "#1749B8", 4.5),
         "navy text on yellow accent": ("#183044", "#F2C94C", 4.5),
         "navy text on aqua accent": ("#183044", "#85CED1", 4.5),
         "dark primary text on navy paper": ("#F7F0DF", "#101E2B", 4.5),
+        "dark card text on navy surface": ("#F7F0DF", "#183044", 4.5),
+        "dark muted card text on navy surface": ("#D6E0F2", "#183044", 4.5),
         "dark supporting text on navy paper": ("#D6E0F2", "#101E2B", 4.5),
         "dark input text on raised surface": ("#F7F0DF", "#203B50", 4.5),
         "dark placeholder on raised surface": ("#D6E0F2", "#203B50", 4.5),
