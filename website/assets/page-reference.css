@@ -710,3 +710,14 @@ body.page-reference .resource-card img{
   background:var(--ref-surface-raised);
   color:var(--ref-ink);
 }
+/* Links on genuinely dark reading surfaces need a light foreground. */
+:root[data-theme=dark] body.page-reference .guide-list-item a,
+:root[data-theme=dark] body.page-reference .guide-article a,
+:root[data-theme=dark] body.page-reference .entry-meta-grid a{
+  color:#a9dfe4;
+}
+:root[data-theme=dark] body.page-reference .guide-list-item a:hover,
+:root[data-theme=dark] body.page-reference .guide-article a:hover,
+:root[data-theme=dark] body.page-reference .entry-meta-grid a:hover{
+  color:#e5fbff;
+}
