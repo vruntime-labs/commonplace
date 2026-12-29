@@ -2,6 +2,23 @@
 
 All notable changes to Commonplace are documented here. This project follows the versioning policy in [docs/release/versioning.md](docs/release/versioning.md).
 
+## [0.2.0] - 2026-12-29
+
+### Added
+- Add a Technical Glossary with plain-language definitions, examples and primary references.
+- Add an Open-source Projects directory with project purpose, official repositories, licence information and explicit activity-verification caveats.
+- Add Workflows & Automations playbooks for pull-request checks, static-site deployment, scheduled maintenance, webhooks, n8n and agent approval gates.
+- Add an APIs & Integrations directory covering REST, GraphQL, WebSockets, OAuth 2.0, OpenAPI and SDKs.
+- Link the new directories from the Index and homepage navigation.
+
+### Improved
+- Add automated validation for the new directory routes, content markers and Index links.
+- Add responsive directory-card styling consistent with the existing site components.
+
+### Editorial
+- Distinguish Commonplace's curation from project ownership.
+- Avoid presenting unverified project activity or security posture as independently confirmed.
+
 ## [0.1.2] - 2026-12-29
 
 ### Fixed
