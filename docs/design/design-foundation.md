@@ -3,7 +3,7 @@
 **Version:** 0.1  
 **Status:** Cobalt, warm-paper and deep-navy palette approved; implementation and regression checks included in the site-wide colour correction branch  
 **Date:** 2026-12-10  
-**Direction:** Editorial Workbench / Coastal Caramel
+**Direction:** Editorial Workbench / Cobalt, Warm Paper & Navy
 
 ## Design intent
 
@@ -30,9 +30,9 @@ The visual hierarchy is cobalt navigation and key actions, warm-paper reading su
 
 ### Typography
 
-- Display and editorial reading headings: system serif (`Georgia`, `Times New Roman`, serif), matching the homepage and guide pages.
-- UI and body: system sans-serif. Technical metadata and code: system monospace.
-- No remote font request. Self-hosted font files can be added after subfamily and multilingual glyph coverage are verified.
+- Display and editorial headings: self-hosted Fraunces Variable.
+- Body and interface text: self-hosted Lora Variable.
+- Keep the site to these two font families; do not add a decorative or code font unless a real technical need arises.
 - Fluid display sizing; body copy uses a comfortable reading line-height.
 
 ### Layout and components
