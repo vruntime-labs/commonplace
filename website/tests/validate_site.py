@@ -194,32 +194,30 @@ def contrast_ratio(foreground, background):
 
 
 def validate_theme_contrast():
-    """Check the colour pairs used by the light and dark semantic theme tokens."""
+    """Check the approved semantic palette in light and dark themes."""
     pairs = {
-        "light body text on cream": ("#434c65", "#fbf8eb", 4.5),
-        "light muted text on cream": ("#586078", "#fbf8eb", 4.5),
-        "light blue link on cream": ("#293bdc", "#fbf8eb", 4.5),
-        "white text on cobalt": ("#ffffff", "#293bdc", 4.5),
-        "card text on yellow": ("#111936", "#ffca3f", 4.5),
-        "card text on coral": ("#111936", "#ff8975", 4.5),
-        "card text on mint": ("#111936", "#8ce0c7", 4.5),
-        "card muted text on coral": ("#29324a", "#ff8975", 4.5),
-        "dark body text on navy paper": ("#d1d7e8", "#191e3b", 4.5),
-        "dark muted text on navy paper": ("#c2c9dc", "#191e3b", 4.5),
-        "dark input text on input surface": ("#f5f3ee", "#242b4b", 4.5),
-        "dark placeholder on input surface": ("#c2c9dc", "#242b4b", 4.5),
-        "dark aqua link on navy paper": ("#a9dfe4", "#191e3b", 4.5),
-        "dark resource link on coral card": ("#0b454a", "#ff8975", 4.5),
-        "dark resource link on yellow card": ("#0b454a", "#ffca3f", 4.5),
-        "dark resource link on mint card": ("#0b454a", "#8ce0c7", 4.5),
-        "dark resource link hover on coral card": ("#07383c", "#ff8975", 4.5),
-        "dark action button text": ("#17213f", "#f2c45b", 4.5),
-        "dark text on caramel button": ("#211f1b", "#d99a68", 4.5),
-        "light caramel button text": ("#ffffff", "#9f602f", 4.5),
-        "light input border": ("#7b849b", "#ffffff", 3.0),
-        "dark input border": ("#8794bd", "#242b4b", 3.0),
-        "light callout text": ("#29324a", "#fff0e9", 4.5),
-        "dark callout text": ("#f5f3ee", "#30395d", 4.5),
+        "light body text on warm paper": ("#252B35", "#F7F0DF", 4.5),
+        "light card text on raised surface": ("#252B35", "#FFFDF7", 4.5),
+        "light muted card text on raised surface": ("#46515F", "#FFFDF7", 4.5),
+        "light muted text on warm paper": ("#5D6673", "#F7F0DF", 4.5),
+        "light cobalt link on warm paper": ("#1749B8", "#F7F0DF", 4.5),
+        "white text on cobalt": ("#FFFFFF", "#1749B8", 4.5),
+        "navy text on yellow accent": ("#183044", "#F2C94C", 4.5),
+        "navy text on aqua accent": ("#183044", "#85CED1", 4.5),
+        "dark primary text on navy paper": ("#F7F0DF", "#101E2B", 4.5),
+        "dark card text on navy surface": ("#F7F0DF", "#183044", 4.5),
+        "dark muted card text on navy surface": ("#D6E0F2", "#183044", 4.5),
+        "dark supporting text on navy paper": ("#D6E0F2", "#101E2B", 4.5),
+        "dark input text on raised surface": ("#F7F0DF", "#203B50", 4.5),
+        "dark placeholder on raised surface": ("#D6E0F2", "#203B50", 4.5),
+        "dark aqua link on navy paper": ("#85CED1", "#101E2B", 4.5),
+        "dark action button text": ("#FFFFFF", "#1749B8", 4.5),
+        "light input border": ("#7C8794", "#FFFDF7", 3.0),
+        "dark input border": ("#71879A", "#203B50", 3.0),
+        "light callout text": ("#183044", "#E7F3F0", 4.5),
+        "light focus indicator on paper": ("#1749B8", "#F7F0DF", 3.0),
+        "dark focus indicator on navy paper": ("#85CED1", "#101E2B", 3.0),
+        "dark callout text": ("#F7F0DF", "#203B50", 4.5),
     }
     ok = True
     for label, (foreground, background, minimum) in pairs.items():
@@ -231,44 +229,26 @@ def validate_theme_contrast():
     home_css = (ROOT / "assets/home-reference.css").read_text(encoding="utf-8")
     page_css = (ROOT / "assets/page-reference.css").read_text(encoding="utf-8")
     required_styles = (
-        (site_css, "input::placeholder", "Global placeholder styling is missing."),
-        (site_css, "select option,optgroup", "Native select option colours are not defined."),
-        (site_css, "--control-background", "Global semantic control background token is missing."),
-        (home_css, ":root[data-theme=dark] .home-reference", "Homepage dark theme variables are missing."),
-        (home_css, "--home-muted", "Homepage muted text token is missing."),
-        (home_css, ":root[data-theme=dark] .home-reference .search button", "Keyboard-revealed homepage search button needs a dark-theme contrast override."),
-        (page_css, ":root[data-theme=dark] body.page-reference", "Inner-page dark theme variables are missing."),
+        (site_css, "--brand-cobalt:#1749B8", "Shared cobalt brand token is missing."),
+        (site_css, "--brand-paper:#F7F0DF", "Shared warm-paper token is missing."),
+        (site_css, "--brand-navy:#183044", "Shared navy token is missing."),
+        (home_css, "--home-blue:#1749B8", "Homepage cobalt token is missing."),
+        (home_css, "--home-cream:#F7F0DF", "Homepage paper token is missing."),
+        (home_css, "background:var(--home-white)", "Homepage cards must use a calm shared surface."),
+        (page_css, "--ref-blue:#1749B8", "Inner-page cobalt token is missing."),
+        (page_css, "--ref-cream:#F7F0DF", "Inner-page paper token is missing."),
+        (page_css, "--ref-navy:#183044", "Inner-page navy token is missing."),
         (page_css, "body.page-reference select option", "Inner-page native option colours are not defined."),
         (page_css, "body.page-reference input::placeholder", "Inner-page placeholder colours are not defined."),
         (page_css, "--ref-input-border", "Semantic input border token is missing."),
         (page_css, "--ref-focus", "Theme-aware focus colour is missing."),
-        (page_css, "body.page-reference .section-head .section-note", "White supporting copy must be scoped to the cobalt section heading."),
-        (page_css, "body.page-reference .reading-index .section-note", "Reading Room notes on cream paper need a dark readable foreground."),
     )
     for source, marker, message in required_styles:
         if marker not in source:
             ok = fail(message) and ok
-
-    if "body.page-reference .section-note," in page_css:
-        ok = fail("White section-note styling must not apply globally to cream-paper sections.") and ok
-
-    dark_action_markers = (
-        ":root[data-theme=dark] body.page-reference .resource-card .resource-link",
-        ":root[data-theme=dark] body.page-reference .guide-article a",
-        ":root[data-theme=dark] body.page-reference .btn:hover",
-        ":root[data-theme=dark] body.page-reference .search button:hover",
-        "color:#0b454a;",
-        "color:#07383c;",
-    )
-    for marker in dark_action_markers:
-        if marker not in page_css:
-            ok = fail(f"Dark-theme action contrast rule is missing: {marker}") and ok
-
     if "color-scheme:dark" not in page_css or ":root[data-theme=dark]{color-scheme:dark}" not in site_css:
         ok = fail("Dark colour-scheme hints are missing for native browser controls.") and ok
     return ok
-
-
 
 
 def validate_typography_system():

@@ -634,3 +634,43 @@ select option,optgroup{
 :root{font-family:"Lora",serif}
 html,body,button,input,select,textarea,code,pre,kbd,samp{font-family:"Lora",serif}
 :where(h1,h2,h3,h4,h5,h6,.logo,.page-title,.statement,.shelf-title,.editorial-mark,.empty h3,.columns h3){font-family:"Fraunces",serif}
+
+
+/* Commonplace semantic colour foundation — shared light and dark roles. */
+:root{
+  color-scheme:light;
+  --brand-cobalt:#1749B8;
+  --brand-cobalt-hover:#123B95;
+  --brand-paper:#F7F0DF;
+  --brand-paper-raised:#FFFDF7;
+  --brand-navy:#183044;
+  --brand-ink:#252B35;
+  --brand-muted:#5D6673;
+  --brand-border:#D8D2C4;
+  --brand-border-strong:#AEB8C5;
+  --brand-aqua:#85CED1;
+  --brand-yellow:#F2C94C;
+  --brand-coral:#F08070;
+  --brand-mint:#A8D8B9;
+  --control-background:var(--brand-paper-raised);
+  --control-foreground:var(--brand-ink);
+  --control-border:var(--brand-border-strong);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --brand-paper:#101E2B;
+  --brand-paper-raised:#183044;
+  --brand-navy:#0C1823;
+  --brand-ink:#F7F0DF;
+  --brand-muted:#D6E0F2;
+  --brand-border:#40596C;
+  --brand-border-strong:#71879A;
+  --control-background:#203B50;
+  --control-foreground:#F7F0DF;
+  --control-border:#71879A;
+}
+html,body{background:var(--brand-paper);color:var(--brand-ink)}
+input,textarea,select{background:var(--control-background);color:var(--control-foreground);border-color:var(--control-border)}
+input::placeholder,textarea::placeholder{color:var(--brand-muted);opacity:1}
+select option,optgroup{background:var(--control-background);color:var(--control-foreground)}
+:focus-visible{outline-color:var(--brand-aqua)}

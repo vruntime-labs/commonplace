@@ -721,3 +721,223 @@ body.page-reference .resource-card img{
 :root[data-theme=dark] body.page-reference .entry-meta-grid a:hover{
   color:#e5fbff;
 }
+
+
+/* Site-wide palette correction: consistent semantic colours across every
+   inner page, directory card, reading surface and theme. */
+body.page-reference{
+  --ref-blue:#1749B8;
+  --ref-blue-deep:#123B95;
+  --ref-cream:#F7F0DF;
+  --ref-cream-deep:#EEE5D2;
+  --ref-navy:#183044;
+  --ref-ink:#252B35;
+  --ref-muted:#5D6673;
+  --ref-yellow:#F2C94C;
+  --ref-coral:#F08070;
+  --ref-mint:#A8D8B9;
+  --ref-aqua:#85CED1;
+  --ref-white:#FFFDF7;
+  --ref-surface:#FFFDF7;
+  --ref-surface-raised:#F1EADB;
+  --ref-soft:#46515F;
+  --ref-muted-ink:#5D6673;
+  --ref-border:#D8D2C4;
+  --ref-input-bg:#FFFDF7;
+  --ref-input-ink:#252B35;
+  --ref-input-border:#7C8794;
+  --ref-placeholder:#5D6673;
+  --ref-card-ink:#252B35;
+  --ref-card-muted:#46515F;
+  --ref-callout-bg:#E7F3F0;
+  --ref-callout-ink:#183044;
+  --ref-focus:#1749B8;
+  color-scheme:light;
+  background:var(--ref-cream);color:var(--ref-ink);
+}
+body.page-reference>header,body.page-reference .section-head,
+body.page-reference #about .page-intro{background:var(--ref-blue);color:#fff}
+body.page-reference .section-head .eyebrow,
+body.page-reference #about .page-intro .eyebrow{color:var(--ref-yellow)}
+body.page-reference .section-head h1 em,
+body.page-reference .section-head h2 em,
+body.page-reference .page-title em,
+body.page-reference #about .page-intro h1 em{color:var(--ref-yellow)}
+body.page-reference main,body.page-reference .sitefoot{background:var(--ref-cream);color:var(--ref-ink)}
+body.page-reference .lead,body.page-reference .reading-index .section-note,
+body.page-reference .section-note,body.page-reference .research-method-grid p,
+body.page-reference .research-method-foot{color:var(--ref-soft)}
+body.page-reference .eyebrow{color:var(--ref-blue)}
+body.page-reference .textlink,body.page-reference .resource-link,
+body.page-reference .guide-list-item a:hover,
+body.page-reference .guide-article a{color:var(--ref-blue)}
+body.page-reference .principles article,
+body.page-reference .columns article,
+body.page-reference .empty,
+body.page-reference .resource-card,
+body.page-reference .reading-subjects>a,
+body.page-reference .reading-subjects>div,
+body.page-reference .steps>*{
+  background:var(--ref-surface);color:var(--ref-card-ink);
+  border:1px solid var(--ref-border);box-shadow:none;
+}
+body.page-reference .principles article:nth-child(3n+2),
+body.page-reference .principles article:nth-child(3n),
+body.page-reference .columns article:nth-child(3n+2),
+body.page-reference .columns article:nth-child(3n),
+body.page-reference .resource-card:nth-child(3n+2),
+body.page-reference .resource-card:nth-child(3n),
+body.page-reference .reading-subjects>a:nth-child(3n+1),
+body.page-reference .reading-subjects>a:nth-child(3n+2),
+body.page-reference .reading-subjects>a:nth-child(3n){
+  background:var(--ref-surface);color:var(--ref-card-ink);
+}
+body.page-reference .resource-card{border-top:3px solid var(--ref-blue)}
+body.page-reference .resource-card p{color:var(--ref-card-muted)}
+body.page-reference .resource-card a{color:var(--ref-blue)}
+body.page-reference .resource-card .resource-kind,
+body.page-reference .resource-card .resource-number,
+body.page-reference .resource-card .resource-meta{color:var(--ref-muted)}
+body.page-reference .guide-feature{
+  background:var(--ref-surface);color:var(--ref-ink);
+  border:1px solid var(--ref-border);box-shadow:5px 6px 0 var(--ref-yellow);
+}
+body.page-reference .guide-feature h2,
+body.page-reference .guide-feature p{color:var(--ref-ink)}
+body.page-reference .guide-list{border-color:var(--ref-border)}
+body.page-reference .guide-list-item{border-color:var(--ref-border)}
+body.page-reference .guide-list-item a{color:var(--ref-ink)}
+body.page-reference .guide-toc{background:var(--ref-navy);color:#fff;box-shadow:none}
+body.page-reference .guide-toc>p{color:var(--ref-aqua)}
+body.page-reference .guide-toc li{color:#D6E0F2}
+body.page-reference .guide-article{
+  background:var(--ref-surface);color:var(--ref-ink);
+  border:1px solid var(--ref-border);box-shadow:none;
+}
+body.page-reference .guide-article>.eyebrow{color:var(--ref-blue)}
+body.page-reference .guide-article>h1{color:var(--ref-ink)}
+body.page-reference .guide-article p,
+body.page-reference .guide-article li{color:var(--ref-soft)}
+body.page-reference .guide-article pre{background:var(--ref-navy);color:#F7F0DF;box-shadow:none}
+body.page-reference .guide-callout,
+body.page-reference .unknown{
+  background:var(--ref-callout-bg);color:var(--ref-callout-ink);
+  border-left-color:var(--ref-aqua);
+}
+body.page-reference .guide-callout p,body.page-reference .unknown p{color:inherit}
+body.page-reference .name-note{background:var(--ref-navy);color:#fff;box-shadow:5px 6px 0 var(--ref-yellow)}
+body.page-reference .name-note h2{color:#fff}
+body.page-reference .name-note p:last-child{color:#D6E0F2}
+body.page-reference .name-note .eyebrow{color:var(--ref-aqua)}
+body.page-reference .research-method{background:var(--ref-surface);color:var(--ref-ink);border-color:var(--ref-border);box-shadow:none}
+body.page-reference .research-method-grid article,
+body.page-reference .research-method-grid article:nth-child(2),
+body.page-reference .research-method-grid article:nth-child(3){border-color:var(--ref-aqua)}
+body.page-reference .btn,
+body.page-reference .filter-pill[aria-pressed=true],
+body.page-reference .filter-pill:hover,
+body.page-reference .copy-snippet{
+  background:var(--ref-blue);border-color:var(--ref-blue);color:#fff;
+}
+body.page-reference .filter-pill,
+body.page-reference .filter-reset{background:transparent;border-color:var(--ref-blue);color:var(--ref-blue)}
+body.page-reference .filter-reset:hover{background:var(--ref-yellow);border-color:var(--ref-yellow);color:var(--ref-navy)}
+body.page-reference input,body.page-reference textarea,body.page-reference select,
+body.page-reference .index-search input{
+  background:var(--ref-input-bg);color:var(--ref-input-ink);border-color:var(--ref-input-border);
+}
+body.page-reference input::placeholder,body.page-reference textarea::placeholder{color:var(--ref-placeholder);opacity:1}
+body.page-reference select option,body.page-reference select optgroup{background:var(--ref-input-bg);color:var(--ref-input-ink)}
+body.page-reference :focus-visible{outline-color:var(--ref-aqua)}
+body.page-reference .mobile nav{background:var(--ref-surface);color:var(--ref-ink);border-color:var(--ref-border);box-shadow:5px 6px 0 var(--ref-yellow)}
+body.page-reference .mobile nav a{color:var(--ref-ink)}
+body.page-reference .sitefoot{border-color:var(--ref-border)}
+body.page-reference .foot-top,body.page-reference .foot-bottom{border-color:var(--ref-border)}
+body.page-reference .foot-top .logo,body.page-reference .foot-nav a,
+body.page-reference .foot-bottom .foot-nav a{color:var(--ref-ink)}
+body.page-reference .foot-top p,body.page-reference .foot-bottom{color:var(--ref-muted-ink)}
+:root[data-theme=dark] body.page-reference{
+  --ref-cream:#101E2B;
+  --ref-cream-deep:#183044;
+  --ref-ink:#F7F0DF;
+  --ref-muted:#D6E0F2;
+  --ref-surface:#183044;
+  --ref-surface-raised:#203B50;
+  --ref-soft:#D6E0F2;
+  --ref-muted-ink:#D6E0F2;
+  --ref-border:#40596C;
+  --ref-input-bg:#203B50;
+  --ref-input-ink:#F7F0DF;
+  --ref-input-border:#71879A;
+  --ref-placeholder:#D6E0F2;
+  --ref-card-ink:#F7F0DF;
+  --ref-card-muted:#D6E0F2;
+  --ref-callout-bg:#203B50;
+  --ref-callout-ink:#F7F0DF;
+  --ref-focus:#85CED1;
+  color-scheme:dark;
+  background:var(--ref-cream);color:var(--ref-ink);
+}
+:root[data-theme=dark] body.page-reference main,
+:root[data-theme=dark] body.page-reference .sitefoot{background:var(--ref-cream);color:var(--ref-ink)}
+:root[data-theme=dark] body.page-reference .lead,
+:root[data-theme=dark] body.page-reference .section-note,
+:root[data-theme=dark] body.page-reference .reading-index .section-note,
+:root[data-theme=dark] body.page-reference .guide-article p,
+:root[data-theme=dark] body.page-reference .guide-article li,
+:root[data-theme=dark] body.page-reference .foot-top p,
+:root[data-theme=dark] body.page-reference .foot-bottom{color:#D6E0F2}
+:root[data-theme=dark] body.page-reference .principles article,
+:root[data-theme=dark] body.page-reference .columns article,
+:root[data-theme=dark] body.page-reference .empty,
+:root[data-theme=dark] body.page-reference .resource-card,
+:root[data-theme=dark] body.page-reference .reading-subjects>a,
+:root[data-theme=dark] body.page-reference .reading-subjects>div,
+:root[data-theme=dark] body.page-reference .steps>*,
+:root[data-theme=dark] body.page-reference .guide-article,
+:root[data-theme=dark] body.page-reference .guide-feature,
+:root[data-theme=dark] body.page-reference .research-method{
+  background:#183044;color:#F7F0DF;border-color:#40596C;
+}
+:root[data-theme=dark] body.page-reference .resource-card p,
+:root[data-theme=dark] body.page-reference .guide-feature p,
+:root[data-theme=dark] body.page-reference .guide-article p,
+:root[data-theme=dark] body.page-reference .guide-article li,
+:root[data-theme=dark] body.page-reference .reading-subjects small{color:#D6E0F2}
+:root[data-theme=dark] body.page-reference .resource-card a,
+:root[data-theme=dark] body.page-reference .resource-link,
+:root[data-theme=dark] body.page-reference .textlink,
+:root[data-theme=dark] body.page-reference .guide-article a,
+:root[data-theme=dark] body.page-reference .guide-list-item a,
+:root[data-theme=dark] body.page-reference .entry-meta-grid a{color:#85CED1}
+:root[data-theme=dark] body.page-reference .guide-article>h1,
+:root[data-theme=dark] body.page-reference .guide-feature h2,
+:root[data-theme=dark] body.page-reference .guide-list-item a,
+:root[data-theme=dark] body.page-reference .principles h3,
+:root[data-theme=dark] body.page-reference .columns h3{color:#F7F0DF}
+:root[data-theme=dark] body.page-reference .guide-callout,
+:root[data-theme=dark] body.page-reference .unknown{background:#203B50;color:#F7F0DF}
+:root[data-theme=dark] body.page-reference .guide-toc{background:#0C1823;color:#F7F0DF}
+:root[data-theme=dark] body.page-reference .btn,
+:root[data-theme=dark] body.page-reference .filter-pill[aria-pressed=true],
+:root[data-theme=dark] body.page-reference .filter-pill:hover,
+:root[data-theme=dark] body.page-reference .copy-snippet{background:#1749B8;border-color:#1749B8;color:#fff}
+:root[data-theme=dark] body.page-reference .filter-pill,
+:root[data-theme=dark] body.page-reference .filter-reset{border-color:#85CED1;color:#85CED1}
+:root[data-theme=dark] body.page-reference .filter-reset:hover{background:#F2C94C;border-color:#F2C94C;color:#183044}
+:root[data-theme=dark] body.page-reference .theme{color:#F7F0DF;border-color:#D6E0F2}
+:root[data-theme=dark] body.page-reference .theme:hover{background:#203B50;color:#F7F0DF}
+:root[data-theme=dark] body.page-reference .mobile nav{background:#183044;color:#F7F0DF;border-color:#40596C}
+:root[data-theme=dark] body.page-reference .mobile nav a{color:#F7F0DF}
+:root[data-theme=dark] body.page-reference input,
+:root[data-theme=dark] body.page-reference textarea,
+:root[data-theme=dark] body.page-reference select,
+:root[data-theme=dark] body.page-reference .index-search input{background:#203B50;color:#F7F0DF;border-color:#71879A}
+:root[data-theme=dark] body.page-reference input::placeholder,
+:root[data-theme=dark] body.page-reference textarea::placeholder{color:#D6E0F2}
+
+/* Focus indicator uses cobalt on paper and aqua on dark surfaces. */
+body.page-reference :focus-visible{outline-color:#1749B8}
+:root[data-theme=dark] body.page-reference :focus-visible{outline-color:#85CED1}
+
+:root[data-theme=dark] body.page-reference .eyebrow{color:#85CED1}
