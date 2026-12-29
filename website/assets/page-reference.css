@@ -672,4 +672,41 @@ body.page-reference .resource-card img{
   body.page-reference .resource-list{grid-template-columns:minmax(0,1fr)}
 }
 
-
+/* Keep action links and buttons readable on dark surfaces. */
+:root[data-theme=dark] body.page-reference .resource-card .resource-link,
+:root[data-theme=dark] body.page-reference .guide-feature .resource-link,
+:root[data-theme=dark] body.page-reference .guide-list-item a,
+:root[data-theme=dark] body.page-reference .guide-article a,
+:root[data-theme=dark] body.page-reference .entry-meta-grid a,
+:root[data-theme=dark] body.page-reference .resource-meta a{
+  color:#155e63;
+  text-decoration-color:currentColor;
+}
+:root[data-theme=dark] body.page-reference .resource-card .resource-link:hover,
+:root[data-theme=dark] body.page-reference .guide-feature .resource-link:hover,
+:root[data-theme=dark] body.page-reference .guide-list-item a:hover,
+:root[data-theme=dark] body.page-reference .guide-article a:hover,
+:root[data-theme=dark] body.page-reference .entry-meta-grid a:hover,
+:root[data-theme=dark] body.page-reference .resource-meta a:hover{
+  color:#0b454a;
+}
+:root[data-theme=dark] body.page-reference .btn,
+:root[data-theme=dark] body.page-reference .search button{
+  background:#f2c45b;
+  border-color:#f2c45b;
+  color:#17213f;
+}
+:root[data-theme=dark] body.page-reference .btn:hover,
+:root[data-theme=dark] body.page-reference .search button:hover{
+  background:#ffdc82;
+  border-color:#ffdc82;
+  color:#111936;
+}
+:root[data-theme=dark] body.page-reference .theme{
+  color:var(--ref-ink);
+  border-color:var(--ref-muted-ink);
+}
+:root[data-theme=dark] body.page-reference .theme:hover{
+  background:var(--ref-surface-raised);
+  color:var(--ref-ink);
+}
