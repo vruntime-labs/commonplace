@@ -330,8 +330,6 @@
   border:1px solid var(--home-line);border-top:4px solid var(--home-aqua);
   border-radius:10px;box-shadow:none;
 }
-.home-reference .recent-card:nth-child(2){border-top-color:var(--home-yellow)}
-.home-reference .recent-card:nth-child(3){border-top-color:var(--home-blue)}
 .home-reference .recent-card p,.home-reference .recent-card strong{color:var(--home-ink)}
 .home-reference .card-category{color:var(--home-muted);opacity:1}
 .home-reference .ways-section{background:var(--home-navy);color:#fff}
